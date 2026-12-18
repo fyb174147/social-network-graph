@@ -1,0 +1,734 @@
+{
+  "stats": {
+    "model": "qwen3.5-custom:latest",
+    "total_raw_unique": 5379,
+    "after_deterministic_unique": 5171,
+    "llm_candidates": 1757,
+    "cache_hits": 1744,
+    "llm_batches": 1,
+    "llm_accepted": 4,
+    "guardrail_rejected": 9,
+    "llm_errors": 0,
+    "final_canonical_unique": 4669,
+    "elapsed_llm_seconds": 32.43
+  },
+  "top_merged_groups": [
+    {
+      "canonical": "Phó Thủ tướng Chính phủ",
+      "merged_variants": [
+        "Phó Thủ tướng Chính phủ (Phụ trách Khoa học, Công nghệ, Nông nghiệp, Môi trường, Dân tộc, Tôn giáo)",
+        "Phó Thủ tướng Chính phủ (Phụ trách Kinh tế ngành)",
+        "Phó Thủ tướng Chính phủ (Phụ trách Kinh tế tổng hợp)",
+        "Phó Thủ tướng Chính phủ (Phụ trách Tư pháp, Giáo dục, Thanh tra)",
+        "Phó Thủ tướng Chính phủ (Phụ trách Văn hóa, Xã hội, Khoa học, Giáo dục, Y tế)",
+        "Phó Thủ tướng Chính phủ Phụ trách Khoa học, Công nghệ, Đổi mới sáng tạo, Chuyển đổi số",
+        "Phó Thủ tướng Chính phủ Phụ trách Kinh tế Tổng hợp",
+        "Phó Thủ tướng Chính phủ Phụ trách Kinh tế đối ngoại",
+        "Phó Thủ tướng Chính phủ Phụ trách Nội chính, Khoa học Công nghệ, Thông tin truyền thông, Ngoại giao",
+        "Phó Thủ tướng Chính phủ Phụ trách Nội vụ, Y tế, Văn hoá, Thể thao và Du lịch",
+        "Phó Thủ tướng Chính phủ Phụ trách Quốc phòng - An ninh, Đối ngoại",
+        "Phó Thủ tướng Chính phủ Phụ trách Văn hóa, Thể thao, Du lịch, Dân tộc, Tôn giáo và Truyền thông",
+        "Phó Thủ tướng Chính phủ Phụ trách Y tế, Giáo dục",
+        "Phó Thủ tướng Chính phủ Phụ trách Đối ngoại, Công Thương",
+        "Phó Thủ tướng Chính phủ Việt Nam",
+        "Phó Thủ tướng Chính phủ Việt Nam (Phụ trách Kinh tế ngành)",
+        "Phó Thủ tướng Chính phủ Việt Nam (Phụ trách công nghiệp, xây dựng, năng lượng.)",
+        "Phó Thủ tướng Chính phủ phụ trách Kinh tế ngành"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Quốc hội",
+      "merged_variants": [
+        "Phó Chủ tịch Quốc hội (Phụ trách Pháp luật)",
+        "Phó Chủ tịch Quốc hội (Phụ trách Quốc phòng - An ninh)",
+        "Phó Chủ tịch Quốc hội (Phụ trách Quốc phòng, An ninh, Đối ngoại, Dân nguyện và Giám sát)",
+        "Phó Chủ tịch Quốc hội (Phụ trách Tài chính - Ngân sách)",
+        "Phó Chủ tịch Quốc hội (Đã bị bãi nhiệm)",
+        "Phó Chủ tịch Quốc hội Phụ trách Quốc phòng - An ninh",
+        "Phó Chủ tịch Quốc hội Việt Nam",
+        "Phó Chủ tịch Quốc hội nuớc Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+        "Phó Chủ tịch Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam",
+        "Phó Chủ tịch Quốc hội nước Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Phó Chủ tịch Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Quốc phòng",
+      "merged_variants": [
+        "Thứ trưởng Bộ Quốc phòng (lần 1)",
+        "Thứ trưởng Bộ Quốc phòng (lần 2)",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Công nghiệp quốc phòng, Công tác bảo đảm kỹ thuật, Công tác nghiên cứu khoa học kỹ thuật và công nghệ quân sự, Công tác bảo vệ môi trường và ứng phó với biến đổi khí hậu, Công tác hợp tác về công nghiệp quốc phòng và khoa học kỹ thuật với nước ngoài",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Công tác Tư pháp, Thanh tra, Pháp chế, Kiểm toán, Công tác 1389, Công tác 515, Công tác thi hành pháp luật về xử lý vi phạm hành chính",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Công tác bảo đảm quốc phòng, an ninh trên các địa bàn chiến lược, trọng điểm, Công tác Biển Đông, hải đảo, đấu tranh phòng, chống tội phạm trên biển, khu vực biên giới, Công tác thanh tra, pháp chế, cải cách hành chính",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Công tác hậu cần, Kỹ thuật, Kinh tế quốc phòng, Quy hoạch doanh trại và Các dự án đầu tư đặc thù trong quân đội",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Công tác tư pháp, Thanh tra, Pháp chế, Cải cách hành chính, Xây dựng và ban hành văn bản quy phạm pháp luật về lĩnh vực quân sự, quốc phòng, thực hiện quy chế dân chủ trong quân đội",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Phòng không - Không quân, Công tác kỹ thuật, Nghiên cứu khoa học và Công nghệ quân sự, Kiểm tra, Cải cách hành chính, Công tác lịch sử quân sự, Công tác dân số, gia đình và trẻ em, thanh niên, phụ nữ",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách Phòng không - Không quân, khoa học quân sự, công nghệ, công nghiệp quốc phòng, tiêu chuẩn - đo lường - chất lượng và chuyển đổi số, an tòan thông tin",
+        "Thứ trưởng Bộ Quốc phòng Phụ trách hải quân, Cảnh sát biển, công tác công nghiệp quốc phòng và các chương trình, dự án nghiên cứu, phát triển công nghiệp quốc phòng, sản xuất vũ khí, trang bị",
+        "Thứ trưởng Bộ Quốc phòng Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Ngoại giao",
+      "merged_variants": [
+        "Thứ trưởng Bộ Ngoại giao (Việt Nam)",
+        "Thứ trưởng Bộ Ngoại giao (lần 1)",
+        "Thứ trưởng Bộ Ngoại giao (lần 2)",
+        "Thứ trưởng Bộ Ngoại giao Việt Nam",
+        "Thứ trưởng Bộ Ngoại giao Việt Nam (lần 2)",
+        "Thứ trưởng Bộ Ngoại giao Việt Nam (Đã bị thôi việc)",
+        "Thứ trưởng Bộ Ngoại giao nước CHXHCNVN",
+        "Thứ trưởng Bộ ngoại giao"
+      ]
+    },
+    {
+      "canonical": "Đại biểu Quốc hội khóa XV, XVI",
+      "merged_variants": [
+        "Đại biểu Quốc hội Khóa XV, XVI",
+        "Đại biểu Quốc hội Việt Nam khóa XV, Khóa XVI",
+        "Đại biểu Quốc hội Việt Nam khóa XV, XVI",
+        "Đại biểu Quốc hội Việt Nam khóa XV, khóa XVI",
+        "Đại biểu Quốc hội Việt Nam khóa XV, Đại biểu Quốc hội Việt Nam khóa XVI",
+        "Đại biểu Quốc hội khóa XV, Khóa XVI"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Cảnh sát Quản lý hành chính về trật tự xã hội",
+      "merged_variants": [
+        "Cục trưởng Cục Cảnh sát Quản lý hành chính về trật tự xã hội, Bộ Công an (lần 1)",
+        "Cục trưởng Cục Cảnh sát Quản lý hành chính về trật tự xã hội, Bộ Công an (lần 2)",
+        "Cục trưởng Cục Cảnh sát quản lý hành chính về trật tự xã hội",
+        "Cục trưởng Cục Cảnh sát quản lý hành chính về trật tự xã hội, Bộ Công an",
+        "Cục trưởng Cục Cảnh sát quản lý hành chính về trật tự xã hội, Bộ Công an Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Ủy ban Nhân dân Thành phố Đà Nẵng",
+      "merged_variants": [
+        "Phó Chủ tịch UBND Tp Đà Nẵng",
+        "Phó Chủ tịch Ủy ban Nhân dân Tp Đà Nẵng",
+        "Phó Chủ tịch Ủy ban nhân dân TP Đà Nẵng",
+        "Phó Chủ tịch Ủy ban nhân dân Thành phố Đà Nẵng",
+        "Phó Chủ tịch Ủy ban nhân dân thành phố Đà Nẵng"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Công an",
+      "merged_variants": [
+        "Thứ trưởng Bộ Công an (Xóa tư cách)",
+        "Thứ trưởng Bộ Công an (lần 1)",
+        "Thứ trưởng Bộ Công an (lần 2)",
+        "Thứ trưởng Bộ Công an Việt Nam",
+        "Thứ trưởng Thứ bộ Công an (thuộc Chính phủ)"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Tư pháp",
+      "merged_variants": [
+        "Thứ trưởng Bộ Tư pháp (Lần 1)",
+        "Thứ trưởng Bộ Tư pháp (Lần 2)",
+        "Thứ trưởng Bộ Tư pháp (lần 1)",
+        "Thứ trưởng Bộ Tư pháp (lần 2)",
+        "Thứ trưởng Bộ Tư pháp Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Ngoại giao",
+      "merged_variants": [
+        "Bộ trưởng Bộ Ngoại giao (Chính phủ Cách mạng lâm thời)",
+        "Bộ trưởng Bộ Ngoại giao Việt Nam",
+        "Bộ trưởng Bộ Ngoại giao Việt Nam Dân chủ Cộng hòa",
+        "Bộ trưởng Bộ Ngoại giao Việt Nam Dân chủ Cộng hòa Cộng hòa xã hội chủ nghĩa Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Nội vụ",
+      "merged_variants": [
+        "Bộ trưởng Bộ Nội vụ (Nay là Bộ Công an)",
+        "Bộ trưởng Bộ Nội vụ Chính phủ Cách mạng Lâm thời Cộng hòa miền Nam Việt Nam",
+        "Bộ trưởng Bộ Nội vụ Việt Nam",
+        "Bộ trưởng Bộ Nội vụ Việt Nam Bộ trưởng, Trưởng ban Tổ chức - Cán bộ của Chính phủ"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Y tế",
+      "merged_variants": [
+        "Bộ trưởng Bộ Y tế (lần 1)",
+        "Bộ trưởng Bộ Y tế (lần 2)",
+        "Bộ trưởng Bộ Y tế Việt Nam",
+        "Bộ trưởng Bộ Y tế Việt Nam (Đã bị xóa tư cách)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh",
+      "merged_variants": [
+        "Chủ tịch HĐND tỉnh Bắc Ninh",
+        "Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh (lần 1)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh (lần 2)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Bắc Ninh (Đã bị xóa tư cách)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân Thành phố Đà Nẵng",
+      "merged_variants": [
+        "Chủ tịch Hội đồng Nhân dân Tp Đà Nẵng",
+        "Chủ tịch Hội đồng nhân dân TP. Đà Nẵng",
+        "Chủ tịch Hội đồng nhân dân Thành phố Đà Nẵng (Đã bị bãi nhiệm)",
+        "Chủ tịch Hội đồng nhân dân thành phố Đà Nẵng"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Ủy ban nhân dân Thành phố Đà Nẵng",
+      "merged_variants": [
+        "Chủ tịch Ủy ban Nhân dân TP Đà Nẵng",
+        "Chủ tịch Ủy ban nhân dân TP. Đà Nẵng",
+        "Chủ tịch Ủy ban nhân dân Tp Đà Nẵng",
+        "Chủ tịch Ủy ban nhân dân thành phố Đà Nẵng"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Công tác Đảng và công tác chính trị, Bộ Công an",
+      "merged_variants": [
+        "Cục trưởng Cục Công tác Đảng và công tác chính trị, Bộ Công an (Việt Nam)",
+        "Cục trưởng Cục Công tác Đảng và công tác chính trị, Bộ Công an (lần 3)",
+        "Cục trưởng Cục công tác Đảng và công tác chính trị, Bộ Công an (lần 1)",
+        "Cục trưởng Cục công tác Đảng và công tác chính trị, Bộ Công an (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Cảnh sát Điều tra tội phạm về ma túy",
+      "merged_variants": [
+        "Cục trưởng Cục Cảnh sát Điều tra tội phạm về ma túy, Bộ Công an",
+        "Cục trưởng Cục Cảnh sát điều tra tội phạm về ma túy (C04), Bộ Công an Việt Nam",
+        "Cục trưởng Cục Cảnh sát điều tra tội phạm về ma túy (C47)",
+        "Cục trưởng Cục Cảnh sát điều tra tội phạm về ma túy, Bộ Công an"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ nhiệm Tổng cục Chính trị Quân đội nhân dân Việt Nam",
+      "merged_variants": [
+        "Phó Chủ nhiệm Tổng cục Chính trị Quân đội nhân dân Việt Nam Phụ trách Công tác Dân vận, Chính sách, Thanh niên, Phụ nữ, Công đoàn, Bảo hiểm xã hội",
+        "Phó Chủ nhiệm Tổng cục chính trị Quân đội nhân dân Việt Nam",
+        "Phó Chủ nhiệm Tổng cục chính trị Quân đội nhân dân Việt Nam (lần 1)",
+        "Phó Chủ nhiệm Tổng cục chính trị Quân đội nhân dân Việt Nam (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Ủy ban Nhân dân Thành phố Hồ Chí Minh",
+      "merged_variants": [
+        "Phó Chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh",
+        "Phó chủ tịch Ủy ban Nhân dân Thành phố Hồ Chí Minh",
+        "Phó chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh",
+        "Phó chủ tịch Ủy ban nhân dân Thành phố Hồ Chí Minh (Đã bị xóa tư cách)"
+      ]
+    },
+    {
+      "canonical": "Phó Trưởng Ban Tuyên giáo Trung ương",
+      "merged_variants": [
+        "Phó Trưởng Ban Tuyên giáo Trung ương (lần 1)",
+        "Phó Trưởng Ban Tuyên giáo Trung ương (lần 2)",
+        "Phó Trưởng ban Tuyên giáo Trung ương",
+        "Phó trưởng Ban Tuyên giáo Trung ương"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Tài nguyên và Môi trường",
+      "merged_variants": [
+        "Thứ trưởng Bộ Tài nguyên và Môi trường (Việt Nam)",
+        "Thứ trưởng Bộ Tài nguyên và Môi trường (lần 1)",
+        "Thứ trưởng Bộ Tài nguyên và Môi trường (lần 2)",
+        "Thứ trưởng Bộ Tài nguyên và Môi trường Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Xây dựng",
+      "merged_variants": [
+        "Thứ trưởng Bộ Xây dựng (lần 1)",
+        "Thứ trưởng Bộ Xây dựng (lần 2)",
+        "Thứ trưởng Bộ Xây dựng Việt Nam",
+        "Thứ trưởng Bộ Xây dựng Việt Nam (lần 1)"
+      ]
+    },
+    {
+      "canonical": "Trưởng Vụ Thực hành quyền công tố và kiểm sát điều tra án kinh tế (Vụ 3), Viện kiểm sát nhân dân tối cao",
+      "merged_variants": [
+        "Vụ trưởng Vụ Thực hành quyền công tố và kiểm sát điều tra án kinh tế (Vụ 3), Viện kiểm sát nhân dân tối cao",
+        "Vụ trưởng Vụ Thực hành quyền công tố và kiểm sát điều tra án kinh tế (Vụ 3), Viện kiểm sát nhân dân tối cao Việt Nam",
+        "Vụ trưởng Vụ thực hành quyền công tố và kiểm sát điều tra án kinh tế (Vụ 3) Viện kiểm sát nhân dân tối cao Việt Nam",
+        "Vụ trưởng Vụ thực hành quyền công tố và kiểm sát điều tra án kinh tế, chức vụ (Vụ 3) Viện kiểm sát nhân dân tối cao Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Tài chính",
+      "merged_variants": [
+        "Bộ trưởng Bộ Tài chính (lần 1)",
+        "Bộ trưởng Bộ Tài chính (lần 2)",
+        "Bộ trưởng Bộ Tài chính Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Chánh án Tòa án nhân dân tối cao",
+      "merged_variants": [
+        "Chánh án Tòa án Nhân dân tối cao",
+        "Chánh án Tòa án nhân dân Tối cao",
+        "Chánh án Tòa án nhân dân Tối cao Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Binh chủng Thiết giáp",
+      "merged_variants": [
+        "Chỉ huy trưởng Binh chủng Thiết Giáp",
+        "Chỉ huy trưởng Binh chủng Thiết Giáp (Lần thứ hai)",
+        "Chỉ huy trưởng Binh chủng Thiết giáp (Lần thứ hai)"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Trung tâm Huấn luyện Không lực Nha Trang",
+      "merged_variants": [
+        "Chỉ huy trưởng Trung tâm Huấn luyện Không lực Nha Trang (Lần thứ 2)",
+        "Chỉ huy trưởng Trung tâm Huấn luyện Không lực Nha Trang (Lần thứ 3)",
+        "Chỉ huy trưởng Trung tâm Huấn luyện Không lực Nha Trang (Lần đầu tiên)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng thành viên Tập đoàn Dầu khí Việt Nam",
+      "merged_variants": [
+        "Chủ tịch Hội đồng Thành viên Tập đoàn Dầu khí Việt Nam",
+        "Chủ tịch Hội đồng thành viên Tập đoàn Dầu khí Quốc gia Việt Nam",
+        "Chủ tịch Hội đồng thành viên Tập đoàn Dầu khí Quốc gia Việt Nam (PetroVietnam)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Quốc hội",
+      "merged_variants": [
+        "Chủ tịch Quốc hội Việt Nam",
+        "Chủ tịch Quốc hội nuớc Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Chủ tịch Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Ủy ban nhân dân Thành phố Hà Nội",
+      "merged_variants": [
+        "Chủ tịch UBND Thành phố Hà Nội (Đã bị bãi nhiệm)",
+        "Chủ tịch Ủy ban nhân dân thành phố Hà Nội",
+        "Chủ tịch Ủy ban nhân dân thành phố Hà Nội (Đã bị bãi nhiệm)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Ủy ban nhân dân Thành phố Hải Phòng",
+      "merged_variants": [
+        "Chủ tịch Ủy ban Hành chính (UBND) Thành phố Hải Phòng",
+        "Chủ tịch Ủy ban nhân dân Tp Hải Phòng",
+        "Chủ tịch Ủy ban nhân dân thành phố Hải Phòng"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Cảnh sát Điều tra tội phạm về trật tự xã hội",
+      "merged_variants": [
+        "Cục trưởng Cục Cảnh sát Điều tra Tội phạm về Trật tự Xã hội (C14)",
+        "Cục trưởng Cục Cảnh sát điều tra tội phạm về trật tự xã hội (C14)",
+        "Cục trưởng Cục Cảnh sát điều tra tội phạm về trật tự xã hội (Cục C45)"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Ngoại tuyến, Bộ Công an",
+      "merged_variants": [
+        "Cục trưởng Cục Ngoại tuyến Bộ Công an (lần 1)",
+        "Cục trưởng Cục Ngoại tuyến Bộ Công an (lần 2)",
+        "Cục trưởng Cục Ngoại tuyến, Bộ Công an Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Pháp chế và cải cách hành chính",
+      "merged_variants": [
+        "Cục trưởng Cục Pháp chế và cải cách hành chính, tư pháp, Bộ Công an",
+        "Cục trưởng Cục Pháp chế và cải cách hành chính, tư pháp, Bộ Công an (lần 1)",
+        "Cục trưởng Cục Pháp chế và cải cách hành chính, tư pháp, Bộ Công an (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Cục trưởng Cục Quản lý xuất nhập cảnh",
+      "merged_variants": [
+        "Cục trưởng Cục Quản lý xuất nhập cảnh Bộ Công an",
+        "Cục trưởng Cục Quản lý xuất nhập cảnh, Bộ Công an",
+        "Cục trưởng Cục Quản lý xuất nhập cảnh, Bộ Công an Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Phó Chánh tòa Tòa án phúc thẩm Tòa án nhân dân tối cao tại Đà Nẵng",
+      "merged_variants": [
+        "Phó Chánh tòa Tòa Phúc thẩm Tòa án nhân dân tối cao tại Đà Nẵng",
+        "Phó Chánh tòa Tòa phúc thẩm Tòa án nhân dân tối cao tại thành phố Đà Nẵng",
+        "Phó Chánh tòa Tòa phúc thẩm Tòa án nhân dân tối cao tại Đà Nẵng"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Ủy ban nhân dân Thành phố Hải Phòng",
+      "merged_variants": [
+        "Phó Chủ tịch UBND TP Hải Phòng",
+        "Phó Chủ tịch UBND TP. Hải Phòng",
+        "Phó Chủ tịch Ủy ban nhân dân Tp Hải Phòng"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Ủy ban Nhân dân Thành phố Hà Nội",
+      "merged_variants": [
+        "Phó Chủ tịch UBND thành phố Hà Nội",
+        "Phó Chủ tịch Ủy ban nhân dân Thành phố Hà Nội",
+        "Phó Chủ tịch Ủy ban nhân dân thành phố Hà Nội"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch nước",
+      "merged_variants": [
+        "Phó Chủ tịch nước Phó Chủ tịch Hội đồng Nhà nước nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+        "Phó Chủ tịch nước Việt Nam Dân chủ Cộng hòa Phó Chủ tịch nước nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+        "Phó Chủ tịch nước nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Phó Chủ tịch Ủy ban nhân dân tỉnh Vĩnh Long",
+      "merged_variants": [
+        "Phó Chủ tịch phụ trách Ủy ban nhân dân tỉnh Vĩnh Long",
+        "Phó chủ tịch Ủy ban Nhân dân tỉnh Vĩnh Long",
+        "Phó chủ tịch Ủy ban nhân dân tỉnh Vĩnh Long"
+      ]
+    },
+    {
+      "canonical": "Phó Tư lệnh Quân khu 4",
+      "merged_variants": [
+        "Phó Tư lệnh Quân khu 4 Phụ trách Hậu cần",
+        "Phó Tư lệnh Quân khu 4 Phụ trách công tác Kỹ thuật",
+        "Phó Tư lệnh Quân khu 4 Phụ trách công tác Kỹ thuật, Kinh tế, đối ngoại quốc phòng"
+      ]
+    },
+    {
+      "canonical": "Phó Tổng cục trưởng Tổng cục An ninh 2, Bộ Công an",
+      "merged_variants": [
+        "Phó Tổng cục trưởng Tổng cục An ninh 2, Bộ Công an (Việt Nam)",
+        "Phó Tổng cục trưởng Tổng cục An ninh 2, Bộ Công an Việt Nam",
+        "Phó tổng cục trưởng Tổng cục An ninh 2, Bộ Công an Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Phó Tổng cục trưởng Tổng cục Cảnh sát, Bộ Công an",
+      "merged_variants": [
+        "Phó Tổng cục trưởng Tổng cục Cảnh sát - Bộ Công an",
+        "Phó Tổng cục trưởng Tổng cục Cảnh sát, Bộ Công an (Việt Nam)",
+        "Phó Tổng cục trưởng Tổng cục Cảnh sát, Bộ Công an Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Khoa học và Công nghệ",
+      "merged_variants": [
+        "Thứ trưởng Bộ Khoa học và Công nghệ (lần 1)",
+        "Thứ trưởng Bộ Khoa học và Công nghệ (lần 2)",
+        "Thứ trưởng Bộ Khoa học và Công nghệ Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Nội vụ",
+      "merged_variants": [
+        "Thứ trưởng Bộ Nội vụ (lần 1)",
+        "Thứ trưởng Bộ Nội vụ (nay là Bộ Công an)",
+        "Thứ trưởng Bộ Nội vụ Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch",
+      "merged_variants": [
+        "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch Phụ trách Nghệ thuật biểu diễn; Điện ảnh",
+        "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch Phụ trách Thể dục thể thao; Di sản văn hóa và bảo tàng; Nghiên cứu văn hóa, nghệ thuật, thể thao và du lịch",
+        "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch Phụ trách Văn hóa dân tộc; Mỹ thuật, nhiếp ảnh và triển lãm; Hợp tác quốc tế; Bồi dưỡng cán bộ của Bộ; Đổi mới và phát triển doanh nghiệp; Công tác đoàn thể; Quốc phòng, an ninh của Bộ"
+      ]
+    },
+    {
+      "canonical": "Tổng Biên tập Báo Nhân Dân",
+      "merged_variants": [
+        "Tổng Biên tập Báo Nhân dân",
+        "Tổng biên tập Báo Nhân dân",
+        "Tổng biên tập báo Nhân Dân"
+      ]
+    },
+    {
+      "canonical": "Tổng Tham mưu trưởng Quân đội nhân dân Việt Nam",
+      "merged_variants": [
+        "Tổng tham mưu trưởng Quân đội nhân dân Việt Nam",
+        "Tổng tham mưu trưởng Quân đội nhân dân Việt Nam (lần 1)",
+        "Tổng tham mưu trưởng Quân đội nhân dân Việt Nam (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Đại biểu Quốc hội khóa XIV, XV",
+      "merged_variants": [
+        "Đại biểu Quốc hội Việt Nam khóa XIV, XV",
+        "Đại biểu Quốc hội khóa XIV, XV (Đã bị bãi nhiệm)",
+        "Đại biểu Quốc hội khóa XIV,XV"
+      ]
+    },
+    {
+      "canonical": "Bí thư Thành ủy Cần Thơ",
+      "merged_variants": [
+        "Bí thư Thành ủy Cần Thơ (lần 1)",
+        "Bí thư Thành ủy Cần Thơ (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Bí thư Thành ủy Hà Nội",
+      "merged_variants": [
+        "Bí thư Thành ủy Hà Nội (lần 1)",
+        "Bí thư Thành ủy Hà Nội (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Bí thư Huyện ủy Krông Ana",
+      "merged_variants": [
+        "Bí thư huyện ủy Krông Ana (lần 1)",
+        "Bí thư huyện ủy Krông Ana (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Bí thư Đảng ủy Khối doanh nghiệp Trung ương Việt Nam",
+      "merged_variants": [
+        "Bí thư Đảng ủy khối Doanh nghiệp Trung ương Việt Nam",
+        "Bí thư Đảng ủy khối doanh nghiệp Trung ương Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Giao thông Vận tải",
+      "merged_variants": [
+        "Bộ trưởng Bộ Giao thông Vận tải (Đã bị xóa tư cách)",
+        "Bộ trưởng Bộ Giao thông và Bưu điện Bộ trưởng Bộ Giao thông Vận tải"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Quốc phòng",
+      "merged_variants": [
+        "Bộ trưởng Bộ Quốc phòng Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam",
+        "Bộ trưởng Bộ Quốc phòng Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng Bộ Thương mại",
+      "merged_variants": [
+        "Bộ trưởng Bộ Thương mại (lần 1)",
+        "Bộ trưởng Bộ Thương mại (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng, Chủ nhiệm Ủy ban Dân tộc",
+      "merged_variants": [
+        "Bộ trưởng Chuyên trách Miền núi và Dân tộc Chủ nhiệm Văn phòng Miền núi và Dân tộc Bộ trưởng, Chủ nhiệm Ủy ban Dân tộc và Miền núi",
+        "Bộ trưởng, Chủ nhiệm Ủy ban Dân tộc Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Bộ trưởng",
+      "merged_variants": [
+        "Bộ trưởng phụ trách Công tác Dầu khí",
+        "Bộ trưởng phụ trách Công tác Thanh niên và Thể dục - Thể thao của Chính phủ"
+      ]
+    },
+    {
+      "canonical": "Chánh Văn phòng Bộ Công an",
+      "merged_variants": [
+        "Chánh Văn phòng Bộ Công an Việt Nam",
+        "Chánh Văn phòng Bộ Công an, Văn phòng Đảng ủy Công an Trung ương"
+      ]
+    },
+    {
+      "canonical": "Chánh Văn phòng Quân ủy Trung ương",
+      "merged_variants": [
+        "Chánh Văn phòng Quân ủy Trung ương - Văn phòng Bộ Quốc phòng",
+        "Chánh Văn phòng Quân ủy Trung ương, Văn phòng Bộ Quốc phòng"
+      ]
+    },
+    {
+      "canonical": "Chánh tòa Tòa án kinh tế cấp cao tại Thành phố Hồ Chí Minh",
+      "merged_variants": [
+        "Chánh tòa Tòa Kinh tế Tòa án nhân dân cấp cao tại Thành phố Hồ Chí Minh",
+        "Chánh tòa Tòa kinh tế Tòa án nhân dân cấp cao tại Thành phố Hồ Chí Minh"
+      ]
+    },
+    {
+      "canonical": "Chánh tòa Tòa án nhân dân tối cao",
+      "merged_variants": [
+        "Chánh tòa Tòa Lao động Tòa án nhân dân tối cao (Việt Nam)",
+        "Chánh tòa Tòa dân sự Tòa án nhân dân tối cao (Việt Nam)"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Bộ Chỉ huy Quân sự Thành phố Hải Phòng",
+      "merged_variants": [
+        "Chỉ huy trưởng Bộ Chỉ huy quân sự Hải Phòng",
+        "Chỉ huy trưởng Bộ chỉ huy Quân sự Hải Phòng"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Pháo binh Trung ương",
+      "merged_variants": [
+        "Chỉ huy trưởng Pháo Binh Trung ương (Lần thứ ba)",
+        "Chỉ huy trưởng Pháo binh Trung ương (Lần thứ hai)"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Pháo binh Bộ tư lệnh Hành quân",
+      "merged_variants": [
+        "Chỉ huy trưởng Pháo binh Bộ Tư lệnh Hành quân của Bộ Tổng Tham mưu",
+        "Chỉ huy trưởng Pháo binh Bộ tư lệnh Hành quân Bộ Tổng tham mưu"
+      ]
+    },
+    {
+      "canonical": "Chỉ huy trưởng Trường Cao đẳng Quốc phòng",
+      "merged_variants": [
+        "Chỉ huy trưởng Trường Cao đẳng Quốc phòng (Lần thứ hai)",
+        "Chỉ huy trưởng Trường Cao đẳng Quốc phòng (Lần đầu)"
+      ]
+    },
+    {
+      "canonical": "Chủ nhiệm Ủy ban Khoa học, Công nghệ và Môi trường",
+      "merged_variants": [
+        "Chủ nhiệm Ủy ban Khoa học, Công nghệ và Môi trường của Quốc hội",
+        "Chủ nhiệm Ủy ban Khoa học,Công nghệ và Môi trường của Quốc hội"
+      ]
+    },
+    {
+      "canonical": "Chủ nhiệm Ủy ban Kiểm tra Trung ương",
+      "merged_variants": [
+        "Chủ nhiệm Ủy ban Kiểm tra Trung ương Đảng Cộng sản Việt Nam",
+        "Chủ nhiệm Ủy ban Kiểm tra Đảng ủy Mặt trận Tổ quốc, các đoàn thể Trung ương"
+      ]
+    },
+    {
+      "canonical": "Chủ nhiệm Ủy ban Kế hoạch Nhà nước",
+      "merged_variants": [
+        "Chủ nhiệm Ủy ban Kế hoạch Nhà nước (lần 1)",
+        "Chủ nhiệm Ủy ban Kế hoạch Nhà nước (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Chủ nhiệm Ủy ban Văn hóa, Giáo dục, Thanh niên, Thiếu niên và Nhi đồng",
+      "merged_variants": [
+        "Chủ nhiệm Ủy ban Văn hóa, Giáo dục, Thanh niên, Thiếu niên và Nhi đồng Quốc hội",
+        "Chủ nhiệm Ủy ban văn hóa - Giáo dục - Thanh niên - Thiếu niên và nhi đồng"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch danh dự Hội Chữ thập đỏ Việt Nam",
+      "merged_variants": [
+        "Chủ tịch Danh dự Hội Chữ thập đỏ Việt Nam",
+        "Chủ tịch danh dự Hội chữ thập đỏ Việt Nam"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Đồng Nai",
+      "merged_variants": [
+        "Chủ tịch HĐND tỉnh Đồng Nai",
+        "Chủ tịch Hội đồng nhân dân Tỉnh Đồng Nai"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng Bảo an Liên Hợp Quốc",
+      "merged_variants": [
+        "Chủ tịch Hội đồng Bảo an Liên hợp quốc (lần 1)",
+        "Chủ tịch Hội đồng Bảo an Liên hợp quốc (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Lâm Đồng",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân Tỉnh Lâm Đồng",
+        "Chủ tịch Hội đồng nhân dân tỉnh Lâm Đồng (Đã bị bãi nhiệm)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Bến Tre",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Bến Tre (lần 2)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Bến Tre (lần đầu)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Hưng Yên",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Hưng Yên (lần 1)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Hưng Yên (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Lai Châu",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Lai Châu (lần 1)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Lai Châu (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng Nhân dân tỉnh Quảng Trị",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Quảng Trị",
+        "Chủ tịch Hội đồng nhân dân tỉnh Quảng Trị (mới)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Hội đồng nhân dân tỉnh Thái Bình",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Thái Bình (lần 1)",
+        "Chủ tịch Hội đồng nhân dân tỉnh Thái Bình (lần 2)"
+      ]
+    },
+    {
+      "canonical": "Chủ tịch Ủy ban nhân dân tỉnh Đồng Tháp",
+      "merged_variants": [
+        "Chủ tịch Hội đồng nhân dân tỉnh Đồng Tháp",
+        "Chủ tịch Ủy ban nhân dân Tỉnh Đồng Tháp"
+      ]
+    }
+  ],
+  "guardrail_rejections_sample": [
+    {
+      "source": "Cục trưởng Cục Quản lí phạm nhân, trại viên (Cục C85), Tổng cục Cảnh sát Thi hành án hình sự và Hỗ trợ Tư pháp, Bộ Công an (Việt Nam)",
+      "proposed": "Cục trưởng Cục Quản lý phạm nhân, trại viên (Cục C85), Tổng cục Cảnh sát Thi hành án hình sự và Hỗ trợ tư pháp, Bộ Công an",
+      "reason": "novel_tokens:lý"
+    },
+    {
+      "source": "Phó Bí thư Đảng Ủy, Phó Chủ tịch thường trực Hội Luật gia Việt Nam, Đại Biểu Quốc hội khóa XV, Nguyên Phó Viện trưởng Viện kiểm sát nhân dân tối cao",
+      "proposed": "Phó Bí thư Đảng ủy, Phó Chủ tịch thường trực Hội Luật gia Việt Nam, Đại biểu Quốc hội khóa XV, Nguyên Phó Viện trưởng Viện kiểm sát nhân dân tối cao",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Phó Chủ tịch Ủy ban Hành pháp Trung ương (Đệ nhất Phó Thủ tướng) Đặc trách Chiến tranh và Tái thiết Chủ tịch Hội đồng Xây dựng Nông thôn",
+      "proposed": "Phó Chủ tịch Ủy ban Hành pháp Trung ương (Đệ nhất Phó Thủ tướng) Đặc trách Chiến tranh và Tái thiết, Chủ tịch Hội đồng Xây dựng Nông thôn",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Phó Vụ trưởng Vụ kiểm sát việc giải quyết các vụ án hành chính, vụ việc kinh doanh, thương mại, lao động và những việc khác theo quy định của pháp luật (Vụ 10), Viện kiểm sát nhân dân tối cao Việt Nam",
+      "proposed": "Phó Vụ trưởng Vụ kiểm sát việc giải quyết các vụ án hành chính, vụ việc kinh doanh, thương mại, lao động và những việc khác theo quy định của pháp luật (Vụ 10), Viện kiểm sát nhân dân tối cao",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Phó Vụ trưởng Vụ Thực hành quyền công tố và kiểm sát điều tra án hình sự về kinh tế và chức vụ (Vụ 1), Viện kiểm sát nhân dân tối cao Việt Nam",
+      "proposed": "Phó Vụ trưởng Vụ thực hành quyền công tố và kiểm sát điều tra án hình sự về kinh tế và chức vụ (Vụ 1), Viện kiểm sát nhân dân tối cao",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch Phụ trách Báo chí; Du lịch; Công nghiệp văn hóa và bản quyền tác giả; Khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số, cải cách hành chính; Đào tạo và môi trường",
+      "proposed": "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch phụ trách Báo chí; Du lịch; Công nghiệp văn hóa và bản quyền tác giả; Khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số, cải cách hành chính; Đào tạo và môi trường",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch Phụ trách Du lịch; Bản quyền tác giả; Công nghiệp văn hóa; Đổi mới và phát triển doanh nghiệp; Xã hội hóa trong lĩnh vực văn hóa, gia đình, thể dục thể thao và du lịch; Hội nhập quốc tế về kinh tế",
+      "proposed": "Thứ trưởng Bộ Văn hóa, Thể thao và Du lịch phụ trách Du lịch; Bản quyền tác giả; Công nghiệp văn hóa; Đổi mới và phát triển doanh nghiệp; Xã hội hóa trong lĩnh vực văn hóa, gia đình, thể dục thể thao và du lịch; Hội nhập quốc tế về kinh tế",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "Vụ trưởng Vụ Kiểm sát việc giải quyết các vụ án hành chính, vụ việc kinh doanh, thương mại, lao động và các việc khác theo quy định của pháp luật (Vụ 10) VKSND tối cao",
+      "proposed": "Vụ trưởng Vụ Kiểm sát việc giải quyết các vụ án hành chính, vụ việc kinh doanh, thương mại, lao động và các việc khác theo quy định của pháp luật (Vụ 10), Viện kiểm sát nhân dân tối cao",
+      "reason": "invalid_length"
+    },
+    {
+      "source": "| tiền nhiệm 2 = | kế nhiệm 2 = | bắt đầu 2 = | kết thúc 2 = | ngày sinh = 1958 - 03 - 03| nơi sinh = xã Lệ Xá, Tiên Lữ, Hưng Yên, Việt Nam Dân chủ Cộng hòa| chết = | ngày chết = | nơi chết = | vợ = | đảng = |",
+      "proposed": "Dữ liệu không phải chức danh hành chính-chính trị, không thể chuẩn hóa theo yêu cầu",
+      "reason": "province_dropped:Hưng Yên"
+    }
+  ]
+}

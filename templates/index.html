@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đồ thị Tri thức Chính trị gia Việt Nam — Canvas Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+    }
+    #cy-canvas {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+      width: 100vw; height: 100vh; z-index: 1;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      cursor: grab;
+      transition: left 0.22s ease, width 0.22s ease;
+    }
+    #cy-canvas.split-ai {
+      left: 33.333333vw;
+      width: 66.666667vw;
+    }
+    #cy-canvas:active { cursor: grabbing; }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .seg-btn {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 0.6rem;
+      color: #475569;
+      transition: all 0.15s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+    .seg-btn:hover { color: #0f172a; background: rgba(255,255,255,0.6); }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #1d4ed8;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .md-body p { margin-bottom: 6px; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body ul { list-style-type: disc; padding-left: 16px; margin: 4px 0 6px; }
+    .md-body ol { list-style-type: decimal; padding-left: 16px; margin: 4px 0 6px; }
+    .md-body li { margin-bottom: 3px; }
+    @keyframes dotPulse { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+    .typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #64748b; animation: dotPulse 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ================= DARK MODE ================= */
+    html.dark, html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    html.dark #cy-canvas {
+      background-color: #0b1120;
+      background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    }
+    html.dark .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: rgba(51, 65, 85, 0.85);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.35);
+      color: #e2e8f0;
+    }
+    html.dark .seg-btn { color: #94a3b8; }
+    html.dark .seg-btn:hover { color: #f8fafc; background: rgba(30, 41, 59, 0.7); }
+    html.dark .seg-btn.active { background: #1e293b; color: #60a5fa; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+    html.dark .thin-scroll::-webkit-scrollbar-thumb { background: #334155; }
+
+    html.dark #ai-chat-sidebar { background-color: #0f172a; border-color: #1e293b; color: #e2e8f0; }
+    html.dark #ai-chat-sidebar .bg-white { background-color: #1e293b !important; color: #e2e8f0 !important; }
+    html.dark #ai-chat-sidebar .bg-slate-50,
+    html.dark #ai-chat-sidebar .bg-slate-50\/80,
+    html.dark #ai-chat-sidebar .bg-slate-50\/40,
+    html.dark #ai-chat-sidebar .bg-slate-100 { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    html.dark #ai-chat-sidebar .bg-blue-50\/60 { background-color: rgba(30, 58, 138, 0.35) !important; border-color: #1e3a8a !important; }
+    html.dark #ai-chat-sidebar .border-slate-200,
+    html.dark #ai-chat-sidebar .border-slate-100 { border-color: #334155 !important; }
+
+    html.dark .bg-white { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/80,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/90 { background-color: #1e293b !important; color: #e2e8f0 !important; }
+    html.dark .bg-slate-200 { background-color: #334155 !important; }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 { color: #94a3b8 !important; }
+    html.dark .border-slate-200,
+    html.dark .border-slate-100 { border-color: #334155 !important; }
+    html.dark .bg-slate-100.h-px, html.dark .h-px.bg-slate-100 { background-color: #334155 !important; }
+    html.dark .hover\:bg-white:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover { background-color: #334155 !important; }
+    html.dark .hover\:bg-blue-50:hover { background-color: rgba(37, 99, 235, 0.22) !important; }
+    html.dark .bg-blue-50, html.dark .bg-blue-50\/70, html.dark .bg-blue-100 { background-color: rgba(37, 99, 235, 0.22) !important; color: #93c5fd !important; }
+    html.dark .bg-cyan-50, html.dark .bg-cyan-100 { background-color: rgba(8, 145, 178, 0.24) !important; color: #67e8f9 !important; border-color: rgba(6, 182, 212, 0.4) !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-100 { background-color: rgba(5, 150, 105, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-100 { background-color: rgba(217, 119, 6, 0.2) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.4) !important; }
+    html.dark .bg-rose-50, html.dark .bg-rose-100, html.dark .bg-red-50, html.dark .bg-red-100 { background-color: rgba(225, 29, 72, 0.22) !important; color: #fda4af !important; border-color: rgba(244, 63, 94, 0.4) !important; }
+    html.dark .bg-purple-50, html.dark .bg-indigo-50, html.dark .bg-violet-50 { background-color: rgba(124, 58, 237, 0.22) !important; color: #c4b5fd !important; border-color: rgba(139, 92, 246, 0.4) !important; }
+    html.dark .text-blue-700, html.dark .text-blue-800 { color: #93c5fd !important; }
+    html.dark .text-emerald-700, html.dark .text-emerald-800 { color: #6ee7b7 !important; }
+    html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900 { color: #fcd34d !important; }
+    html.dark .text-rose-700, html.dark .text-rose-800, html.dark .text-red-700, html.dark .text-red-800 { color: #fda4af !important; }
+    html.dark .text-cyan-700, html.dark .text-cyan-800 { color: #67e8f9 !important; }
+    html.dark .border-amber-200, html.dark .border-rose-200, html.dark .border-red-200, html.dark .border-cyan-200, html.dark .border-emerald-200 { border-color: rgba(71, 85, 105, 0.7) !important; }
+    html.dark input[type="checkbox"] { accent-color: #3b82f6; background-color: #1e293b; border-color: #475569; }
+    html.dark input, html.dark select { color: #f1f5f9 !important; }
+    html.dark input::placeholder { color: #64748b !important; }
+  </style>
+</head>
+<body class="text-slate-800 select-none">
+
+  <!-- FULLSCREEN / RIGHT 2/3 GRAPH CANVAS -->
+  <div id="cy-canvas"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 1/3 LEFT DEDICATED AI CHATBOT SIDEBAR (Visible ONLY when AI Mode is ON)   -->
+  <!-- ========================================================================= -->
+  <aside id="ai-chat-sidebar" class="hidden fixed top-0 left-0 bottom-0 z-40 w-full md:w-1/3 bg-white border-r border-slate-200 shadow-2xl flex flex-col">
+    <!-- Chat Top Bar: [chat_name v] [+] [x] -->
+    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
+      <div class="relative flex-1 min-w-0">
+        <button id="btn-chat-history" onclick="toggleChatDropdown()"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-400 shadow-sm flex items-center justify-between gap-2 text-xs font-semibold text-slate-800 transition">
+          <span id="current-chat-title" class="truncate">Cuộc trò chuyện mới</span>
+          <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <!-- Chat History Dropdown Menu -->
+        <div id="chat-history-dropdown" class="hidden absolute top-12 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto thin-scroll p-1.5 space-y-1"></div>
+      </div>
+
+      <button onclick="createNewChat()" title="Cuộc trò chuyện mới (+)"
+              class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 shadow-sm flex items-center justify-center text-slate-700 font-bold text-base shrink-0 transition">
+        +
+      </button>
+
+      <button onclick="toggleAiMode()" title="Đóng chế độ AI (x)"
+              class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300 shadow-sm flex items-center justify-center text-slate-600 font-bold text-sm shrink-0 transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Chat Messages Stream -->
+    <div id="rag-messages" class="flex-1 overflow-y-auto thin-scroll px-4 py-4 space-y-4 select-text text-xs bg-slate-50/40"></div>
+
+    <!-- Chat Bottom Input Bar: [hỏi gì đó ... >] + Slash Command Menu -->
+    <div class="p-3 border-t border-slate-200 bg-white shrink-0 relative">
+      <div id="slash-menu" class="hidden absolute bottom-16 left-3 right-3 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50 text-xs">
+        <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Lệnh nhanh GraphRAG</div>
+        <button onclick="pickSlashCmd('/focus ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between border-b border-slate-100">
+          <span><code class="font-mono font-bold text-blue-700">/focus</code> <span class="text-slate-600">[câu hỏi]</span></span>
+          <span class="text-[11px] text-slate-400">Tập trung node đang chọn</span>
+        </button>
+        <button onclick="pickSlashCmd('/path ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between border-b border-slate-100">
+          <span><code class="font-mono font-bold text-emerald-700">/path</code> <span class="text-slate-600">Tên A -&gt; Tên B</span></span>
+          <span class="text-[11px] text-slate-400">Tìm &amp; giải thích Multi-hop</span>
+        </button>
+        <button onclick="pickSlashCmd('/global ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between">
+          <span><code class="font-mono font-bold text-indigo-700">/global</code> <span class="text-slate-600">[câu hỏi]</span></span>
+          <span class="text-[11px] text-slate-400">Phân tích toàn mạng lưới</span>
+        </button>
+      </div>
+
+      <div class="flex items-center bg-slate-100 border border-slate-200 rounded-full px-4 py-2 gap-2 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500 transition">
+        <input id="ai-chat-input" type="text" placeholder="Hỏi gì đó hoặc gõ / ..."
+               oninput="onAiInput(this.value)"
+               onkeydown="if(event.key==='Enter') sendAiChat()"
+               class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text" />
+        <button onclick="sendAiChat()" title="Gửi câu hỏi"
+                class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- CANVAS WORKSPACE LEFT COLUMN (Shifts to left of 2/3 area when AI is ON)   -->
+  <!-- ========================================================================= -->
+  <!-- Always-visible Hamburger + Zen Toggle -->
+  <div id="workspace-topbar" class="fixed top-4 left-4 z-30 flex items-center gap-2 transition-all duration-200">
+    <button id="btn-hamburger" onclick="onHamburgerClick()" title="Mở / Thu gọn khu vực điều khiển"
+            class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:bg-white text-slate-700 hover:text-blue-600 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+
+    <button id="btn-zen" onclick="toggleZenMode()" title="Loại bỏ các yếu tố khác để xem toàn màn hình"
+            class="h-9 px-3 rounded-xl glass-panel flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-blue-600 hover:bg-white transition">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+      </svg>
+      <span>Ẩn giao diện</span>
+    </button>
+
+    <button id="btn-theme" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối"
+            class="h-9 px-2.5 rounded-xl glass-panel flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-blue-600 hover:bg-white transition">
+      <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+      </svg>
+      <svg id="icon-sun" class="w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+      </svg>
+      <span id="theme-label">Tối</span>
+    </button>
+  </div>
+
+  <!-- Workspace Left Overlay: Controls (top) + Reasoning Chain & Search (bottom) -->
+  <div id="workspace-left" class="fixed left-4 bottom-4 z-20 w-[300px] sm:w-[325px] flex flex-col justify-between pointer-events-none transition-all duration-200" style="top: 62px;">
+    <!-- Khu vực điều khiển -->
+    <div id="left-menu" class="glass-panel rounded-2xl p-3 space-y-2.5 pointer-events-auto">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="text-xs font-semibold text-slate-800">Chế độ AI (GraphRAG)</div>
+            <div class="text-[10px] text-slate-400">Mở bảng chat 1/3 màn hình</div>
+          </div>
+        </div>
+        <button id="ai-switch" onclick="toggleAiMode()" role="switch" aria-checked="false"
+                class="relative inline-flex h-6 w-11 items-center rounded-full bg-slate-200 transition-colors cursor-pointer">
+          <span id="ai-knob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform translate-x-1"></span>
+        </button>
+      </div>
+
+      <div class="h-px bg-slate-100"></div>
+
+      <div class="space-y-1.5">
+        <div class="px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Loại đồ thị</div>
+        <div class="bg-slate-100/90 p-1 rounded-xl grid grid-cols-4 gap-1">
+          <button id="mode-global" onclick="setGraphMode('global')" class="seg-btn">Toàn cảnh</button>
+          <button id="mode-focus" onclick="setGraphMode('focus')" class="seg-btn active">Focus</button>
+          <button id="mode-multihop" onclick="setGraphMode('multihop')" class="seg-btn">Multi-hop</button>
+          <button id="mode-ai" onclick="setGraphMode('ai')" class="seg-btn">Suy luận</button>
+        </div>
+      </div>
+
+      <!-- Global sub-bar -->
+      <div id="global-subbar" class="hidden space-y-1.5 pt-0.5">
+        <select id="global-scope" onchange="reloadGlobalGraph()" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+          <option value="1" selected>Toàn bộ dữ liệu (tất cả nút &amp; cạnh)</option>
+          <option value="0">Xương sống (54 hạt nhân)</option>
+        </select>
+        <div id="global-count-pill" class="px-2.5 py-1 text-[11px] rounded-lg bg-blue-50/70 text-blue-700 font-medium text-center">—</div>
+      </div>
+
+      <!-- Focus sub-bar -->
+      <div id="focus-subbar" class="grid grid-cols-3 gap-1.5 pt-0.5">
+        <select id="ego-hops" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+          <option value="1" selected>1-hop</option>
+          <option value="2">2-hop</option>
+        </select>
+        <select id="ego-density" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+          <option value="24" selected>24 nút</option>
+          <option value="40">40 nút</option>
+          <option value="65">65 nút</option>
+        </select>
+        <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 cursor-pointer hover:bg-slate-100">
+          <input id="ego-cross" type="checkbox" onchange="reloadFocusGraph()" class="rounded text-blue-600" /> Nối chéo
+        </label>
+      </div>
+
+      <!-- Multi-hop sub-bar -->
+      <div id="multihop-subbar" class="hidden space-y-2 pt-0.5">
+        <div class="relative">
+          <input id="mh-src-input" type="text" placeholder="Chính khách A (Nguồn)..." oninput="onMhSearch('src', this.value)"
+                 class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div id="mh-src-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto"></div>
+        </div>
+        <div class="relative">
+          <input id="mh-dst-input" type="text" placeholder="Chính khách B (Đích)..." oninput="onMhSearch('dst', this.value)"
+                 class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div id="mh-dst-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto"></div>
+        </div>
+        <div class="flex gap-1.5">
+          <select id="mh-space" class="flex-1 px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/80 text-slate-700">
+            <option value="politician">Mạng Chính khách</option>
+            <option value="knowledge_graph">Đồ thị 5 loại nút</option>
+          </select>
+          <button onclick="runMultiHop()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm">Tìm đường</button>
+        </div>
+        <div id="mh-mini-steps" class="text-[11px] text-slate-600 max-h-24 overflow-y-auto thin-scroll"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Left of Canvas Workspace: Chuỗi suy luận (optional) + Tìm kiếm -->
+    <div class="space-y-2.5 mt-auto pt-3 pointer-events-auto">
+      <!-- Chuỗi suy luận card (visible ONLY when user clicks '> xem chuỗi suy luận' in chat & AI Mode ON) -->
+      <div id="reasoning-card" class="hidden glass-panel rounded-2xl p-3 flex flex-col max-h-[34vh]">
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 shrink-0">
+          <span class="text-xs font-bold text-emerald-700">Chuỗi suy luận đồ thị</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setGraphMode('ai')" class="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-medium">
+              Vẽ đồ thị
+            </button>
+            <button onclick="hideReasoningCard()" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">✕</button>
+          </div>
+        </div>
+        <div id="reasoning-list" class="mt-2 space-y-1 text-[11px] font-mono text-slate-700 overflow-y-auto thin-scroll pr-1 select-text"></div>
+      </div>
+
+      <!-- Node Search Input (always searches politicians on graph) -->
+      <div class="relative">
+        <div class="flex items-center glass-panel rounded-full px-3.5 py-2 gap-2 focus-within:ring-2 focus-within:ring-blue-500">
+          <span class="text-slate-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
+          </span>
+          <input id="search-input" type="text" placeholder="Tìm kiếm chính trị gia..."
+                 oninput="onSearchInput(this.value)"
+                 class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text" />
+        </div>
+        <div id="search-dropdown" class="hidden absolute bottom-12 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto thin-scroll z-50"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CENTER FLOATING CANVAS CONTROLS -->
+  <div id="canvas-toolbar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-1.5 glass-panel rounded-full px-3 py-1.5 text-xs transition-all duration-200">
+    <button onclick="zoomCanvas(1.25)" title="Phóng to" class="w-7 h-7 rounded-full hover:bg-slate-200 font-bold text-sm">+</button>
+    <button onclick="zoomCanvas(0.8)" title="Thu nhỏ" class="w-7 h-7 rounded-full hover:bg-slate-200 font-bold text-sm">−</button>
+    <button onclick="cy && cy.fit(null, 50)" class="px-2.5 py-1 rounded-full hover:bg-slate-200 font-medium">Căn vừa</button>
+    <select id="canvas-layout" onchange="applyCanvasLayout(this.value)" class="px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs">
+      <option value="concentric" selected>Đồng tâm</option>
+      <option value="cose">Giãn thưa</option>
+      <option value="circle">Vòng tròn</option>
+    </select>
+    <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full hover:bg-slate-100 cursor-pointer">
+      <input id="show-edge-labels" type="checkbox" onchange="toggleCanvasEdgeLabels(this.checked)" /> Nhãn cạnh
+    </label>
+    <button onclick="toggleRightPanel(true)" class="px-2.5 py-1 rounded-full bg-slate-800 text-white hover:bg-slate-700 font-medium">Thông tin node</button>
+  </div>
+
+  <!-- RIGHT FLOATING NODE PORTRAIT PANEL -->
+  <section id="right-panel" class="fixed top-4 right-4 bottom-4 z-20 w-[90vw] sm:w-[400px] lg:w-[420px] flex items-start gap-2 pointer-events-none transition-all duration-200">
+    <button id="btn-close-right" onclick="toggleRightPanel(false)" title="Đóng bảng thông tin node"
+            class="pointer-events-auto w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold text-sm shrink-0 mt-0.5 transition">
+      ✕
+    </button>
+
+    <div class="pointer-events-auto flex-1 h-full flex flex-col gap-2.5 overflow-y-auto thin-scroll pr-0.5 select-text">
+      <!-- 1. Thông tin node -->
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 whitespace-nowrap">Thông tin node</span>
+              <span id="p-comm-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-100 text-cyan-800 whitespace-nowrap">Cụm —</span>
+            </div>
+            <h2 id="p-name" class="text-xl font-bold text-slate-900">—</h2>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <span id="sw-pill" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">σ = —</span>
+            <div class="flex items-center gap-1.5">
+              <a id="btn-wiki-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang Wikipedia gốc của chính trị gia"
+                 class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
+                <span>Wiki</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
+                </svg>
+              </a>
+              <button onclick="focusCurrentNode()" title="Chuyển đồ thị sang Focus vào nhân vật này"
+                      class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-sm flex items-center gap-1 transition">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+                </svg>
+                <span>Focus Node</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
+          <div><span class="font-semibold text-slate-800">Năm sinh:</span> <span id="p-birth">—</span></div>
+          <div><span class="font-semibold text-slate-800">Vào Đảng:</span> <span id="p-party">—</span></div>
+          <div class="col-span-2"><span class="font-semibold text-slate-800">Quê quán:</span> <span id="p-hometown">—</span></div>
+          <div class="col-span-2"><span class="font-semibold text-slate-800">Học vấn:</span> <span id="p-edu">—</span></div>
+        </div>
+        <div id="p-terms" class="mt-2 flex flex-wrap gap-1"></div>
+      </div>
+
+      <!-- 2. 4 SNA Metric Cards -->
+      <div class="grid grid-cols-4 gap-2">
+        <div class="glass-panel rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">PageRank</div>
+          <div id="s-pr" class="text-sm font-bold text-emerald-600 mt-0.5">—</div>
+          <div id="s-pr-rank" class="text-[10px] text-slate-500">#—</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">Betweenness</div>
+          <div id="s-bc" class="text-sm font-bold text-amber-600 mt-0.5">—</div>
+          <div id="s-bc-rank" class="text-[10px] text-slate-500">#—</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">Degree</div>
+          <div id="s-deg" class="text-sm font-bold text-blue-600 mt-0.5">—</div>
+          <div id="s-deg-rank" class="text-[10px] text-slate-500">#—</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">Tổng LK KG</div>
+          <div id="s-kgdeg" class="text-sm font-bold text-violet-600 mt-0.5">—</div>
+          <div id="s-comm-size" class="text-[10px] text-slate-500">Cụm —</div>
+        </div>
+      </div>
+
+      <!-- 3. Two Middle Columns -->
+      <div class="grid grid-cols-2 gap-2.5 flex-1 min-h-[210px]">
+        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden">
+          <h3 class="text-xs font-bold text-slate-800 pb-1.5 border-b border-slate-200">Mạng lưới nhân sự</h3>
+          <div class="mt-2 space-y-2.5 text-[11px] overflow-y-auto thin-scroll pr-1">
+            <div>
+              <div class="font-semibold text-slate-500 mb-1">Tiền nhiệm:</div>
+              <div id="rel-pred" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-500 mb-1">Kế nhiệm:</div>
+              <div id="rel-succ" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-500 mb-1">Cấp trên / Cấp phó:</div>
+              <div id="rel-hier" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-500 mb-1">Đồng lãnh đạo:</div>
+              <div id="rel-colead" class="flex flex-wrap gap-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden">
+          <h3 class="text-xs font-bold text-slate-800 pb-1.5 border-b border-slate-200">Chức danh, sự nghiệp</h3>
+          <div id="p-timeline" class="mt-2 space-y-2 text-[11px] overflow-y-auto thin-scroll pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 4. Bottom Card -->
+      <div class="glass-panel rounded-2xl p-3">
+        <div class="text-xs font-bold text-slate-800 mb-1.5">Hạt nhân cùng cộng đồng</div>
+        <div id="p-comm-hubs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOVER TOOLTIP ON CANVAS -->
+  <div id="canvas-hover-tip" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/90 text-white text-xs px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none"></div>
+
+  <script>
+    let cy = null;
+    let currentPolId = null;
+    let currentMode = 'focus';
+    let aiMode = false;
+    let zenMode = false;
+    let mhSrcId = null;
+    let mhDstId = null;
+    let searchTimer = null;
+    let lastReasoningGraph = null;
+
+    // Multi-session Chatbot state persisted in localStorage
+    const STORAGE_KEY = 'kg_graphrag_sessions_v1';
+    let chatSessions = [];
+    let activeSessionId = null;
+
+    function loadSessionsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            chatSessions = parsed;
+            activeSessionId = chatSessions[0].id;
+            return;
+          }
+        }
+      } catch (e) {}
+      createNewChat(false);
+    }
+
+    function saveSessionsToStorage() {
+      try {
+        // Store up to 15 recent sessions without heavy graph payloads if huge
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(chatSessions.slice(0, 15)));
+      } catch (e) {}
+    }
+
+    function getActiveSession() {
+      return chatSessions.find(s => s.id === activeSessionId) || chatSessions[0];
+    }
+
+    function createNewChat(render = true) {
+      const id = 'chat_' + Date.now();
+      const session = { id, title: 'Cuộc trò chuyện mới', createdAt: Date.now(), turns: [] };
+      chatSessions.unshift(session);
+      activeSessionId = id;
+      saveSessionsToStorage();
+      document.getElementById('chat-history-dropdown').classList.add('hidden');
+      if (render) renderActiveChat();
+    }
+
+    function selectChatSession(id) {
+      activeSessionId = id;
+      document.getElementById('chat-history-dropdown').classList.add('hidden');
+      renderActiveChat();
+    }
+
+    function deleteChatSession(evt, id) {
+      evt.stopPropagation();
+      chatSessions = chatSessions.filter(s => s.id !== id);
+      if (chatSessions.length === 0) {
+        createNewChat(false);
+      } else if (activeSessionId === id) {
+        activeSessionId = chatSessions[0].id;
+      }
+      saveSessionsToStorage();
+      renderChatDropdown();
+      renderActiveChat();
+    }
+
+    function toggleChatDropdown() {
+      const dd = document.getElementById('chat-history-dropdown');
+      const willOpen = dd.classList.contains('hidden');
+      if (willOpen) renderChatDropdown();
+      dd.classList.toggle('hidden');
+    }
+
+    function renderChatDropdown() {
+      const dd = document.getElementById('chat-history-dropdown');
+      dd.innerHTML = chatSessions.map(s => {
+        const isAct = s.id === activeSessionId;
+        const count = s.turns.length;
+        return `
+          <div onclick="selectChatSession('${s.id}')"
+               class="px-3 py-2 rounded-lg cursor-pointer flex items-center justify-between gap-2 text-xs ${isAct ? 'bg-blue-50 text-blue-700 font-semibold' : 'hover:bg-slate-50 text-slate-700'}">
+            <div class="min-w-0 flex-1">
+              <div class="truncate">${escapeHtml(s.title)}</div>
+              <div class="text-[10px] text-slate-400 font-normal">${count} lượt trao đổi</div>
+            </div>
+            <button onclick="deleteChatSession(event, '${s.id}')" title="Xóa đoạn chat" class="text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded">✕</button>
+          </div>`;
+      }).join('');
+    }
+
+    function renderActiveChat() {
+      const sess = getActiveSession();
+      document.getElementById('current-chat-title').textContent = sess ? sess.title : 'Cuộc trò chuyện mới';
+      const box = document.getElementById('rag-messages');
+      if (!sess || sess.turns.length === 0) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const modeNames = { global: 'Global Search', focus: 'Focus Node', multihop: 'Multi-hop' };
+      const modeColors = { global: 'bg-indigo-50 text-indigo-700', focus: 'bg-blue-50 text-blue-700', multihop: 'bg-emerald-50 text-emerald-700' };
+
+      box.innerHTML = '';
+      sess.turns.forEach((turn, idx) => {
+        if (turn.role === 'user') {
+          const uDiv = document.createElement('div');
+          uDiv.className = 'flex justify-end';
+          uDiv.innerHTML = `<div class="max-w-[85%] bg-blue-600 text-white rounded-2xl rounded-br-sm px-3.5 py-2 leading-relaxed shadow-sm">${escapeHtml(turn.content)}</div>`;
+          box.appendChild(uDiv);
+        } else {
+          const mKey = turn.mode || 'global';
+          const hasReasoning = (turn.reasoning_chain && turn.reasoning_chain.length > 0) || (turn.reasoning_graph && turn.reasoning_graph.nodes && turn.reasoning_graph.nodes.length > 0);
+          const aDiv = document.createElement('div');
+          aDiv.className = 'flex flex-col items-start gap-1';
+          aDiv.innerHTML = `
+            <div class="max-w-[92%] bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-slate-700 leading-relaxed shadow-sm">
+              <div class="mb-1"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${modeColors[mKey] || modeColors.global}">${modeNames[mKey] || 'Global'}</span></div>
+              ${renderMarkdown(turn.content)}
+            </div>
+            ${hasReasoning ? `<button onclick="openReasoningFromTurn(${idx})" class="ml-1 text-[11px] font-medium text-slate-500 hover:text-blue-600 transition">&gt; xem chuỗi suy luận</button>` : ''}`;
+          box.appendChild(aDiv);
+        }
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openReasoningFromTurn(turnIdx) {
+      const sess = getActiveSession();
+      if (!sess || !sess.turns[turnIdx]) return;
+      const turn = sess.turns[turnIdx];
+      const list = document.getElementById('reasoning-list');
+      const chains = turn.reasoning_chain || [];
+      list.innerHTML = chains.length
+        ? chains.map(c => `<div class="p-1.5 rounded-lg bg-slate-50 border border-slate-100">• ${escapeHtml(c)}</div>`).join('')
+        : '<div class="text-slate-400">Không có chuỗi bộ ba chi tiết.</div>';
+      document.getElementById('reasoning-card').classList.remove('hidden');
+
+      if (turn.reasoning_graph && (turn.reasoning_graph.nodes || []).length > 0) {
+        lastReasoningGraph = turn.reasoning_graph;
+        setGraphMode('ai');
+      }
+    }
+
+    function hideReasoningCard() {
+      document.getElementById('reasoning-card').classList.add('hidden');
+    }
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function applyThemeUI(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.body.classList.toggle('dark', dark);
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+      const lbl = document.getElementById('theme-label');
+      if (moon && sun && lbl) {
+        moon.classList.toggle('hidden', dark);
+        sun.classList.toggle('hidden', !dark);
+        lbl.textContent = dark ? 'Sáng' : 'Tối';
+      }
+      if (cy) {
+        cy.style()
+          .selector('node')
+          .style({
+            'color': dark ? '#f1f5f9' : '#0f172a',
+            'text-background-color': dark ? '#0f172a' : '#ffffff',
+            'border-color': dark ? '#1e293b' : '#ffffff'
+          })
+          .selector('edge')
+          .style({
+            'line-color': dark ? '#475569' : '#94a3b8',
+            'target-arrow-color': dark ? '#475569' : '#94a3b8',
+            'color': dark ? '#cbd5e1' : '#475569',
+            'text-background-color': dark ? '#0f172a' : '#ffffff'
+          })
+          .selector('node.hl')
+          .style({ 'border-color': dark ? '#f8fafc' : '#0f172a' })
+          .selector('edge.hl')
+          .style({
+            'line-color': dark ? '#60a5fa' : '#2563eb',
+            'target-arrow-color': dark ? '#60a5fa' : '#2563eb',
+            'color': dark ? '#93c5fd' : '#1d4ed8'
+          })
+          .update();
+      }
+    }
+
+    function toggleTheme() {
+      const next = !isDarkMode();
+      localStorage.setItem('kg_theme', next ? 'dark' : 'light');
+      applyThemeUI(next);
+    }
+
+    async function initApp() {
+      const savedTheme = localStorage.getItem('kg_theme');
+      if (savedTheme === 'dark') applyThemeUI(true);
+      loadSessionsFromStorage();
+      renderActiveChat();
+
+      const ov = await (await fetch('/api/overview')).json();
+      const sw = ov.small_world || {};
+      if (sw.small_world_sigma) {
+        document.getElementById('sw-pill').textContent = `Small-World σ=${sw.small_world_sigma}`;
+      }
+      const featured = ov.featured_politicians || [];
+      if (featured.length > 0) {
+        currentPolId = featured[0].id;
+        if (featured.length > 2) {
+          mhSrcId = featured[0].id;
+          mhDstId = featured[2].id;
+          document.getElementById('mh-src-input').value = featured[0].name;
+          document.getElementById('mh-dst-input').value = featured[2].name;
+        }
+        await loadPortrait(featured[0].id, true);
+      }
+    }
+
+    function syncWorkspacePositions() {
+      const topbar = document.getElementById('workspace-topbar');
+      const wsLeft = document.getElementById('workspace-left');
+      const toolbar = document.getElementById('canvas-toolbar');
+      const canvasEl = document.getElementById('cy-canvas');
+
+      if (aiMode && !zenMode) {
+        topbar.style.left = 'calc(33.333333vw + 16px)';
+        wsLeft.style.left = 'calc(33.333333vw + 16px)';
+        toolbar.style.left = '66.666667vw';
+        canvasEl.classList.add('split-ai');
+      } else {
+        topbar.style.left = '16px';
+        wsLeft.style.left = '16px';
+        toolbar.style.left = '50vw';
+        canvasEl.classList.remove('split-ai');
+      }
+    }
+
+    function toggleZenMode() {
+      zenMode = !zenMode;
+      const hideEls = ['btn-zen', 'workspace-left', 'right-panel', 'canvas-toolbar', 'ai-chat-sidebar'];
+      hideEls.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'ai-chat-sidebar') {
+          el.classList.toggle('hidden', zenMode || !aiMode);
+        } else {
+          el.classList.toggle('hidden', zenMode);
+        }
+      });
+      syncWorkspacePositions();
+      if (cy) setTimeout(() => { cy.resize(); cy.fit(null, 50); }, 230);
+    }
+
+    function onHamburgerClick() {
+      if (zenMode) {
+        toggleZenMode();
+        return;
+      }
+      document.getElementById('left-menu').classList.toggle('hidden');
+    }
+
+    function toggleAiMode() {
+      aiMode = !aiMode;
+      const swBtn = document.getElementById('ai-switch');
+      const knob = document.getElementById('ai-knob');
+      const sidebar = document.getElementById('ai-chat-sidebar');
+
+      swBtn.setAttribute('aria-checked', String(aiMode));
+      if (aiMode) {
+        swBtn.classList.replace('bg-slate-200', 'bg-blue-600');
+        knob.classList.replace('translate-x-1', 'translate-x-6');
+        sidebar.classList.remove('hidden');
+        if (window.innerWidth < 1280) {
+          toggleRightPanel(false);
+        }
+      } else {
+        swBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+        knob.classList.replace('translate-x-6', 'translate-x-1');
+        sidebar.classList.add('hidden');
+        hideReasoningCard();
+      }
+      syncWorkspacePositions();
+      if (cy) setTimeout(() => { cy.resize(); cy.fit(null, 50); }, 240);
+    }
+
+    async function setGraphMode(mode) {
+      currentMode = mode;
+      ['global', 'focus', 'multihop', 'ai'].forEach(m => {
+        const btn = document.getElementById('mode-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      document.getElementById('global-subbar').classList.toggle('hidden', mode !== 'global');
+      document.getElementById('focus-subbar').classList.toggle('hidden', mode !== 'focus');
+      document.getElementById('multihop-subbar').classList.toggle('hidden', mode !== 'multihop');
+
+      if (mode === 'global') {
+        await reloadGlobalGraph();
+      } else if (mode === 'focus') {
+        document.getElementById('canvas-layout').value = 'concentric';
+        if (currentPolId) await loadPortrait(currentPolId, true);
+      } else if (mode === 'multihop') {
+        document.getElementById('canvas-layout').value = 'cose';
+        if (mhSrcId && mhDstId) await runMultiHop();
+      } else if (mode === 'ai') {
+        if (lastReasoningGraph && (lastReasoningGraph.nodes || []).length > 0) {
+          document.getElementById('canvas-layout').value = 'cose';
+          renderCanvasGraph(lastReasoningGraph, 'cose');
+        }
+      }
+    }
+
+    function focusCurrentNode() {
+      if (!currentPolId) return;
+      setGraphMode('focus');
+    }
+
+    async function reloadGlobalGraph() {
+      const full = document.getElementById('global-scope').value;
+      const pill = document.getElementById('global-count-pill');
+      pill.textContent = 'Đang tải đồ thị...';
+      const res = await (await fetch(`/api/global_graph?full=${full}&max_nodes=55`)).json();
+      pill.textContent = `${(res.nodes || []).length} nút • ${(res.edges || []).length} liên kết`;
+      renderCanvasGraph(res, full === '1' ? 'preset' : 'cose');
+    }
+
+    function toggleRightPanel(show) {
+      document.getElementById('right-panel').classList.toggle('hidden', !show);
+    }
+
+    function onSearchInput(val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(async () => {
+        const dd = document.getElementById('search-dropdown');
+        if (!val.trim()) { dd.classList.add('hidden'); return; }
+        const items = await (await fetch('/api/search?limit=12&q=' + encodeURIComponent(val))).json();
+        dd.innerHTML = items.length ? items.map(it => `
+          <div onclick="selectSearchNode('${it.id}', '${it.name.replace(/'/g, "\\'")}')"
+               class="px-3.5 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center text-xs">
+            <div><span class="font-semibold text-slate-800">${it.name}</span> <span class="text-slate-400">${it.birth_year || ''}</span></div>
+            <span class="text-slate-500">${it.degree} kết nối</span>
+          </div>
+        `).join('') : '<div class="px-3.5 py-2 text-xs text-slate-500">Không tìm thấy chính trị gia.</div>';
+        dd.classList.remove('hidden');
+      }, 180);
+    }
+
+    function selectSearchNode(id, name) {
+      document.getElementById('search-input').value = name;
+      document.getElementById('search-dropdown').classList.add('hidden');
+      loadPortrait(id, currentMode === 'focus');
+    }
+
+    function onAiInput(val) {
+      const slashMenu = document.getElementById('slash-menu');
+      if (val.trimStart().startsWith('/') && !val.includes(' ')) {
+        slashMenu.classList.remove('hidden');
+      } else {
+        slashMenu.classList.add('hidden');
+      }
+    }
+
+    function pickSlashCmd(cmd) {
+      const inp = document.getElementById('ai-chat-input');
+      inp.value = cmd;
+      document.getElementById('slash-menu').classList.add('hidden');
+      inp.focus();
+    }
+
+    async function sendAiChat() {
+      document.getElementById('slash-menu').classList.add('hidden');
+      const inp = document.getElementById('ai-chat-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      await dispatchGraphRAG(q);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(rawText) {
+      const escaped = escapeHtml(rawText || '');
+      const formatInline = s => s
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 bg-slate-100 rounded text-[11px] font-mono text-pink-600">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em class="italic">$1</em>');
+
+      const lines = escaped.split(/\r?\n/);
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) { closeLists(); continue; }
+        const hMatch = trimmed.match(/^#{1,4}\s+(.*)$/);
+        if (hMatch) {
+          closeLists();
+          html += `<div class="font-bold text-slate-900 mt-2 mb-1">${formatInline(hMatch[1])}</div>`;
+          continue;
+        }
+        const ulMatch = trimmed.match(/^(?:\*|-|•)\s+(.*)$/);
+        if (ulMatch) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${formatInline(ulMatch[1])}</li>`;
+          continue;
+        }
+        const olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${formatInline(olMatch[1])}</li>`;
+          continue;
+        }
+        closeLists();
+        html += `<p>${formatInline(trimmed)}</p>`;
+      }
+      closeLists();
+      return `<div class="md-body">${html}</div>`;
+    }
+
+    async function dispatchGraphRAG(queryText) {
+      const sess = getActiveSession();
+      const msgBox = document.getElementById('rag-messages');
+      const space = document.getElementById('mh-space').value;
+
+      if (sess.turns.length === 0) {
+        sess.title = queryText.length > 34 ? queryText.slice(0, 34) + '…' : queryText;
+        document.getElementById('current-chat-title').textContent = sess.title;
+      }
+
+      const historySnapshot = sess.turns.slice(-6).map(t => ({ role: t.role, content: t.content }));
+      sess.turns.push({ role: 'user', content: queryText });
+      renderActiveChat();
+
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'flex justify-start';
+      loadingDiv.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      msgBox.appendChild(loadingDiv);
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      const resp = await fetch('/api/graphrag/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: queryText,
+          pol_id: currentPolId,
+          source_id: mhSrcId,
+          target_id: mhDstId,
+          multihop_space: space,
+          history: historySnapshot
+        })
+      });
+      const res = await resp.json();
+      loadingDiv.remove();
+
+      const ansText = res.ok ? res.answer : ('Lỗi: ' + res.error);
+      sess.turns.push({
+        role: 'assistant',
+        content: ansText,
+        mode: res.mode || 'global',
+        reasoning_chain: res.reasoning_chain || [],
+        reasoning_graph: res.reasoning_graph || null
+      });
+      saveSessionsToStorage();
+      renderActiveChat();
+    }
+
+    async function loadPortrait(polId, updateCanvas = true) {
+      currentPolId = polId;
+      toggleRightPanel(true);
+      const hops = document.getElementById('ego-hops').value;
+      const maxNodes = document.getElementById('ego-density').value;
+      const cross = document.getElementById('ego-cross').checked ? '1' : '0';
+      const resp = await fetch(`/api/portrait/${encodeURIComponent(polId)}?hops=${hops}&max_nodes=${maxNodes}&cross=${cross}`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+
+      const p = data.profile;
+      const s = data.sna;
+      document.getElementById('p-name').textContent = p.name;
+      const wikiBtn = document.getElementById('btn-wiki-link');
+      if (wikiBtn) wikiBtn.href = p.wiki_url || ('https://vi.wikipedia.org/wiki/' + encodeURIComponent(p.name.replace(/ /g, '_')));
+      document.getElementById('p-birth').textContent = (p.birth_year && String(p.birth_year) !== '0') ? p.birth_year : 'Không rõ';
+      document.getElementById('p-party').textContent = p.party || 'Không rõ';
+      document.getElementById('p-hometown').textContent = p.hometown || 'Không rõ';
+      document.getElementById('p-edu').textContent = p.education || 'Không rõ';
+      document.getElementById('p-comm-badge').textContent = s.community_id ? `Cụm C${s.community_id}` : 'Ngoài cụm';
+
+      document.getElementById('s-pr').textContent = s.pagerank;
+      document.getElementById('s-pr-rank').textContent = `#${s.pagerank_rank}/${s.total_politicians}`;
+      document.getElementById('s-bc').textContent = s.betweenness;
+      document.getElementById('s-bc-rank').textContent = `#${s.betweenness_rank}/${s.total_politicians}`;
+      document.getElementById('s-deg').textContent = s.sub_degree;
+      document.getElementById('s-deg-rank').textContent = `#${s.degree_rank}`;
+      document.getElementById('s-kgdeg').textContent = s.kg_degree;
+      document.getElementById('s-comm-size').textContent = `${s.community_size} TV`;
+
+      document.getElementById('p-terms').innerHTML = (data.party_terms || []).map(t =>
+        `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-red-50 text-red-700 border border-red-200">${t.term}</span>`
+      ).join('');
+
+      document.getElementById('p-comm-hubs').innerHTML = (s.community_hubs || []).map(h =>
+        `<button onclick="loadPortrait('${h.id}', false)" class="px-2 py-0.5 rounded-full bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200">${h.name} (${h.degree})</button>`
+      ).join('');
+
+      const mkChips = (arr, cls) => arr.length ? arr.map(x =>
+        `<button onclick="loadPortrait('${x.id}', false)" class="px-2 py-0.5 rounded-lg ${cls} border text-left hover:opacity-85">
+          <span class="font-medium">${x.name}</span>${x.role ? ` <span class="opacity-75">(${x.role})</span>` : ''}
+        </button>`
+      ).join('') : '<span class="text-slate-400">Không có</span>';
+
+      document.getElementById('rel-pred').innerHTML = mkChips(data.relations.predecessors, 'bg-amber-50 text-amber-800 border-amber-200');
+      document.getElementById('rel-succ').innerHTML = mkChips(data.relations.successors, 'bg-emerald-50 text-emerald-800 border-emerald-200');
+      const hier = [...data.relations.superiors.map(x => ({...x, role: 'Cấp trên: ' + x.role})),
+                    ...data.relations.deputies.map(x => ({...x, role: 'Cấp phó: ' + x.role}))];
+      document.getElementById('rel-hier').innerHTML = mkChips(hier, 'bg-violet-50 text-violet-800 border-violet-200');
+      document.getElementById('rel-colead').innerHTML = data.relations.co_leaders.length
+        ? data.relations.co_leaders.map(x =>
+            `<button onclick="loadPortrait('${x.id}', false)" class="px-2 py-0.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">${x.name}</button>`
+          ).join('')
+        : '<span class="text-slate-400">Không có</span>';
+
+      const tlColors = {
+        ROSE_FROM_GRASSROOTS: 'border-l-purple-500 bg-purple-50/40',
+        TRANSFERRED_TO: 'border-l-amber-500 bg-amber-50/40',
+        PROMOTED_TO_CENTRAL: 'border-l-rose-500 bg-rose-50/40',
+        HELD_POSITION: 'border-l-emerald-500 bg-slate-50/80',
+      };
+      document.getElementById('p-timeline').innerHTML = data.timeline.length
+        ? data.timeline.map(ev => `
+          <div class="p-2 rounded-lg border border-slate-200 border-l-4 ${tlColors[ev.type] || 'border-l-slate-400'}">
+            <div class="flex justify-between items-start gap-1.5">
+              <span class="font-semibold text-slate-800">${ev.title}</span>
+              <span class="text-[10px] font-mono px-1 bg-white rounded border border-slate-200 shrink-0">${ev.year || '?'}</span>
+            </div>
+            <div class="text-[10px] text-slate-600 mt-0.5">${ev.detail}</div>
+          </div>
+        `).join('')
+        : '<div class="text-slate-400">Chưa có dữ liệu.</div>';
+
+      if (updateCanvas && currentMode === 'focus') {
+        renderCanvasGraph(data.ego_graph, document.getElementById('canvas-layout').value);
+      }
+    }
+
+    function reloadFocusGraph() {
+      if (currentPolId && currentMode === 'focus') loadPortrait(currentPolId, true);
+    }
+
+    function onMhSearch(which, val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(async () => {
+        const dd = document.getElementById(`mh-${which}-dd`);
+        if (!val.trim()) { dd.classList.add('hidden'); return; }
+        const items = await (await fetch('/api/search?limit=10&q=' + encodeURIComponent(val))).json();
+        dd.innerHTML = items.map(it => `
+          <div onclick="selectMh('${which}', '${it.id}', '${it.name.replace(/'/g, "\\'")}')"
+               class="px-3 py-1.5 hover:bg-blue-50 cursor-pointer border-b border-slate-100 text-xs flex justify-between">
+            <span class="font-medium">${it.name}</span>
+            <span class="text-slate-400">${it.degree}</span>
+          </div>
+        `).join('') || '<div class="px-3 py-1.5 text-xs text-slate-400">Không thấy</div>';
+        dd.classList.remove('hidden');
+      }, 180);
+    }
+
+    function selectMh(which, id, name) {
+      if (which === 'src') mhSrcId = id; else mhDstId = id;
+      document.getElementById(`mh-${which}-input`).value = name;
+      document.getElementById(`mh-${which}-dd`).classList.add('hidden');
+    }
+
+    async function runMultiHop() {
+      if (!mhSrcId || !mhDstId) return;
+      const space = document.getElementById('mh-space').value;
+      const res = await (await fetch(`/api/multihop?source=${encodeURIComponent(mhSrcId)}&target=${encodeURIComponent(mhDstId)}&mode=${space}`)).json();
+      const box = document.getElementById('mh-mini-steps');
+      if (!res.found) {
+        box.innerHTML = `<span class="text-rose-600">${res.error}</span>`;
+        return;
+      }
+      box.innerHTML = `<div class="font-semibold text-blue-700 mb-1">${res.hop_count} hop (${res.path_count} đường):</div>` +
+        res.paths.slice(0, 2).map((p, i) => `<div>#${i+1}: ${p.nodes.join(' → ')}</div>`).join('');
+      renderCanvasGraph(res.graph, 'cose');
+    }
+
+    function getLayoutConfig(name) {
+      if (name === 'concentric') {
+        return {
+          name: 'concentric',
+          animate: false,
+          padding: 80,
+          nodeDimensionsIncludeLabels: true,
+          avoidOverlap: true,
+          minNodeSpacing: 105,
+          spacingFactor: 1.55,
+          concentric: node => node.data('isFocus') ? 10 : (node.data('nodeType') === 'Politician' ? 2 : 5),
+          levelWidth: () => 2
+        };
+      }
+      if (name === 'circle') {
+        return {
+          name: 'circle',
+          animate: false,
+          padding: 80,
+          nodeDimensionsIncludeLabels: true,
+          avoidOverlap: true,
+          spacingFactor: 1.55
+        };
+      }
+      return {
+        name: 'cose',
+        animate: false,
+        padding: 70,
+        nodeDimensionsIncludeLabels: true,
+        nodeOverlap: 80,
+        nodeRepulsion: 120000,
+        idealEdgeLength: 165,
+        edgeElasticity: 32,
+        componentSpacing: 90,
+        gravity: 0.45,
+        numIter: 1200
+      };
+    }
+
+    function resolveNodeLabelOverlaps(cyInstance) {
+      if (!cyInstance) return;
+      const nodes = cyInstance.nodes();
+      if (nodes.length <= 1) return;
+
+      const boxes = [];
+      nodes.forEach(n => {
+        const pos = n.position();
+        const text = String(n.data('label') || '');
+        const approxLines = Math.max(1, Math.min(3, Math.ceil(text.length / 16)));
+        const boxW = Math.max(135, Math.min(165, text.length * 7 + 40));
+        const boxH = 42 + approxLines * 16;
+        boxes.push({
+          node: n,
+          isFocus: Boolean(n.data('isFocus')),
+          x: pos.x,
+          y: pos.y,
+          offsetY: 14 + (approxLines - 1) * 6,
+          hw: boxW / 2,
+          hh: boxH / 2
+        });
+      });
+
+      const iterations = 260;
+      for (let iter = 0; iter < iterations; iter++) {
+        let moved = false;
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i];
+            const b = boxes[j];
+            const dx = b.x - a.x;
+            const dy = (b.y + b.offsetY) - (a.y + a.offsetY);
+            const overlapX = (a.hw + b.hw) - Math.abs(dx);
+            const overlapY = (a.hh + b.hh) - Math.abs(dy);
+
+            if (overlapX > 0 && overlapY > 0) {
+              moved = true;
+              let pushX = 0;
+              let pushY = 0;
+              if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
+                const angle = (i * 1.9 + j * 2.7) % (Math.PI * 2);
+                pushX = Math.cos(angle) * 35;
+                pushY = Math.sin(angle) * 35;
+              } else if (overlapX < overlapY) {
+                pushX = (dx >= 0 ? 1 : -1) * (overlapX * 0.58 + 2);
+              } else {
+                pushY = (dy >= 0 ? 1 : -1) * (overlapY * 0.58 + 2);
+              }
+
+              if (a.isFocus && !b.isFocus) {
+                b.x += pushX * 1.6; b.y += pushY * 1.6;
+              } else if (b.isFocus && !a.isFocus) {
+                a.x -= pushX * 1.6; a.y -= pushY * 1.6;
+              } else {
+                a.x -= pushX; a.y -= pushY;
+                b.x += pushX; b.y += pushY;
+              }
+            }
+          }
+        }
+        if (!moved) break;
+      }
+
+      cyInstance.batch(() => {
+        boxes.forEach(b => b.node.position({ x: b.x, y: b.y }));
+      });
+    }
+
+    function applyCanvasLayout(name) {
+      if (!cy) return;
+      cy.layout(getLayoutConfig(name)).run();
+      resolveNodeLabelOverlaps(cy);
+      cy.fit(null, 65);
+    }
+
+    function zoomCanvas(factor) {
+      if (!cy) return;
+      const z = cy.zoom() * factor;
+      cy.zoom({ level: Math.max(0.05, Math.min(3.5, z)), renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+    }
+
+    function toggleCanvasEdgeLabels(show) {
+      if (!cy) return;
+      cy.edges().style('label', show ? ele => ele.data('label') : '');
+    }
+
+    function renderCanvasGraph(graphData, layoutName) {
+      const showEdgeLabels = document.getElementById('show-edge-labels').checked || currentMode === 'multihop' || currentMode === 'ai';
+      const hoverTip = document.getElementById('canvas-hover-tip');
+      const isLargeFull = (graphData.nodes || []).length > 250;
+
+      const elements = [
+        ...(graphData.nodes || []).map(n => {
+          const item = {
+            data: {
+              id: n.id, label: n.name, color: n.color,
+              nodeType: n.label, isFocus: n.is_focus, deg: n.degree || 1
+            }
+          };
+          if (n.position) item.position = n.position;
+          return item;
+        }),
+        ...(graphData.edges || []).map(e => ({
+          data: { id: e.id, source: e.source, target: e.target, label: e.label, detail: e.detail || '' }
+        }))
+      ];
+
+      cy = cytoscape({
+        container: document.getElementById('cy-canvas'),
+        elements,
+        minZoom: isLargeFull ? 0.05 : 0.15,
+        maxZoom: 3.5,
+        wheelSensitivity: 0.25,
+        hideEdgesOnViewport: isLargeFull,
+        textureOnViewport: isLargeFull,
+        pixelRatio: isLargeFull ? 1 : 'auto',
+        style: [
+          {
+            selector: 'node',
+            style: {
+              'background-color': 'data(color)',
+              'label': 'data(label)',
+              'color': isDarkMode() ? '#f1f5f9' : '#0f172a',
+              'font-size': ele => ele.data('isFocus') ? '12px' : '10px',
+              'font-weight': ele => ele.data('isFocus') ? 'bold' : 'normal',
+              'min-zoomed-font-size': isLargeFull ? 10 : 0,
+              'text-valign': 'bottom',
+              'text-margin-y': 5,
+              'text-background-color': isDarkMode() ? '#0f172a' : '#ffffff',
+              'text-background-opacity': isLargeFull ? 0.75 : 0.88,
+              'text-background-padding': '2px',
+              'text-background-shape': 'roundrectangle',
+              'width': ele => ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16),
+              'height': ele => ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16),
+              'border-width': ele => ele.data('isFocus') ? 3 : (isLargeFull ? 0.5 : 1.5),
+              'border-color': isDarkMode() ? '#1e293b' : '#ffffff',
+              'text-wrap': 'wrap',
+              'text-max-width': '115px'
+            }
+          },
+          {
+            selector: 'edge',
+            style: {
+              'width': isLargeFull ? 0.7 : 1.2,
+              'opacity': isLargeFull ? (isDarkMode() ? 0.28 : 0.20) : (currentMode === 'multihop' || currentMode === 'ai' ? 0.85 : 0.48),
+              'line-color': isDarkMode() ? '#64748b' : '#94a3b8',
+              'target-arrow-color': isDarkMode() ? '#64748b' : '#94a3b8',
+              'target-arrow-shape': (currentMode === 'global') ? 'none' : 'triangle',
+              'arrow-scale': 0.8,
+              'curve-style': isLargeFull ? 'haystack' : 'bezier',
+              'label': (!isLargeFull && showEdgeLabels) ? 'data(label)' : '',
+              'font-size': '8px',
+              'color': isDarkMode() ? '#cbd5e1' : '#475569',
+              'text-rotation': 'autorotate',
+              'text-background-color': isDarkMode() ? '#0f172a' : '#ffffff',
+              'text-background-opacity': 0.9,
+              'text-background-padding': '1px'
+            }
+          },
+          { selector: 'node.hl', style: { 'border-color': isDarkMode() ? '#f8fafc' : '#0f172a', 'border-width': 2.5, 'z-index': 999 } },
+          {
+            selector: 'edge.hl',
+            style: {
+              'width': 2.5, 'opacity': 1,
+              'line-color': isDarkMode() ? '#60a5fa' : '#2563eb',
+              'target-arrow-color': isDarkMode() ? '#60a5fa' : '#2563eb',
+              'label': 'data(label)',
+              'color': isDarkMode() ? '#93c5fd' : '#1d4ed8',
+              'font-weight': 'bold', 'z-index': 999
+            }
+          },
+          { selector: '.dim', style: { 'opacity': isLargeFull ? 0.08 : 0.14 } }
+        ],
+        layout: { name: 'preset' }
+      });
+
+      if (!isLargeFull && layoutName !== 'preset') {
+        cy.layout(getLayoutConfig(layoutName)).run();
+        resolveNodeLabelOverlaps(cy);
+      }
+      cy.fit(null, isLargeFull ? 40 : 65);
+
+      cy.on('mouseover', 'node', evt => {
+        const node = evt.target;
+        const connEdges = node.connectedEdges();
+        const connNodes = connEdges.connectedNodes().union(node);
+        cy.elements().addClass('dim');
+        connNodes.removeClass('dim').addClass('hl');
+        connEdges.removeClass('dim').addClass('hl');
+        hoverTip.textContent = `${node.data('label')} (${node.data('nodeType')}) — ${connEdges.length} liên kết`;
+        hoverTip.classList.remove('hidden');
+      });
+
+      cy.on('mouseout', 'node', () => {
+        cy.elements().removeClass('dim hl');
+        hoverTip.classList.add('hidden');
+      });
+
+      cy.on('mouseover', 'edge', evt => {
+        const edge = evt.target;
+        edge.addClass('hl');
+        const d = edge.data();
+        hoverTip.textContent = `Quan hệ: ${d.label}${d.detail ? ' (' + d.detail + ')' : ''}`;
+        hoverTip.classList.remove('hidden');
+      });
+
+      cy.on('mouseout', 'edge', evt => {
+        evt.target.removeClass('hl');
+        hoverTip.classList.add('hidden');
+      });
+
+      cy.on('tap', 'node', evt => {
+        const d = evt.target.data();
+        if (d.nodeType === 'Politician') {
+          loadPortrait(d.id, false);
+        }
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

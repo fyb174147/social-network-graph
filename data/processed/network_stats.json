@@ -1,0 +1,478 @@
+{
+  "bfs_trace": {
+    "seed_pages_used": 28,
+    "total_checked": 17919,
+    "topic_drift_filtered": 9087,
+    "disambig_filtered": 1608,
+    "pure_bfs_count": 3015,
+    "fallback_refill_count": 0,
+    "max_bfs_depth": 4,
+    "depth_distribution": {
+      "0": 6,
+      "1": 1410,
+      "2": 991,
+      "3": 416,
+      "4": 192
+    }
+  },
+  "llm_canonicalization": {
+    "model": "qwen3.5-custom:latest",
+    "total_raw_unique": 5379,
+    "after_deterministic_unique": 5171,
+    "llm_candidates": 1757,
+    "cache_hits": 1744,
+    "llm_batches": 1,
+    "llm_accepted": 4,
+    "guardrail_rejected": 9,
+    "llm_errors": 0,
+    "final_canonical_unique": 4669,
+    "elapsed_llm_seconds": 32.43
+  },
+  "stats": {
+    "total_nodes": 8651,
+    "total_edges": 76135,
+    "node_labels": {
+      "Politician": 3093,
+      "Location": 68,
+      "Position": 4759,
+      "Organization": 726,
+      "Term": 5
+    },
+    "relation_types": {
+      "NATIVE_OF": 2034,
+      "HELD_POSITION": 9700,
+      "BELONGS_TO_ORG": 5602,
+      "SUCCESSOR_OF": 4317,
+      "PREDECESSOR_OF": 4317,
+      "CO_LEADER": 41414,
+      "DEPUTY_OF": 307,
+      "DELEGATE_OF": 556,
+      "CENTRAL_COMMITTEE_MEMBER": 466,
+      "TRANSFERRED_TO": 1008,
+      "ROSE_FROM_GRASSROOTS": 678,
+      "PROMOTED_TO_CENTRAL": 113
+    },
+    "avg_degree": 16.8,
+    "max_degree": 1146,
+    "density": "0.001001",
+    "politician_count": 3015,
+    "politician_components": 529,
+    "largest_connected_component_size": 2465,
+    "edge_types": {
+      "NATIVE_OF": 2034,
+      "HELD_POSITION": 11028,
+      "BELONGS_TO_ORG": 7128,
+      "SUCCESSOR_OF": 5679,
+      "PREDECESSOR_OF": 5679,
+      "CO_LEADER": 41414,
+      "DEPUTY_OF": 307,
+      "DELEGATE_OF": 556,
+      "CENTRAL_COMMITTEE_MEMBER": 466,
+      "TRANSFERRED_TO": 1008,
+      "ROSE_FROM_GRASSROOTS": 678,
+      "PROMOTED_TO_CENTRAL": 113,
+      "ELECTED": 7,
+      "APPOINTED": 7,
+      "SUCCEEDS_ORGANIZATION": 13,
+      "DISMISSED": 9,
+      "CONFIRMED": 7,
+      "SUBORDINATE_TO": 2
+    }
+  },
+  "small_world": {
+    "lcc_nodes": 2465,
+    "lcc_edges": 21768,
+    "avg_degree": 17.662,
+    "avg_shortest_path_length": 3.9709,
+    "diameter": 14,
+    "avg_clustering": 0.4246,
+    "random_baseline": {
+      "c_rand_empirical": 0.0074,
+      "l_rand_empirical": 2.9905,
+      "c_rand_theoretical": 0.0072,
+      "l_rand_theoretical": 2.7199
+    },
+    "small_world_gamma": 57.59,
+    "small_world_lambda": 1.3278,
+    "small_world_sigma": 43.37,
+    "is_small_world": true
+  },
+  "centralities": {
+    "top_degree": [
+      {
+        "id": "pol_trần_quốc_vượng",
+        "name": "Trần Quốc Vượng",
+        "score": 0.04579,
+        "hometown": "An Ninh, Tiền Hải, Thái Bình, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_thanh_hải_(nữ_chính_khách)",
+        "name": "Nguyễn Thanh Hải",
+        "score": 0.03417,
+        "hometown": "Hàng Bài, Hoàn Kiếm, Hà Nội, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_trần_sỹ_thanh",
+        "name": "Trần Sỹ Thanh",
+        "score": 0.03351,
+        "hometown": "Thanh Giang, Thanh Chương, Nghệ An, Việt Nam Dân chủ Cộng hòa (nay là Bích Hào, Nghệ An)"
+      },
+      {
+        "id": "pol_nguyễn_đình_trung_(sinh_năm_1973)",
+        "name": "Nguyễn Đình Trung",
+        "score": 0.03318,
+        "hometown": "xã Vĩnh Thành, huyện Yên Thành, tỉnh Nghệ An"
+      },
+      {
+        "id": "pol_nguyễn_thiện_nhân",
+        "name": "Nguyễn Thiện Nhân",
+        "score": 0.03251,
+        "hometown": "huyện Châu Thành, tỉnh Trà Vinh"
+      },
+      {
+        "id": "pol_phùng_quang_thanh",
+        "name": "Phùng Quang Thanh",
+        "score": 0.03218,
+        "hometown": "Thạch Đà, Yên Lãng, Vĩnh Yên (nay là Yên Lãng, Hà Nội)"
+      },
+      {
+        "id": "pol_võ_trọng_việt",
+        "name": "Võ Trọng Việt",
+        "score": 0.03218,
+        "hometown": "xã Đức Hòa, huyện Đức Thọ, Hà Tĩnh, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_đức_kiên_(ninh_bình)",
+        "name": "Nguyễn Đức Kiên",
+        "score": 0.03185,
+        "hometown": "xã Khánh Thủy, huyện Yên Khánh, tỉnh Ninh Bình, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_phạm_gia_khiêm",
+        "name": "Phạm Gia Khiêm",
+        "score": 0.03152,
+        "hometown": "Xã Đông Ngạc, huyện Từ Liêm (nay là phường Đông Ngạc), thành phố Hà Nội"
+      },
+      {
+        "id": "pol_lê_thanh_hải_(chính_khách)",
+        "name": "Lê Thanh Hải",
+        "score": 0.03119,
+        "hometown": "Tam Hiệp, Châu Thành, Mỹ Tho (nay là Tiền Giang), Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_phạm_quý_tỵ",
+        "name": "Phạm Quý Tỵ",
+        "score": 0.03119,
+        "hometown": "xã Nham Sơn, huyện Yên Dũng, tỉnh Bắc Giang"
+      },
+      {
+        "id": "pol_nguyễn_sinh_hùng",
+        "name": "Nguyễn Sinh Hùng",
+        "score": 0.03086,
+        "hometown": "Kim Liên, Nam Đàn, Nghệ An, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_phú_trọng",
+        "name": "Nguyễn Phú Trọng",
+        "score": 0.03052,
+        "hometown": "Đông Ngàn, Bắc Ninh, Bắc Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_nguyễn_quốc_triệu",
+        "name": "Nguyễn Quốc Triệu",
+        "score": 0.03052,
+        "hometown": "Gia Lương, Bắc Ninh, Bắc Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_lê_hồng_quang_(an_giang)",
+        "name": "Lê Hồng Quang",
+        "score": 0.03052,
+        "hometown": "xã Vĩnh Bình Nam, huyện Vĩnh Thuận, tỉnh Kiên Giang, Việt Nam"
+      }
+    ],
+    "top_pagerank": [
+      {
+        "id": "pol_trần_quốc_vượng",
+        "name": "Trần Quốc Vượng",
+        "score": 0.00218,
+        "hometown": "An Ninh, Tiền Hải, Thái Bình, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_phùng_quang_thanh",
+        "name": "Phùng Quang Thanh",
+        "score": 0.00208,
+        "hometown": "Thạch Đà, Yên Lãng, Vĩnh Yên (nay là Yên Lãng, Hà Nội)"
+      },
+      {
+        "id": "pol_nguyễn_thiện_nhân",
+        "name": "Nguyễn Thiện Nhân",
+        "score": 0.00204,
+        "hometown": "huyện Châu Thành, tỉnh Trà Vinh"
+      },
+      {
+        "id": "pol_nguyễn_sinh_hùng",
+        "name": "Nguyễn Sinh Hùng",
+        "score": 0.00196,
+        "hometown": "Kim Liên, Nam Đàn, Nghệ An, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_phú_trọng",
+        "name": "Nguyễn Phú Trọng",
+        "score": 0.00195,
+        "hometown": "Đông Ngàn, Bắc Ninh, Bắc Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_phạm_gia_khiêm",
+        "name": "Phạm Gia Khiêm",
+        "score": 0.00187,
+        "hometown": "Xã Đông Ngạc, huyện Từ Liêm (nay là phường Đông Ngạc), thành phố Hà Nội"
+      },
+      {
+        "id": "pol_trần_sỹ_thanh",
+        "name": "Trần Sỹ Thanh",
+        "score": 0.00179,
+        "hometown": "Thanh Giang, Thanh Chương, Nghệ An, Việt Nam Dân chủ Cộng hòa (nay là Bích Hào, Nghệ An)"
+      },
+      {
+        "id": "pol_nguyễn_thanh_hải_(nữ_chính_khách)",
+        "name": "Nguyễn Thanh Hải",
+        "score": 0.00171,
+        "hometown": "Hàng Bài, Hoàn Kiếm, Hà Nội, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_vũ_văn_ninh",
+        "name": "Vũ Văn Ninh",
+        "score": 0.00169,
+        "hometown": "Nam Định, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_lê_hồng_anh",
+        "name": "Lê Hồng Anh",
+        "score": 0.00169,
+        "hometown": "An Giang, Việt Nam"
+      },
+      {
+        "id": "pol_nguyễn_mạnh_cầm",
+        "name": "Nguyễn Mạnh Cầm",
+        "score": 0.00168,
+        "hometown": "Thành phố Vinh, Nghệ An, Trung Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_lê_thanh_hải_(chính_khách)",
+        "name": "Lê Thanh Hải",
+        "score": 0.00168,
+        "hometown": "Tam Hiệp, Châu Thành, Mỹ Tho (nay là Tiền Giang), Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_trần_đức_lương",
+        "name": "Trần Đức Lương",
+        "score": 0.00159,
+        "hometown": "Phổ Khánh, Đức Phổ, Quảng Ngãi, Trung Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_đinh_tiến_dũng",
+        "name": "Đinh Tiến Dũng",
+        "score": 0.00158,
+        "hometown": "Xã Ninh Giang, huyện Hoa Lư, tỉnh Ninh Bình, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_trần_thanh_mẫn",
+        "name": "Trần Thanh Mẫn",
+        "score": 0.00157,
+        "hometown": "Thạnh Xuân, Thuận Nhơn, Phong Dinh, Việt Nam Cộng hòa"
+      }
+    ],
+    "top_betweenness": [
+      {
+        "id": "pol_nguyễn_hữu_có",
+        "name": "Nguyễn Hữu Có",
+        "score": 0.0276,
+        "hometown": "Nam Kỳ"
+      },
+      {
+        "id": "pol_trần_đức_lương",
+        "name": "Trần Đức Lương",
+        "score": 0.02679,
+        "hometown": "Phổ Khánh, Đức Phổ, Quảng Ngãi, Trung Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_nguyễn_văn_thiện_(thiếu_tướng)",
+        "name": "Nguyễn Văn Thiện",
+        "score": 0.02208,
+        "hometown": "phường An Sinh, tỉnh Quảng Ninh"
+      },
+      {
+        "id": "pol_trần_quốc_vượng",
+        "name": "Trần Quốc Vượng",
+        "score": 0.02183,
+        "hometown": "An Ninh, Tiền Hải, Thái Bình, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_duy_ngọc",
+        "name": "Nguyễn Duy Ngọc",
+        "score": 0.02175,
+        "hometown": "Lương Bằng, Kim Động, Hưng Yên, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_trương_hòa_bình",
+        "name": "Trương Hòa Bình",
+        "score": 0.02071,
+        "hometown": "Phước Vĩnh Đông, Cần Giuộc, Long An, Việt Nam Cộng hòa"
+      },
+      {
+        "id": "pol_hứa_thế_hữu",
+        "name": "Hứa Thế Hữu",
+        "score": 0.01966,
+        "hometown": "Tân huyện, Hà Nam, Đại Thanh"
+      },
+      {
+        "id": "pol_phạm_minh_chính",
+        "name": "Phạm Minh Chính",
+        "score": 0.01915,
+        "hometown": "Hoa Lộc, Hậu Lộc, Thanh Hóa, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_minh_triết",
+        "name": "Nguyễn Minh Triết",
+        "score": 0.01838,
+        "hometown": "Phú An, Bến Cát, Thủ Dầu Một, Nam Kỳ, Liên bang Đông Dương"
+      },
+      {
+        "id": "pol_nguyễn_văn_chi_(sinh_năm_1945)",
+        "name": "Nguyễn Văn Chi",
+        "score": 0.01679,
+        "hometown": "Hòa Tiến, Hòa Vang, Đà Nẵng"
+      },
+      {
+        "id": "pol_võ_trọng_việt",
+        "name": "Võ Trọng Việt",
+        "score": 0.01671,
+        "hometown": "xã Đức Hòa, huyện Đức Thọ, Hà Tĩnh, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_nguyễn_đình_trung_(sinh_năm_1973)",
+        "name": "Nguyễn Đình Trung",
+        "score": 0.01611,
+        "hometown": "xã Vĩnh Thành, huyện Yên Thành, tỉnh Nghệ An"
+      },
+      {
+        "id": "pol_vương_đình_huệ",
+        "name": "Vương Đình Huệ",
+        "score": 0.01575,
+        "hometown": "Nghi Xuân, Nghi Lộc, Nghệ An, Việt Nam Dân chủ Cộng hòa"
+      },
+      {
+        "id": "pol_huỳnh_đảm",
+        "name": "Huỳnh Đảm",
+        "score": 0.01571,
+        "hometown": "xã Tân Thành, thành phố Cà Mau, tỉnh Cà Mau"
+      },
+      {
+        "id": "pol_hoàng_xuân_lãm",
+        "name": "Hoàng Xuân Lãm",
+        "score": 0.01554,
+        "hometown": "Trung Kỳ"
+      }
+    ]
+  },
+  "communities": [
+    {
+      "community_id": 1,
+      "size": 749,
+      "key_figures": [
+        "Trần Sỹ Thanh",
+        "Trương Hòa Bình",
+        "Lê Quang Tùng",
+        "Lê Minh Trí",
+        "Nguyễn Hòa Bình"
+      ]
+    },
+    {
+      "community_id": 2,
+      "size": 524,
+      "key_figures": [
+        "Trần Quốc Vượng",
+        "Nguyễn Thanh Hải",
+        "Nguyễn Đình Trung",
+        "Nguyễn Thiện Nhân",
+        "Phùng Quang Thanh"
+      ]
+    },
+    {
+      "community_id": 3,
+      "size": 330,
+      "key_figures": [
+        "Nguyễn Thị Thu Hà",
+        "Trần Văn Minh",
+        "Võ Văn Thưởng",
+        "Trần Trí Quang",
+        "Nguyễn Hữu Cầu"
+      ]
+    },
+    {
+      "community_id": 4,
+      "size": 311,
+      "key_figures": [
+        "Nguyễn Văn Trân",
+        "Hoàng Thế Thiện",
+        "Nguyễn Hữu Thọ",
+        "Phan Anh",
+        "Huỳnh Đảm"
+      ]
+    },
+    {
+      "community_id": 5,
+      "size": 177,
+      "key_figures": [
+        "Nguyễn Đình Trung",
+        "Bùi Chí Thành",
+        "Phạm Hồng Phong",
+        "Huỳnh Thị Nhân",
+        "Đặng Quốc Khởi"
+      ]
+    },
+    {
+      "community_id": 6,
+      "size": 96,
+      "key_figures": [
+        "Lê Anh Tuấn",
+        "Nguyễn Thanh Sơn",
+        "Lê Văn Bàng",
+        "Đào Việt Trung",
+        "Vũ Dũng"
+      ]
+    },
+    {
+      "community_id": 7,
+      "size": 45,
+      "key_figures": [
+        "Dương Văn An",
+        "Điểu K'Ré",
+        "Hồ Văn Mười",
+        "Trần Hồng Thái",
+        "Trần Đức Quận"
+      ]
+    },
+    {
+      "community_id": 8,
+      "size": 43,
+      "key_figures": [
+        "Nguyễn Văn Bổng",
+        "Phương Minh Hòa",
+        "Lương Đình Hồng",
+        "Trần Hoài Trung",
+        "Phạm Đức Duyên"
+      ]
+    }
+  ],
+  "mobility": {
+    "grassroots_count": 678,
+    "transfer_breakdown": {
+      "LOCAL_TRANSFER": 155,
+      "CENTRAL_TO_LOCAL": 742,
+      "CENTRAL_TRANSFER": 46,
+      "LOCAL_TO_CENTRAL": 65
+    },
+    "promotions_to_central": 113
+  }
+}

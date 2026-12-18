@@ -83,11 +83,13 @@ def run(model_name=DEFAULT_MODEL, batch_size=15, refresh_crawl=False, target_cou
     centralities = analyzer.compute_centralities()
     communities = analyzer.detect_communities()
     mobility = analyzer.analyze_cadre_mobility()
+    small_world = analyzer.compute_small_world_metrics()
 
     summary = {
         'bfs_trace': bfs_trace,
         'llm_canonicalization': builder.canonicalization_stats,
         'stats': stats,
+        'small_world': small_world,
         'centralities': centralities,
         'communities': communities,
         'mobility': mobility

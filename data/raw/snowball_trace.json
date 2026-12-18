@@ -1,0 +1,16 @@
+{
+  "seed_pages_used": 28,
+  "total_checked": 17919,
+  "topic_drift_filtered": 9087,
+  "disambig_filtered": 1608,
+  "pure_bfs_count": 3015,
+  "fallback_refill_count": 0,
+  "max_bfs_depth": 4,
+  "depth_distribution": {
+    "0": 6,
+    "1": 1410,
+    "2": 991,
+    "3": 416,
+    "4": 192
+  }
+}

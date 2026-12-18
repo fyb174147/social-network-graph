@@ -18,6 +18,7 @@ Thumbs.db
 
 # Reports & documentation artifacts (keep locally, do not push)
 report_latex/
+report_arxiv/
 report_overleaf.zip
 *.pdf
 *.zip
@@ -33,6 +34,5 @@ report_overleaf.zip
 *.fls
 *.fdb_latexmk
 
-# Generated datasets, caches, exports & figures
-data/
+# Generated figures (keep locally, do not push)
 figures/

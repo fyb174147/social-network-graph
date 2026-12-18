@@ -210,41 +210,110 @@ class Neo4jGraphExporter:
             
         print(f"JSON data exported successfully: {self.json_path}", flush=True)
 
-    def load_to_neo4j(self, uri="bolt://localhost:7687", user="neo4j", password="password"):
-        """Attempt direct import into running Neo4j instance."""
+    def load_to_neo4j(self, uri="bolt://localhost:7687", user="neo4j", password="12345678", clear_existing=False):
+        """Batch-import the graph into a running Neo4j instance using UNWIND Cypher."""
         try:
+            from collections import defaultdict
             from neo4j import GraphDatabase
+
             driver = GraphDatabase.driver(uri, auth=(user, password))
             with driver.session() as session:
-                # Test connectivity
-                result = session.run("RETURN 1 AS connected")
-                rec = result.single()
-                if rec and rec["connected"] == 1:
-                    print("Successfully connected to Neo4j database!", flush=True)
-                    # Create constraints
-                    for lbl in ["Politician", "Organization", "Position", "Location", "Term"]:
-                        session.run(f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:{lbl}) REQUIRE n.id IS UNIQUE")
-                    
-                    # Batch insert nodes
-                    print("Importing nodes into Neo4j...", flush=True)
-                    for n, d in self.G.nodes(data=True):
-                        lbl = d.get('label', 'Entity')
-                        props = {k: v for k, v in d.items() if k != 'label'}
-                        session.run(f"MERGE (n:{lbl} {{id: $id}}) SET n += $props", id=n, props=props)
-                        
-                    # Batch insert edges
-                    print("Importing relationships into Neo4j...", flush=True)
-                    for u, v, d in self.G.edges(data=True):
-                        rel_type = d.get('type', 'RELATED_TO')
+                rec = session.run("RETURN 1 AS connected").single()
+                if not (rec and rec["connected"] == 1):
+                    return False
+                print("Successfully connected to Neo4j database!", flush=True)
+
+                if clear_existing:
+                    print("Clearing existing Neo4j graph...", flush=True)
+                    while True:
+                        res = session.run("MATCH (n) WITH n LIMIT 5000 DETACH DELETE n RETURN count(*) AS deleted").single()
+                        if not res or res["deleted"] == 0:
+                            break
+
+                for lbl in ["Politician", "Organization", "Position", "Location", "Term"]:
+                    session.run(f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:{lbl}) REQUIRE n.id IS UNIQUE")
+                    session.run(f"CREATE INDEX IF NOT EXISTS FOR (n:{lbl}) ON (n.name)")
+
+                nodes_by_lbl = defaultdict(list)
+                for n, d in self.G.nodes(data=True):
+                    lbl = d.get("label", "Entity")
+                    props = {k: v for k, v in d.items() if k != "label" and v != ""}
+                    nodes_by_lbl[lbl].append({"id": n, "props": props})
+
+                print("Batch-importing nodes into Neo4j...", flush=True)
+                for lbl, rows in nodes_by_lbl.items():
+                    for i in range(0, len(rows), 1000):
                         session.run(
-                            f"MATCH (u {{id: $u}}), (v {{id: $v}}) "
-                            f"MERGE (u)-[r:{rel_type}]->(v) "
-                            f"SET r += $props",
-                            u=u, v=v, props=d
+                            f"UNWIND $rows AS row MERGE (n:{lbl} {{id: row.id}}) SET n += row.props",
+                            rows=rows[i:i + 1000],
                         )
-                    print("Neo4j import completed successfully!", flush=True)
-                    return True
+
+                edges_by_sig = defaultdict(list)
+                for u, v, d in self.G.edges(data=True):
+                    rel_type = d.get("type", "RELATED_TO")
+                    u_lbl = self.G.nodes[u].get("label", "Entity")
+                    v_lbl = self.G.nodes[v].get("label", "Entity")
+                    props = {k: val for k, val in d.items() if k != "type" and val != ""}
+                    edges_by_sig[(u_lbl, rel_type, v_lbl)].append({"u": u, "v": v, "props": props})
+
+                print("Batch-importing relationships into Neo4j (indexed)...", flush=True)
+                for (u_lbl, rel_type, v_lbl), rows in edges_by_sig.items():
+                    for i in range(0, len(rows), 2000):
+                        session.run(
+                            f"UNWIND $rows AS row "
+                            f"MATCH (u:{u_lbl} {{id: row.u}}), (v:{v_lbl} {{id: row.v}}) "
+                            f"CREATE (u)-[r:{rel_type}]->(v) SET r += row.props",
+                            rows=rows[i:i + 2000],
+                        )
+
+                cnt = session.run("MATCH (n) RETURN count(n) AS nc").single()["nc"]
+                ecnt = session.run("MATCH ()-[r]->() RETURN count(r) AS rc").single()["rc"]
+                print(f"Neo4j import completed! Nodes: {cnt}, Relationships: {ecnt}", flush=True)
+            driver.close()
+            return True
         except Exception as e:
             print(f"Notice: Could not connect to local Neo4j instance ({e}).", flush=True)
             print(f"The graph has been fully exported to Cypher ({self.cypher_path}), GraphML, CSV, and Web JSON.", flush=True)
             return False
+
+
+def load_csv_exports_to_neo4j(
+    nodes_csv="data/export/nodes.csv",
+    edges_csv="data/export/edges.csv",
+    uri="bolt://localhost:7687",
+    user="neo4j",
+    password="12345678",
+    clear_existing=True,
+):
+    """Load final exported nodes.csv and edges.csv directly into Neo4j DBMS."""
+    import csv
+    import networkx as nx
+
+    G = nx.MultiDiGraph()
+    with open(nodes_csv, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            nid = row["id:ID"]
+            attrs = {"label": row[":LABEL"]}
+            for k, v in row.items():
+                if k not in ("id:ID", ":LABEL") and v != "":
+                    attrs[k] = int(v) if k == "birth_year" and str(v).isdigit() else v
+            G.add_node(nid, **attrs)
+
+    with open(edges_csv, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            u, v, rtype = row[":START_ID"], row[":END_ID"], row[":TYPE"]
+            if u not in G or v not in G:
+                continue
+            attrs = {"type": rtype}
+            for k, val in row.items():
+                if k not in (":START_ID", ":END_ID", ":TYPE") and val != "":
+                    if k in ("start_year", "end_year") and str(val).isdigit():
+                        attrs[k] = int(val)
+                    elif k == "weight":
+                        attrs[k] = float(val)
+                    else:
+                        attrs[k] = val
+            G.add_edge(u, v, **attrs)
+
+    exporter = Neo4jGraphExporter(G)
+    return exporter.load_to_neo4j(uri=uri, user=user, password=password, clear_existing=clear_existing)

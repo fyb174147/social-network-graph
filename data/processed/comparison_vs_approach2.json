@@ -1,0 +1,35 @@
+{
+  "approach_2_baseline": {
+    "total_nodes": 6260,
+    "total_edges": 45572,
+    "position_nodes": 3608,
+    "organization_nodes": 531,
+    "lcc_size": 1609
+  },
+  "approach_3_llm_canonicalized": {
+    "total_nodes": 5922,
+    "total_edges": 44959,
+    "position_nodes": 3270,
+    "organization_nodes": 531,
+    "lcc_size": 1609,
+    "llm_canonicalization": {
+      "model": "qwen3.5-custom:latest",
+      "total_raw_unique": 3782,
+      "after_deterministic_unique": 3608,
+      "llm_candidates": 1159,
+      "cache_hits": 150,
+      "llm_batches": 68,
+      "llm_accepted": 911,
+      "guardrail_rejected": 98,
+      "llm_errors": 0,
+      "final_canonical_unique": 3270,
+      "elapsed_llm_seconds": 1091.41
+    }
+  },
+  "delta": {
+    "position_nodes_reduced": 338,
+    "position_reduction_pct": 9.37,
+    "total_nodes_delta": -338,
+    "total_edges_delta": -613
+  }
+}

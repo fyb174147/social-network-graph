@@ -60,6 +60,14 @@ class NLPCareerExtractor:
         self.appoint_pattern = re.compile('|'.join(APPOINTMENT_KEYWORDS), re.IGNORECASE)
         self.leadership_role_pattern = re.compile(LEADERSHIP_ROLE_KEYWORDS, re.IGNORECASE)
 
+    def _extract_prov_safe(self, text, politician_name):
+        if not text:
+            return None
+        cleaned = text
+        if politician_name:
+            cleaned = re.sub(re.escape(politician_name), ' ', cleaned, flags=re.IGNORECASE)
+        return extract_province_from_text(cleaned)
+
     def extract_career_text(self, wikitext):
         """Extract sections relating to career history."""
         sections = []
@@ -160,7 +168,7 @@ class NLPCareerExtractor:
                 continue
 
             if self.grassroots_pattern.search(text_lower):
-                prov = extract_province_from_text(text)
+                prov = self._extract_prov_safe(text, politician_name)
 
                 unit_match = GRASSROOTS_UNIT_REGEX.search(text)
                 if not unit_match:
@@ -224,7 +232,7 @@ class NLPCareerExtractor:
             if not (is_strong or is_appoint_leader):
                 continue
 
-            prov = extract_province_from_text(text)
+            prov = self._extract_prov_safe(text, politician_name)
             central_org = extract_central_org_from_text(text)
 
             direction = "TRANSFER"
@@ -284,7 +292,7 @@ class NLPCareerExtractor:
             ):
                 continue
 
-            prov = extract_province_from_text(text)
+            prov = self._extract_prov_safe(text, politician_name)
 
             is_local_lead = bool(re.search(
                 r'\b(?:bí thư tỉnh ủy|bí thư thành ủy|chủ tịch ubnd|phó bí thư tỉnh|phó bí thư thành|chủ tịch hđnd|tỉnh ủy viên)\b',

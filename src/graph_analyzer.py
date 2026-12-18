@@ -150,6 +150,63 @@ class PoliticianGraphAnalyzer:
             'promotions_to_central': promotions_count
         }
 
+    def compute_small_world_metrics(self):
+        """
+        Compute Small-World network properties on the Largest Connected Component (LCC)
+        of the projected politician graph (Watts-Strogatz / Humphries-Gurney criteria).
+        """
+        import math
+        if len(self.subG) == 0:
+            return {}
+
+        lcc_nodes = max(nx.connected_components(self.subG), key=len)
+        lcc_G = self.subG.subgraph(lcc_nodes).copy()
+        n = lcc_G.number_of_nodes()
+        m = lcc_G.number_of_edges()
+        if n < 2 or m == 0:
+            return {}
+
+        print(f"Computing Small-World metrics on LCC ({n} nodes, {m} edges)...", flush=True)
+        avg_k = (2.0 * m) / n
+        avg_path_len = nx.average_shortest_path_length(lcc_G)
+        diameter = nx.diameter(lcc_G)
+        avg_clustering = nx.average_clustering(lcc_G)
+
+        # Theoretical Erdos-Renyi random graph baseline G(n, p)
+        p = (2.0 * m) / (n * (n - 1))
+        c_rand_theory = p
+        l_rand_theory = math.log(n) / math.log(avg_k) if avg_k > 1 else float('inf')
+
+        # Empirical Erdos-Renyi random graph G(n, m)
+        rand_g = nx.gnm_random_graph(n, m, seed=42)
+        rand_lcc_nodes = max(nx.connected_components(rand_g), key=len)
+        rand_lcc = rand_g.subgraph(rand_lcc_nodes)
+        c_rand_emp = nx.average_clustering(rand_g)
+        l_rand_emp = nx.average_shortest_path_length(rand_lcc)
+
+        gamma = avg_clustering / c_rand_emp if c_rand_emp > 0 else 0.0
+        lam = avg_path_len / l_rand_emp if l_rand_emp > 0 else 0.0
+        sigma = gamma / lam if lam > 0 else 0.0
+
+        return {
+            'lcc_nodes': n,
+            'lcc_edges': m,
+            'avg_degree': round(avg_k, 3),
+            'avg_shortest_path_length': round(avg_path_len, 4),
+            'diameter': diameter,
+            'avg_clustering': round(avg_clustering, 4),
+            'random_baseline': {
+                'c_rand_empirical': round(c_rand_emp, 4),
+                'l_rand_empirical': round(l_rand_emp, 4),
+                'c_rand_theoretical': round(c_rand_theory, 4),
+                'l_rand_theoretical': round(l_rand_theory, 4),
+            },
+            'small_world_gamma': round(gamma, 2),
+            'small_world_lambda': round(lam, 4),
+            'small_world_sigma': round(sigma, 2),
+            'is_small_world': bool(sigma > 1.0 and avg_clustering > c_rand_emp)
+        }
+
     def generate_all_plots(self, stats, centralities, communities):
         """Generate high-resolution PNG charts for the report."""
         print(f"Generating charts into {self.fig_dir}...", flush=True)

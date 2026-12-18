@@ -98,7 +98,7 @@ class LLMGraphBuilder(PoliticianGraphBuilder):
 
         print(f"Parsed {len(profiles)} valid politician profiles.", flush=True)
 
-        # --- PHASE 1.5: Local LLM Canonicalization (qwen3:1.7b) ---
+        # --- PHASE 1.5: Local LLM Canonicalization ---
         office_map = self.normalizer.canonicalize_positions(raw_office_pool, verbose=True)
         self.canonicalization_stats = dict(self.normalizer.stats)
 
