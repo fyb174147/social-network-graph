@@ -72,6 +72,69 @@ def api_multihop():
     return jsonify(get_engine().find_multihop_paths(source_id, target_id, mode=mode))
 
 
+@app.route("/api/timeline_tiers")
+def api_timeline_tiers():
+    year = int(request.args.get("year", 2026))
+    return jsonify(get_engine().get_timeline_tier_counts(year))
+
+
+@app.route("/api/timeline")
+def api_timeline():
+    year = int(request.args.get("year", 2026))
+    top_k = int(request.args.get("top_k", 90))
+    rm_raw = request.args.get("remove", "")
+    remove_ids = [x.strip() for x in rm_raw.split(",") if x.strip()] if rm_raw else None
+    t_raw = request.args.get("tiers", "")
+    tiers = [int(x) for x in t_raw.split(",") if x.strip().isdigit()] if t_raw else None
+    return jsonify(get_engine().get_timeline_snapshot(year, top_k=top_k, remove_ids=remove_ids, tiers=tiers))
+
+
+@app.route("/api/timeline_compare")
+def api_timeline_compare():
+    ya = int(request.args.get("year_a", 2016))
+    yb = int(request.args.get("year_b", 2026))
+    t_raw = request.args.get("tiers", "")
+    tiers = [int(x) for x in t_raw.split(",") if x.strip().isdigit()] if t_raw else None
+    return jsonify(get_engine().compare_timeline_years(ya, yb, tiers=tiers))
+
+
+@app.route("/api/timeline_affinity")
+def api_timeline_affinity():
+    year = int(request.args.get("year", 2026))
+    ids = [x.strip() for x in request.args.get("ids", "").split(",") if x.strip()]
+    return jsonify(get_engine().get_timeline_affinity(year, ids))
+
+
+@app.route("/api/analyze_group", methods=["GET", "POST"])
+def api_analyze_group():
+    body = request.get_json(silent=True) or {}
+    raw_ids = body.get("ids") if isinstance(body.get("ids"), list) else None
+    if raw_ids is None and request.args.get("ids"):
+        raw_ids = [x.strip() for x in request.args.get("ids").split(",") if x.strip()]
+    mode = body.get("mode") or request.args.get("mode", "politician")
+    max_paths = int(body.get("max_paths") or request.args.get("max_paths", 5))
+    max_hops = int(body.get("max_hops") or request.args.get("max_hops", 5))
+    return jsonify(get_engine().analyze_group(raw_ids or [], mode=mode, max_paths=max_paths, max_hops=max_hops))
+
+
+@app.route("/api/compare")
+def api_compare():
+    a = request.args.get("a", "")
+    b = request.args.get("b", "")
+    return jsonify(get_engine().compare_politicians(a, b))
+
+
+@app.route("/api/simulate_removal", methods=["GET", "POST"])
+def api_simulate_removal():
+    body = request.get_json(silent=True) or {}
+    raw_ids = body.get("ids") if isinstance(body.get("ids"), list) else None
+    if raw_ids is None and request.args.get("ids"):
+        raw_ids = [x.strip() for x in request.args.get("ids").split(",") if x.strip()]
+    top_k = int(body.get("top_k") or request.args.get("top_k", 3))
+    metric = body.get("metric") or request.args.get("metric", "betweenness")
+    return jsonify(get_engine().simulate_node_removal(ids=raw_ids, top_k=top_k, metric=metric))
+
+
 @app.route("/api/graphrag/portrait", methods=["POST"])
 def api_graphrag_portrait():
     body = request.get_json(silent=True) or {}

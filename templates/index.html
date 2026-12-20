@@ -112,21 +112,139 @@
     html.dark .hover\:bg-slate-100:hover,
     html.dark .hover\:bg-slate-200:hover { background-color: #334155 !important; }
     html.dark .hover\:bg-blue-50:hover { background-color: rgba(37, 99, 235, 0.22) !important; }
-    html.dark .bg-blue-50, html.dark .bg-blue-50\/70, html.dark .bg-blue-100 { background-color: rgba(37, 99, 235, 0.22) !important; color: #93c5fd !important; }
+    html.dark .bg-blue-50, html.dark .bg-blue-50\/60, html.dark .bg-blue-50\/70, html.dark .bg-blue-100 { background-color: rgba(37, 99, 235, 0.24) !important; color: #93c5fd !important; border-color: rgba(59, 130, 246, 0.38) !important; }
     html.dark .bg-cyan-50, html.dark .bg-cyan-100 { background-color: rgba(8, 145, 178, 0.24) !important; color: #67e8f9 !important; border-color: rgba(6, 182, 212, 0.4) !important; }
-    html.dark .bg-emerald-50, html.dark .bg-emerald-100 { background-color: rgba(5, 150, 105, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.4) !important; }
-    html.dark .bg-amber-50, html.dark .bg-amber-100 { background-color: rgba(217, 119, 6, 0.2) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.4) !important; }
-    html.dark .bg-rose-50, html.dark .bg-rose-100, html.dark .bg-red-50, html.dark .bg-red-100 { background-color: rgba(225, 29, 72, 0.22) !important; color: #fda4af !important; border-color: rgba(244, 63, 94, 0.4) !important; }
-    html.dark .bg-purple-50, html.dark .bg-indigo-50, html.dark .bg-violet-50 { background-color: rgba(124, 58, 237, 0.22) !important; color: #c4b5fd !important; border-color: rgba(139, 92, 246, 0.4) !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/60, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-100 { background-color: rgba(5, 150, 105, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-100 { background-color: rgba(217, 119, 6, 0.24) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.45) !important; }
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/70, html.dark .bg-rose-50\/80, html.dark .bg-rose-100, html.dark .bg-red-50, html.dark .bg-red-100 { background-color: rgba(225, 29, 72, 0.24) !important; color: #fda4af !important; border-color: rgba(244, 63, 94, 0.45) !important; }
+    html.dark .bg-purple-50, html.dark .bg-indigo-50, html.dark .bg-indigo-50\/70, html.dark .bg-violet-50 { background-color: rgba(124, 58, 237, 0.22) !important; color: #c4b5fd !important; border-color: rgba(139, 92, 246, 0.4) !important; }
     html.dark .text-blue-700, html.dark .text-blue-800 { color: #93c5fd !important; }
     html.dark .text-emerald-700, html.dark .text-emerald-800 { color: #6ee7b7 !important; }
     html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900 { color: #fcd34d !important; }
     html.dark .text-rose-700, html.dark .text-rose-800, html.dark .text-red-700, html.dark .text-red-800 { color: #fda4af !important; }
     html.dark .text-cyan-700, html.dark .text-cyan-800 { color: #67e8f9 !important; }
-    html.dark .border-amber-200, html.dark .border-rose-200, html.dark .border-red-200, html.dark .border-cyan-200, html.dark .border-emerald-200 { border-color: rgba(71, 85, 105, 0.7) !important; }
+    html.dark .border-amber-200, html.dark .border-rose-200, html.dark .border-red-200, html.dark .border-cyan-200, html.dark .border-emerald-200, html.dark .border-indigo-200, html.dark .border-blue-100, html.dark .border-blue-200 { border-color: rgba(71, 85, 105, 0.72) !important; }
     html.dark input[type="checkbox"] { accent-color: #3b82f6; background-color: #1e293b; border-color: #475569; }
     html.dark input, html.dark select { color: #f1f5f9 !important; }
     html.dark input::placeholder { color: #64748b !important; }
+
+    /* ================= POLISH & MICRO-ANIMATIONS ================= */
+    @keyframes uiPanelIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes uiSlideInLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes uiDropdownPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes chatbotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45), 0 8px 20px -4px rgba(37, 99, 235, 0.45); }
+      50%      { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.14), 0 8px 24px -2px rgba(37, 99, 235, 0.55); }
+    }
+    .glass-panel {
+      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 180ms ease;
+    }
+    button {
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease, box-shadow 180ms ease, opacity 160ms ease;
+    }
+    button:active { transform: scale(0.96); }
+    #mode-info-panel:not(.hidden),
+    #right-panel:not(.hidden),
+    #reasoning-card:not(.hidden) {
+      animation: uiPanelIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #ai-chat-sidebar:not(.hidden) {
+      animation: uiSlideInLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #mode-dropdown:not(.hidden),
+    #search-dropdown:not(.hidden),
+    #chat-history-dropdown:not(.hidden),
+    #grp-search-dd:not(.hidden) {
+      animation: uiDropdownPop 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: top left;
+    }
+    #btn-chatbot[aria-pressed="true"] {
+      animation: chatbotPulse 2.6s ease-in-out infinite;
+    }
+    /* ================= SKETCH COACH-MARK OVERLAY (SPOTLIGHT STEP-BY-STEP) ================= */
+    #ui-guide-overlay {
+      background: transparent;
+      cursor: pointer;
+    }
+    .guide-sketch-card {
+      position: fixed;
+      max-width: 340px;
+      border: 2px dashed #f43f5e;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.97);
+      color: #0f172a;
+      box-shadow: 0 14px 36px -8px rgba(244, 63, 94, 0.28);
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      pointer-events: auto;
+      cursor: default;
+      animation: uiDropdownPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    html.dark .guide-sketch-card {
+      border-color: #fb7185;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f1f5f9;
+      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.72);
+    }
+    .guide-sketch-card .guide-title {
+      color: #e11d48;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+    html.dark .guide-sketch-card .guide-title {
+      color: #fda4af;
+    }
+    .guide-sketch-card .guide-desc {
+      white-space: pre-line;
+    }
+    /* ================= SMALL-SCREEN BLOCKING OVERLAY (<1024px) ================= */
+    #screen-too-small-overlay {
+      display: none;
+      background: rgba(248, 250, 252, 0.96);
+    }
+    html.dark #screen-too-small-overlay {
+      background: rgba(6, 10, 20, 0.97);
+    }
+    @media (max-width: 1023px) {
+      #screen-too-small-overlay {
+        display: flex;
+      }
+      body {
+        overflow: hidden !important;
+      }
+    }
+    /* Responsive intermediate sizing (1024px - 1279px) */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      #workspace-left { width: 268px !important; }
+      #workspace-topbar { gap: 4px !important; }
+      #workspace-topbar > button { padding-left: 8px !important; padding-right: 8px !important; font-size: 11px !important; height: 34px !important; }
+      #workspace-topbar #btn-menu, #workspace-topbar #btn-guide { width: 34px !important; padding: 0 !important; }
+      #right-panel { width: 340px !important; }
+      #mode-info-panel { width: 330px !important; }
+      #canvas-toolbar { font-size: 11px !important; padding: 5px 10px !important; gap: 4px !important; }
+    }
+    /* When horizontal space is tight, stack #selection-side-panel neatly below #left-menu */
+    #selection-side-panel.stacked-below {
+      position: static !important;
+      margin-left: 0 !important;
+      margin-top: 10px !important;
+      width: 100% !important;
+      max-height: 26vh !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="text-slate-800 select-none">
@@ -137,7 +255,7 @@
   <!-- ========================================================================= -->
   <!-- 1/3 LEFT DEDICATED AI CHATBOT SIDEBAR (Visible ONLY when AI Mode is ON)   -->
   <!-- ========================================================================= -->
-  <aside id="ai-chat-sidebar" class="hidden fixed top-0 left-0 bottom-0 z-40 w-full md:w-1/3 bg-white border-r border-slate-200 shadow-2xl flex flex-col">
+  <aside id="ai-chat-sidebar" class="hidden fixed top-0 left-0 bottom-0 z-40 w-[340px] bg-white border-r border-slate-200 shadow-2xl flex flex-col">
     <!-- Chat Top Bar: [chat_name v] [+] [x] -->
     <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
       <div class="relative flex-1 min-w-0">
@@ -169,27 +287,39 @@
 
     <!-- Chat Bottom Input Bar: [hỏi gì đó ... >] + Slash Command Menu -->
     <div class="p-3 border-t border-slate-200 bg-white shrink-0 relative">
-      <div id="slash-menu" class="hidden absolute bottom-16 left-3 right-3 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50 text-xs">
-        <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Lệnh nhanh GraphRAG</div>
-        <button onclick="pickSlashCmd('/focus ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between border-b border-slate-100">
+      <div id="slash-menu" class="hidden absolute bottom-16 left-3 right-3 bg-white border border-slate-200 rounded-xl shadow-xl overflow-y-auto max-h-72 z-50 text-xs">
+        <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Lệnh nhanh GraphRAG &amp; Phân tích</div>
+        <button onclick="pickSlashCmd('/focus ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 border-b border-slate-100">
           <span><code class="font-mono font-bold text-blue-700">/focus</code> <span class="text-slate-600">[câu hỏi]</span></span>
-          <span class="text-[11px] text-slate-400">Tập trung node đang chọn</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tập trung node đang chọn</span>
         </button>
-        <button onclick="pickSlashCmd('/path ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between border-b border-slate-100">
+        <button onclick="pickSlashCmd('/path ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 border-b border-slate-100">
           <span><code class="font-mono font-bold text-emerald-700">/path</code> <span class="text-slate-600">Tên A -&gt; Tên B</span></span>
-          <span class="text-[11px] text-slate-400">Tìm &amp; giải thích Multi-hop</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tìm &amp; giải thích Multi-hop</span>
         </button>
-        <button onclick="pickSlashCmd('/global ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between">
+        <button onclick="pickSlashCmd('/compare ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 border-b border-slate-100">
+          <span><code class="font-mono font-bold text-teal-700">/compare</code> <span class="text-slate-600">A, B, C...</span></span>
+          <span class="text-[11px] text-slate-400 shrink-0">So sánh nhóm &amp; khoảng cách</span>
+        </button>
+        <button onclick="pickSlashCmd('/timeline ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 border-b border-slate-100">
+          <span><code class="font-mono font-bold text-amber-700">/timeline</code> <span class="text-slate-600">[năm]</span></span>
+          <span class="text-[11px] text-slate-400 shrink-0">Top quyền lực &amp; đảo hạng</span>
+        </button>
+        <button onclick="pickSlashCmd('/diff ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 border-b border-slate-100">
+          <span><code class="font-mono font-bold text-rose-700">/diff</code> <span class="text-slate-600">2016 2026</span></span>
+          <span class="text-[11px] text-slate-400 shrink-0">So sánh 2 mốc năm</span>
+        </button>
+        <button onclick="pickSlashCmd('/global ')" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2">
           <span><code class="font-mono font-bold text-indigo-700">/global</code> <span class="text-slate-600">[câu hỏi]</span></span>
-          <span class="text-[11px] text-slate-400">Phân tích toàn mạng lưới</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Phân tích toàn mạng lưới</span>
         </button>
       </div>
 
-      <div class="flex items-center bg-slate-100 border border-slate-200 rounded-full px-4 py-2 gap-2 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500 transition">
-        <input id="ai-chat-input" type="text" placeholder="Hỏi gì đó hoặc gõ / ..."
-               oninput="onAiInput(this.value)"
-               onkeydown="if(event.key==='Enter') sendAiChat()"
-               class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text" />
+      <div class="flex items-end bg-slate-100 border border-slate-200 rounded-2xl px-3.5 py-2 gap-2 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500 transition">
+        <textarea id="ai-chat-input" rows="1" placeholder="Hỏi gì đó hoặc gõ / ... (Shift+Enter xuống dòng)"
+                  oninput="onAiInput(this.value); autoResizeAiInput(this);"
+                  onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendAiChat(); }"
+                  class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text resize-none leading-5 max-h-28 overflow-y-auto thin-scroll"></textarea>
         <button onclick="sendAiChat()" title="Gửi câu hỏi"
                 class="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -203,14 +333,24 @@
   <!-- ========================================================================= -->
   <!-- CANVAS WORKSPACE LEFT COLUMN (Shifts to left of 2/3 area when AI is ON)   -->
   <!-- ========================================================================= -->
-  <!-- Always-visible Hamburger + Zen Toggle -->
+  <!-- Always-visible Top Bar: Hamburger (Mode Dropdown) + Zen + Theme + Chatbot -->
   <div id="workspace-topbar" class="fixed top-4 left-4 z-30 flex items-center gap-2 transition-all duration-200">
-    <button id="btn-hamburger" onclick="onHamburgerClick()" title="Mở / Thu gọn khu vực điều khiển"
-            class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:bg-white text-slate-700 hover:text-blue-600 transition">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-    </button>
+    <div class="relative">
+      <button id="btn-hamburger" onclick="onHamburgerClick()" title="Chọn loại đồ thị"
+              class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:bg-white text-slate-700 hover:text-blue-600 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div id="mode-dropdown" class="hidden absolute left-0 mt-2 w-56 glass-panel rounded-2xl p-1.5 shadow-xl border border-slate-200/80 z-50 space-y-0.5 text-xs">
+        <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Loại đồ thị</div>
+        <button id="mode-global" onclick="selectModeFromMenu('global')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Toàn cảnh</button>
+        <button id="mode-focus" onclick="selectModeFromMenu('focus')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn active">Focus (1–2 hop)</button>
+        <button id="mode-group" onclick="selectModeFromMenu('group')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Liên kết &amp; So sánh</button>
+        <button id="mode-timeline" onclick="selectModeFromMenu('timeline')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Thời gian &amp; Rút nút</button>
+        <button id="mode-ai" onclick="selectModeFromMenu('ai')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Suy luận GraphRAG</button>
+      </div>
+    </div>
 
     <button id="btn-zen" onclick="toggleZenMode()" title="Loại bỏ các yếu tố khác để xem toàn màn hình"
             class="h-9 px-3 rounded-xl glass-panel flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-blue-600 hover:bg-white transition">
@@ -230,40 +370,28 @@
       </svg>
       <span id="theme-label">Tối</span>
     </button>
+
+    <button id="btn-chatbot" onclick="toggleAiMode()" aria-pressed="false" title="Bật / Tắt Chatbot GraphRAG"
+            class="h-9 px-3 rounded-xl glass-panel flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-white transition">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+      </svg>
+      <span>Chatbot</span>
+    </button>
+
+    <button id="btn-guide" onclick="toggleUiGuide(true)" title="Hướng dẫn &amp; giải thích toàn bộ giao diện"
+            class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-xs font-extrabold text-slate-700 hover:text-blue-600 hover:bg-white transition">
+      ?
+    </button>
   </div>
 
   <!-- Workspace Left Overlay: Controls (top) + Reasoning Chain & Search (bottom) -->
   <div id="workspace-left" class="fixed left-4 bottom-4 z-20 w-[300px] sm:w-[325px] flex flex-col justify-between pointer-events-none transition-all duration-200" style="top: 62px;">
-    <!-- Khu vực điều khiển -->
-    <div id="left-menu" class="glass-panel rounded-2xl p-3 space-y-2.5 pointer-events-auto">
-      <div class="flex items-center justify-between px-1">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
-            </svg>
-          </span>
-          <div>
-            <div class="text-xs font-semibold text-slate-800">Chế độ AI (GraphRAG)</div>
-            <div class="text-[10px] text-slate-400">Mở bảng chat 1/3 màn hình</div>
-          </div>
-        </div>
-        <button id="ai-switch" onclick="toggleAiMode()" role="switch" aria-checked="false"
-                class="relative inline-flex h-6 w-11 items-center rounded-full bg-slate-200 transition-colors cursor-pointer">
-          <span id="ai-knob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform translate-x-1"></span>
-        </button>
-      </div>
-
-      <div class="h-px bg-slate-100"></div>
-
-      <div class="space-y-1.5">
-        <div class="px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Loại đồ thị</div>
-        <div class="bg-slate-100/90 p-1 rounded-xl grid grid-cols-4 gap-1">
-          <button id="mode-global" onclick="setGraphMode('global')" class="seg-btn">Toàn cảnh</button>
-          <button id="mode-focus" onclick="setGraphMode('focus')" class="seg-btn active">Focus</button>
-          <button id="mode-multihop" onclick="setGraphMode('multihop')" class="seg-btn">Multi-hop</button>
-          <button id="mode-ai" onclick="setGraphMode('ai')" class="seg-btn">Suy luận</button>
-        </div>
+    <!-- Khu vực điều khiển gọn theo chế độ hiện tại -->
+    <div id="left-menu" class="glass-panel rounded-2xl p-3 space-y-2 pointer-events-auto">
+      <div class="flex items-center justify-between px-0.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Chế độ hiện tại</span>
+        <span id="active-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">Focus</span>
       </div>
 
       <!-- Global sub-bar -->
@@ -272,50 +400,179 @@
           <option value="1" selected>Toàn bộ dữ liệu (tất cả nút &amp; cạnh)</option>
           <option value="0">Xương sống (54 hạt nhân)</option>
         </select>
+        <select id="global-comm-filter" onchange="applyGlobalCommunityFilter()" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+          <option value="all" selected>Lọc cụm: Tất cả cộng đồng</option>
+          <option value="1">Cụm C1</option>
+          <option value="2">Cụm C2</option>
+          <option value="3">Cụm C3</option>
+          <option value="4">Cụm C4</option>
+          <option value="5">Cụm C5</option>
+          <option value="6">Cụm C6</option>
+          <option value="7">Cụm C7</option>
+          <option value="8">Cụm C8</option>
+          <option value="0">Ngoài cụm</option>
+        </select>
         <div id="global-count-pill" class="px-2.5 py-1 text-[11px] rounded-lg bg-blue-50/70 text-blue-700 font-medium text-center">—</div>
+        <div class="flex flex-wrap gap-x-2 gap-y-1 px-0.5 text-[10px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#3B82F6"></span>C1</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#10B981"></span>C2</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#F59E0B"></span>C3</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#EF4444"></span>C4</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#8B5CF6"></span>C5</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#06B6D4"></span>C6</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#EC4899"></span>C7</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#84CC16"></span>C8</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#64748B"></span>Khác</span>
+        </div>
       </div>
 
       <!-- Focus sub-bar -->
-      <div id="focus-subbar" class="grid grid-cols-3 gap-1.5 pt-0.5">
-        <select id="ego-hops" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
-          <option value="1" selected>1-hop</option>
-          <option value="2">2-hop</option>
+      <div id="focus-subbar" class="space-y-1.5 pt-0.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <select id="ego-hops" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+            <option value="1" selected>1-hop</option>
+            <option value="2">2-hop</option>
+          </select>
+          <select id="ego-density" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+            <option value="24" selected>24 nút</option>
+            <option value="40">40 nút</option>
+            <option value="65">65 nút</option>
+          </select>
+          <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 cursor-pointer hover:bg-slate-100">
+            <input id="ego-cross" type="checkbox" onchange="reloadFocusGraph()" class="rounded text-blue-600" /> Nối chéo
+          </label>
+        </div>
+        <select id="ego-rel-filter" onchange="applyFocusRelFilter()" class="w-full px-2 py-1 text-[11px] rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
+          <option value="all" selected>Lọc quan hệ: Tất cả cạnh</option>
+          <option value="people">Chỉ Người – Người</option>
+          <option value="position">Chỉ Chức vụ &amp; Cơ quan</option>
+          <option value="mobility">Chỉ Luân chuyển / Thăng tiến</option>
         </select>
-        <select id="ego-density" onchange="reloadFocusGraph()" class="px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 focus:outline-none">
-          <option value="24" selected>24 nút</option>
-          <option value="40">40 nút</option>
-          <option value="65">65 nút</option>
-        </select>
-        <label class="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 cursor-pointer hover:bg-slate-100">
-          <input id="ego-cross" type="checkbox" onchange="reloadFocusGraph()" class="rounded text-blue-600" /> Nối chéo
-        </label>
       </div>
 
-      <!-- Multi-hop sub-bar -->
-      <div id="multihop-subbar" class="hidden space-y-2 pt-0.5">
+      <!-- Unified Link & Compare (N politicians, no hard limits + amber ! warning) -->
+      <div id="group-subbar" class="hidden space-y-2 pt-0.5">
         <div class="relative">
-          <input id="mh-src-input" type="text" placeholder="Chính khách A (Nguồn)..." oninput="onMhSearch('src', this.value)"
+          <input id="grp-search-input" type="text" placeholder="Thêm chính khách để so sánh / tìm đường..."
+                 oninput="onGrpSearch(this.value)"
                  class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <div id="mh-src-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto"></div>
+          <div id="grp-search-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto"></div>
         </div>
-        <div class="relative">
-          <input id="mh-dst-input" type="text" placeholder="Chính khách B (Đích)..." oninput="onMhSearch('dst', this.value)"
-                 class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <div id="mh-dst-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto"></div>
+        <div class="grid grid-cols-3 gap-1.5 items-end text-[10px]">
+          <div class="col-span-1">
+            <label class="text-slate-400 block mb-0.5">Không gian</label>
+            <select id="grp-space" class="w-full px-1.5 py-1 text-[11px] border border-slate-200 rounded-lg bg-slate-50/80 text-slate-700">
+              <option value="politician">Chính khách</option>
+              <option value="knowledge_graph">5 loại nút</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-0.5">Đường/cặp</label>
+            <input id="grp-max-paths" type="number" min="1" value="5" oninput="updateGroupWarning()"
+                   class="w-full px-1.5 py-1 text-[11px] border border-slate-200 rounded-lg bg-slate-50/80 text-slate-700" />
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-0.5">Bước tối đa</label>
+            <input id="grp-max-hops" type="number" min="1" value="5" oninput="updateGroupWarning()"
+                   class="w-full px-1.5 py-1 text-[11px] border border-slate-200 rounded-lg bg-slate-50/80 text-slate-700" />
+          </div>
         </div>
-        <div class="flex gap-1.5">
-          <select id="mh-space" class="flex-1 px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/80 text-slate-700">
-            <option value="politician">Mạng Chính khách</option>
-            <option value="knowledge_graph">Đồ thị 5 loại nút</option>
-          </select>
-          <button onclick="runMultiHop()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm">Tìm đường</button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="runGroupAnalysis()" class="flex-1 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm">
+            Phân tích &amp; Vẽ
+          </button>
+          <span id="grp-warn-badge" title=""
+                class="hidden w-7 h-7 rounded-lg bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center font-extrabold text-sm cursor-help shrink-0">!</span>
         </div>
-        <div id="mh-mini-steps" class="text-[11px] text-slate-600 max-h-24 overflow-y-auto thin-scroll"></div>
+      </div>
+
+      <!-- Timeline & Node Removal unified sub-bar -->
+      <div id="timeline-subbar" class="hidden space-y-2 pt-0.5">
+        <div class="bg-slate-100/90 p-1 rounded-xl grid grid-cols-2 gap-1 text-[11px]">
+          <button id="tl-tab-single" onclick="setTlSubMode('single')" class="seg-btn active">1 mốc năm</button>
+          <button id="tl-tab-compare" onclick="setTlSubMode('compare')" class="seg-btn">So sánh 2 năm</button>
+        </div>
+        <div id="tl-single-year-wrap" class="space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <span id="tl-year-label" class="text-[11px] font-semibold text-slate-600">Mốc năm: <strong id="tl-year-badge" class="text-sm text-blue-600">2026</strong></span>
+            <span class="text-[10px] text-slate-400">1975 – 2026</span>
+          </div>
+          <input id="tl-slider" type="range" min="1975" max="2026" value="2026"
+                 oninput="onTimelineSliderInput(this.value)"
+                 class="w-full accent-blue-600 cursor-pointer" />
+          <div class="flex flex-wrap gap-1">
+            <button onclick="pickTimelineYear(1976)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">1976</button>
+            <button onclick="pickTimelineYear(1986)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">1986</button>
+            <button onclick="pickTimelineYear(1996)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">1996</button>
+            <button onclick="pickTimelineYear(2006)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">2006</button>
+            <button onclick="pickTimelineYear(2016)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">2016</button>
+            <button onclick="pickTimelineYear(2021)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">2021</button>
+            <button onclick="pickTimelineYear(2026)" class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">2026</button>
+          </div>
+        </div>
+        <div id="tl-cmp-years-bar" class="hidden grid grid-cols-2 gap-1.5 text-[10px]">
+          <div>
+            <label class="text-slate-400 block mb-0.5">Năm A (Gốc)</label>
+            <input id="tl-year-a" type="number" min="1975" max="2026" value="2016" class="w-full px-2 py-1 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700" />
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-0.5">Năm B (Đích)</label>
+            <input id="tl-year-b" type="number" min="1975" max="2026" value="2026" class="w-full px-2 py-1 text-xs rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700" />
+          </div>
+        </div>
+        <div id="tl-tier-selector" class="space-y-1">
+          <div class="flex items-center justify-between px-0.5 text-[10px] text-slate-500">
+            <span class="inline-flex items-center gap-1 font-semibold">
+              Chọn bậc hiển thị
+              <span title="Giải thích các bậc quyền lực:&#10;• T6: Tứ trụ (Tổng Bí thư, Chủ tịch nước, Thủ tướng, Chủ tịch Quốc hội)&#10;• T5: Ủy viên BCT, Thường trực BBT, Phó CTN/TTg/CTQH&#10;• T4: Bí thư TWĐ, Bộ trưởng, Trưởng ban TW, Bí thư Tỉnh/Thành ủy&#10;• T3: Ủy viên TWĐ, Thứ trưởng, Phó Bí thư, Chủ tịch UBND/HĐND tỉnh&#10;• T2: Đại biểu Quốc hội, Phó CT UBND, Cục/Vụ trưởng&#10;• T1: Chức vụ khác"
+                    class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 inline-flex items-center justify-center font-bold text-[9px] cursor-help">i</span>
+            </span>
+            <span id="tl-est-count" class="text-[10px] text-blue-600 font-medium">Dự kiến: — nút</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 text-[10px]">
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="6" checked onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#EF4444"></span>T6 <span id="tl-cnt-6" class="text-slate-400"></span></label>
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="5" checked onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#F59E0B"></span>T5 <span id="tl-cnt-5" class="text-slate-400"></span></label>
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="4" checked onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#3B82F6"></span>T4 <span id="tl-cnt-4" class="text-slate-400"></span></label>
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="3" onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#10B981"></span>T3 <span id="tl-cnt-3" class="text-slate-400"></span></label>
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="2" onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#6366F1"></span>T2 <span id="tl-cnt-2" class="text-slate-400"></span></label>
+            <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 cursor-pointer"><input type="checkbox" class="tl-tier-chk" value="1" onchange="updateTimelineTierEstimate()" /><span class="w-2 h-2 rounded-full" style="background:#64748B"></span>T1 <span id="tl-cnt-1" class="text-slate-400"></span></label>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 pt-0.5">
+          <button id="btn-tl-draw" onclick="onTimelineDrawClick()" class="flex-1 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm">
+            Vẽ đồ thị
+          </button>
+          <span id="tl-tier-warn" title="" class="hidden w-7 h-7 rounded-lg bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center font-extrabold text-sm cursor-help shrink-0">!</span>
+        </div>
+        <div id="tl-meta-pill" class="hidden px-2 py-0.5 text-[10px] text-slate-400 font-medium text-center"></div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-[10px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#F59E0B"></span>Giảm điểm</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#E11D48"></span>Đã rút (nét đứt)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating selection list (green zone next to left-menu): group selected nodes / timeline removed nodes -->
+    <div id="selection-side-panel" class="hidden absolute top-0 left-full ml-3 w-[210px] sm:w-[232px] max-h-[58vh] overflow-y-auto glass-panel rounded-2xl p-2.5 space-y-2 pointer-events-auto select-text shadow-lg">
+      <div id="sel-group-wrap" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <span class="text-[11px] font-bold text-blue-600">Đã chọn <span id="grp-sel-count" class="text-[10px] font-semibold text-slate-400">(0)</span></span>
+          <button onclick="clearGrpMembers()" class="text-[10px] text-slate-400 hover:text-rose-500 underline">Xóa hết</button>
+        </div>
+        <div id="grp-chips" class="flex flex-col gap-1"></div>
+      </div>
+      <div id="sel-tl-wrap" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <span class="text-[11px] font-bold text-rose-600">Đã rút <span id="tl-rm-count" class="text-[10px] font-semibold text-slate-400">(0)</span></span>
+          <button onclick="clearTlRemovedNodes(); drawTimelineGraph();" class="text-[10px] text-slate-400 hover:text-rose-500 underline">Xóa hết</button>
+        </div>
+        <div id="tl-removed-chips" class="flex flex-col gap-1 text-[10px]"></div>
+        <button onclick="drawTimelineGraph()" class="w-full py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold transition">Mô phỏng</button>
       </div>
     </div>
 
     <!-- Bottom Left of Canvas Workspace: Chuỗi suy luận (optional) + Tìm kiếm -->
-    <div class="space-y-2.5 mt-auto pt-3 pointer-events-auto">
+    <div id="workspace-bottom-left" class="space-y-2.5 mt-auto pt-3 pointer-events-auto">
       <!-- Chuỗi suy luận card (visible ONLY when user clicks '> xem chuỗi suy luận' in chat & AI Mode ON) -->
       <div id="reasoning-card" class="hidden glass-panel rounded-2xl p-3 flex flex-col max-h-[34vh]">
         <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 shrink-0">
@@ -328,9 +585,13 @@
           </div>
         </div>
         <div id="reasoning-list" class="mt-2 space-y-1 text-[11px] font-mono text-slate-700 overflow-y-auto thin-scroll pr-1 select-text"></div>
+        <details id="reasoning-query-details" class="hidden mt-2 pt-1.5 border-t border-slate-100 text-[10px] shrink-0">
+          <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-700 select-none">Xem Query Planner &amp; Neo4j Cypher</summary>
+          <div id="reasoning-query-box" class="mt-1.5 space-y-1 max-h-24 overflow-y-auto thin-scroll font-mono text-slate-600 select-text"></div>
+        </details>
       </div>
 
-      <!-- Node Search Input (always searches politicians on graph) -->
+      <!-- Node Search Input with Global / Current Graph toggle -->
       <div class="relative">
         <div class="flex items-center glass-panel rounded-full px-3.5 py-2 gap-2 focus-within:ring-2 focus-within:ring-blue-500">
           <span class="text-slate-400 shrink-0">
@@ -340,7 +601,11 @@
           </span>
           <input id="search-input" type="text" placeholder="Tìm kiếm chính trị gia..."
                  oninput="onSearchInput(this.value)"
-                 class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text" />
+                 class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none select-text min-w-0" />
+          <button id="btn-search-scope" onclick="toggleSearchScope()" title="Chuyển phạm vi tìm kiếm: Toàn cục / Trong đồ thị hiện tại"
+                  class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 transition whitespace-nowrap">
+            Toàn cục
+          </button>
         </div>
         <div id="search-dropdown" class="hidden absolute bottom-12 left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto thin-scroll z-50"></div>
       </div>
@@ -348,11 +613,12 @@
   </div>
 
   <!-- BOTTOM CENTER FLOATING CANVAS CONTROLS -->
-  <div id="canvas-toolbar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-1.5 glass-panel rounded-full px-3 py-1.5 text-xs transition-all duration-200">
+  <div id="canvas-toolbar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-nowrap overflow-x-auto max-w-[92vw] whitespace-nowrap items-center gap-1.5 glass-panel rounded-full px-3 py-1.5 text-xs transition-all duration-200 thin-scroll">
     <button onclick="zoomCanvas(1.25)" title="Phóng to" class="w-7 h-7 rounded-full hover:bg-slate-200 font-bold text-sm">+</button>
     <button onclick="zoomCanvas(0.8)" title="Thu nhỏ" class="w-7 h-7 rounded-full hover:bg-slate-200 font-bold text-sm">−</button>
     <button onclick="cy && cy.fit(null, 50)" class="px-2.5 py-1 rounded-full hover:bg-slate-200 font-medium">Căn vừa</button>
     <select id="canvas-layout" onchange="applyCanvasLayout(this.value)" class="px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs">
+      <option value="preset">Gom cụm</option>
       <option value="concentric" selected>Đồng tâm</option>
       <option value="cose">Giãn thưa</option>
       <option value="circle">Vòng tròn</option>
@@ -360,58 +626,141 @@
     <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full hover:bg-slate-100 cursor-pointer">
       <input id="show-edge-labels" type="checkbox" onchange="toggleCanvasEdgeLabels(this.checked)" /> Nhãn cạnh
     </label>
-    <button onclick="toggleRightPanel(true)" class="px-2.5 py-1 rounded-full bg-slate-800 text-white hover:bg-slate-700 font-medium">Thông tin node</button>
+    <label id="hide-removed-wrap" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-full hover:bg-slate-100 cursor-pointer">
+      <input id="hide-removed-nodes" type="checkbox" onchange="toggleHideRemovedNodes(this.checked)" /> Ẩn nút đã rút
+    </label>
+    <button id="btn-show-mode-info" onclick="toggleModeInfoPanel(true)" class="hidden px-2.5 py-1 rounded-full bg-blue-600 text-white hover:bg-blue-700 font-medium">Bảng thông tin</button>
+    <button id="btn-show-node-info" onclick="toggleRightPanel(true)" class="hidden px-2.5 py-1 rounded-full bg-slate-800 text-white hover:bg-slate-700 font-medium">Thông tin node</button>
   </div>
 
-  <!-- RIGHT FLOATING NODE PORTRAIT PANEL -->
-  <section id="right-panel" class="fixed top-4 right-4 bottom-4 z-20 w-[90vw] sm:w-[400px] lg:w-[420px] flex items-start gap-2 pointer-events-none transition-all duration-200">
-    <button id="btn-close-right" onclick="toggleRightPanel(false)" title="Đóng bảng thông tin node"
-            class="pointer-events-auto w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold text-sm shrink-0 mt-0.5 transition">
+  <!-- SEPARATE FLOATING MODE INFO PANEL (left of Node Info Panel) -->
+  <section id="mode-info-panel" class="hidden fixed top-16 xl:top-4 bottom-20 xl:bottom-4 z-20 w-[86vw] sm:w-[310px] xl:w-[350px] flex flex-col pointer-events-none transition-all duration-200" style="right: 448px;">
+    <button id="btn-close-mode-info" onclick="toggleModeInfoPanel(false)" title="Đóng bảng thông tin chế độ"
+            class="pointer-events-auto absolute -top-2 -right-2 w-7 h-7 rounded-full glass-panel border border-slate-200 shadow-md flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold text-xs z-30 transition">
       ✕
     </button>
 
-    <div class="pointer-events-auto flex-1 h-full flex flex-col gap-2.5 overflow-y-auto thin-scroll pr-0.5 select-text">
+    <div class="max-h-full pointer-events-none flex flex-col gap-2 overflow-y-auto thin-scroll pr-0.5">
+      <div class="pointer-events-auto self-start px-2.5 py-0.5 rounded-full glass-panel text-[10px] font-bold uppercase tracking-wider text-blue-600 shadow-sm">
+        Bảng thông tin
+      </div>
+      <!-- 0A. Group Analysis 4 Cards (shown in 'group' mode after running) -->
+      <div id="group-right-cards" class="hidden flex flex-col gap-2.5">
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="text-xs font-bold text-blue-700 mb-1.5">Bảng so sánh chỉ số SNA</div>
+          <div id="grp-card-table" class="overflow-x-auto text-[11px]"></div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="text-xs font-bold text-slate-700 mb-1.5">Ma trận khoảng cách (số bước)</div>
+          <div id="grp-card-matrix" class="overflow-x-auto text-[11px]"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+            <div class="text-xs font-bold text-indigo-700 mb-1">Điểm chung nhóm</div>
+            <div id="grp-card-shared" class="text-[11px] space-y-0.5 text-slate-600"></div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+            <div class="text-xs font-bold text-emerald-700 mb-1">Cầu nối chung</div>
+            <div id="grp-card-bridges" class="text-[11px] flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 0B. Timeline & Removal Cards (shown in 'timeline' mode after drawing) -->
+      <div id="timeline-right-cards" class="hidden flex flex-col gap-2.5">
+        <div id="tl-card-yeardiff" class="hidden glass-panel rounded-2xl p-3 border border-emerald-200 pointer-events-auto select-text space-y-1.5">
+          <div class="text-xs font-bold text-emerald-700">So sánh 2 mốc năm</div>
+          <div id="tl-yeardiff-body" class="text-[11px] space-y-1 text-slate-600"></div>
+        </div>
+        <div id="tl-card-inyear-cmp" class="hidden glass-panel rounded-2xl p-3 border border-indigo-200 pointer-events-auto select-text space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-indigo-700">So sánh quyền lực cùng năm</span>
+            <button onclick="clearTlInYearCmp()" class="text-[10px] text-slate-400 hover:text-slate-700 underline">Xóa</button>
+          </div>
+          <div id="tl-inyear-cmp-body" class="space-y-1.5 text-[10px]"></div>
+        </div>
+        <div id="tl-card-rob-wrap" class="hidden glass-panel rounded-2xl p-3 border border-rose-200 pointer-events-auto select-text space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-600">Tác động rút nút</span>
+          </div>
+          <div id="tl-rob-summary" class="text-[11px] space-y-1 text-slate-600"></div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="text-xs font-bold text-blue-700 mb-1.5">Top 10 Quyền lực</div>
+          <div id="tl-power-list" class="space-y-1 text-[11px]"></div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="text-xs font-bold text-amber-600 mb-1">Đảo hạng nổi bật (T≤4 vượt T5)</div>
+          <div id="tl-inversions-list" class="space-y-1 text-[11px] text-slate-600"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT FLOATING NODE PORTRAIT PANEL -->
+  <section id="right-panel" class="hidden fixed top-4 right-4 bottom-4 z-20 w-[90vw] sm:w-[400px] lg:w-[420px] flex flex-col pointer-events-none transition-all duration-200">
+    <button id="btn-close-right" onclick="toggleRightPanel(false)" title="Đóng bảng thông tin node"
+            class="pointer-events-auto absolute -top-2 -right-2 w-7 h-7 rounded-full glass-panel border border-slate-200 shadow-md flex items-center justify-center hover:bg-rose-50 hover:text-rose-600 text-slate-600 font-bold text-xs z-30 transition">
+      ✕
+    </button>
+
+    <div class="max-h-full pointer-events-none flex flex-col gap-2 overflow-y-auto thin-scroll pr-0.5">
+      <div class="pointer-events-auto self-start px-2.5 py-0.5 rounded-full glass-panel text-[10px] font-bold uppercase tracking-wider text-blue-600 shadow-sm">
+        Thông tin node
+      </div>
       <!-- 1. Thông tin node -->
-      <div class="glass-panel rounded-2xl p-4">
+      <div class="glass-panel rounded-2xl p-4 pointer-events-auto select-text">
         <div class="flex items-start justify-between gap-2">
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-1.5 mb-1 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 whitespace-nowrap">Thông tin node</span>
               <span id="p-comm-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-100 text-cyan-800 whitespace-nowrap">Cụm —</span>
             </div>
-            <h2 id="p-name" class="text-xl font-bold text-slate-900">—</h2>
+            <h2 id="p-name" class="text-xl font-bold text-slate-900 leading-tight">—</h2>
           </div>
-          <div class="flex flex-col items-end gap-1.5 shrink-0">
-            <span id="sw-pill" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">σ = —</span>
-            <div class="flex items-center gap-1.5">
-              <a id="btn-wiki-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang Wikipedia gốc của chính trị gia"
-                 class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
-                <span>Wiki</span>
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
-                </svg>
-              </a>
-              <button onclick="focusCurrentNode()" title="Chuyển đồ thị sang Focus vào nhân vật này"
-                      class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-sm flex items-center gap-1 transition">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
-                </svg>
-                <span>Focus Node</span>
-              </button>
-            </div>
-          </div>
+          <span id="sw-pill" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 whitespace-nowrap">σ = —</span>
         </div>
         <div class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
           <div><span class="font-semibold text-slate-800">Năm sinh:</span> <span id="p-birth">—</span></div>
+          <div id="p-death-wrap" class="hidden"><span class="font-semibold text-slate-800">Năm mất:</span> <span id="p-death">—</span></div>
           <div><span class="font-semibold text-slate-800">Vào Đảng:</span> <span id="p-party">—</span></div>
           <div class="col-span-2"><span class="font-semibold text-slate-800">Quê quán:</span> <span id="p-hometown">—</span></div>
           <div class="col-span-2"><span class="font-semibold text-slate-800">Học vấn:</span> <span id="p-edu">—</span></div>
         </div>
+        <div id="p-timeline-power-box" class="hidden mt-2 p-2 rounded-xl bg-blue-50/70 border border-blue-200 text-xs flex items-center justify-between gap-2"></div>
         <div id="p-terms" class="mt-2 flex flex-wrap gap-1"></div>
+        <!-- Clean Action Bar below node info (right above PageRank/Betweenness cards) -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+          <a id="btn-wiki-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang Wikipedia gốc của chính trị gia"
+             class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
+            <span>Wiki</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
+            </svg>
+          </a>
+          <button id="btn-portrait-tl-cmp" onclick="togglePortraitTlCmpNode()" title="Thêm/bỏ khỏi So sánh quyền lực cùng năm"
+                  class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition">
+            + SS
+          </button>
+          <button id="btn-portrait-add-grp" onclick="addCurrentNodeToGroup()" title="Thêm nhân vật này vào Liên kết &amp; So sánh"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition">
+            + So sánh
+          </button>
+          <button id="btn-portrait-remove" onclick="togglePortraitRemoveNode()" title="Rút / Thêm lại nút này trong chế độ Thời gian"
+                  class="hidden px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm transition">
+            Rút nút
+          </button>
+          <button onclick="focusCurrentNode()" title="Chuyển đồ thị sang Focus vào nhân vật này"
+                  class="ml-auto px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-sm flex items-center gap-1 transition">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+            </svg>
+            <span>Focus Node</span>
+          </button>
+        </div>
       </div>
 
       <!-- 2. 4 SNA Metric Cards -->
-      <div class="grid grid-cols-4 gap-2">
+      <div class="grid grid-cols-4 gap-2 pointer-events-auto select-text">
         <div class="glass-panel rounded-2xl p-2.5 text-center">
           <div class="text-[11px] font-semibold text-slate-500">PageRank</div>
           <div id="s-pr" class="text-sm font-bold text-emerald-600 mt-0.5">—</div>
@@ -436,7 +785,7 @@
 
       <!-- 3. Two Middle Columns -->
       <div class="grid grid-cols-2 gap-2.5 flex-1 min-h-[210px]">
-        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden">
+        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden pointer-events-auto select-text">
           <h3 class="text-xs font-bold text-slate-800 pb-1.5 border-b border-slate-200">Mạng lưới nhân sự</h3>
           <div class="mt-2 space-y-2.5 text-[11px] overflow-y-auto thin-scroll pr-1">
             <div>
@@ -458,14 +807,14 @@
           </div>
         </div>
 
-        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden">
+        <div class="glass-panel rounded-2xl p-3 flex flex-col overflow-hidden pointer-events-auto select-text">
           <h3 class="text-xs font-bold text-slate-800 pb-1.5 border-b border-slate-200">Chức danh, sự nghiệp</h3>
           <div id="p-timeline" class="mt-2 space-y-2 text-[11px] overflow-y-auto thin-scroll pr-1"></div>
         </div>
       </div>
 
       <!-- 4. Bottom Card -->
-      <div class="glass-panel rounded-2xl p-3">
+      <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
         <div class="text-xs font-bold text-slate-800 mb-1.5">Hạt nhân cùng cộng đồng</div>
         <div id="p-comm-hubs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
       </div>
@@ -579,15 +928,15 @@
         return;
       }
 
-      const modeNames = { global: 'Global Search', focus: 'Focus Node', multihop: 'Multi-hop' };
-      const modeColors = { global: 'bg-indigo-50 text-indigo-700', focus: 'bg-blue-50 text-blue-700', multihop: 'bg-emerald-50 text-emerald-700' };
+      const modeNames = { global: 'Global Search', focus: 'Focus Node', multihop: 'Multi-hop', timeline: 'Thời gian', group: 'So sánh' };
+      const modeColors = { global: 'bg-indigo-50 text-indigo-700', focus: 'bg-blue-50 text-blue-700', multihop: 'bg-emerald-50 text-emerald-700', timeline: 'bg-amber-50 text-amber-700', group: 'bg-teal-50 text-teal-700' };
 
       box.innerHTML = '';
       sess.turns.forEach((turn, idx) => {
         if (turn.role === 'user') {
           const uDiv = document.createElement('div');
           uDiv.className = 'flex justify-end';
-          uDiv.innerHTML = `<div class="max-w-[85%] bg-blue-600 text-white rounded-2xl rounded-br-sm px-3.5 py-2 leading-relaxed shadow-sm">${escapeHtml(turn.content)}</div>`;
+          uDiv.innerHTML = `<div class="max-w-[85%] bg-blue-600 text-white rounded-2xl rounded-br-sm px-3.5 py-2 leading-relaxed shadow-sm whitespace-pre-wrap">${escapeHtml(turn.content)}</div>`;
           box.appendChild(uDiv);
         } else {
           const mKey = turn.mode || 'global';
@@ -615,6 +964,20 @@
       list.innerHTML = chains.length
         ? chains.map(c => `<div class="p-1.5 rounded-lg bg-slate-50 border border-slate-100">• ${escapeHtml(c)}</div>`).join('')
         : '<div class="text-slate-400">Không có chuỗi bộ ba chi tiết.</div>';
+
+      const qDetails = document.getElementById('reasoning-query-details');
+      const qBox = document.getElementById('reasoning-query-box');
+      const pqs = turn.planned_queries || [];
+      const cyqs = turn.cypher_queries || [];
+      if (qDetails && qBox && (pqs.length > 0 || cyqs.length > 0)) {
+        const parts = [];
+        if (pqs.length) parts.push(`<div class="p-1.5 rounded bg-slate-50 border border-slate-100"><div class="font-bold text-indigo-600 mb-0.5">Planner JSON:</div><div class="break-all">${escapeHtml(JSON.stringify(pqs))}</div></div>`);
+        if (cyqs.length) parts.push(`<div class="p-1.5 rounded bg-slate-50 border border-slate-100"><div class="font-bold text-emerald-600 mb-0.5">Cypher (${cyqs.length}):</div>${cyqs.map(c => `<div class="break-all mt-0.5">• ${escapeHtml(c)}</div>`).join('')}</div>`);
+        qBox.innerHTML = parts.join('');
+        qDetails.classList.remove('hidden');
+      } else if (qDetails) {
+        qDetails.classList.add('hidden');
+      }
       document.getElementById('reasoning-card').classList.remove('hidden');
 
       if (turn.reasoning_graph && (turn.reasoning_graph.nodes || []).length > 0) {
@@ -689,38 +1052,118 @@
       const featured = ov.featured_politicians || [];
       if (featured.length > 0) {
         currentPolId = featured[0].id;
-        if (featured.length > 2) {
-          mhSrcId = featured[0].id;
-          mhDstId = featured[2].id;
-          document.getElementById('mh-src-input').value = featured[0].name;
-          document.getElementById('mh-dst-input').value = featured[2].name;
-        }
         await loadPortrait(featured[0].id, true);
+        // Keep right panel cleanly hidden on initial load until user clicks a node
+        toggleRightPanel(false);
       }
     }
 
+    function getAiSidebarWidth() {
+      const vw = window.innerWidth;
+      if (vw < 1280) return 300;
+      if (vw < 1600) return 340;
+      return 380;
+    }
+
+    function shouldUseSingleRightColumn() {
+      const vw = window.innerWidth;
+      const aiW = (aiMode && !zenMode) ? getAiSidebarWidth() : 0;
+      const leftMenuEl = document.getElementById('left-menu');
+      const leftW = leftMenuEl ? Math.max(260, leftMenuEl.offsetWidth || 325) : 325;
+      // Need room for leftMenu + 2 right panels (~780px) + usable canvas gap (>=160px)
+      return (vw - aiW - leftW - 48) < 920;
+    }
+
     function syncWorkspacePositions() {
+      const vw = window.innerWidth;
+      const sidebar = document.getElementById('ai-chat-sidebar');
       const topbar = document.getElementById('workspace-topbar');
       const wsLeft = document.getElementById('workspace-left');
+      const wsBottomLeft = document.getElementById('workspace-bottom-left');
+      const selPanel = document.getElementById('selection-side-panel');
       const toolbar = document.getElementById('canvas-toolbar');
       const canvasEl = document.getElementById('cy-canvas');
+      const mp = document.getElementById('mode-info-panel');
+      const rp = document.getElementById('right-panel');
+
+      const aiW = (aiMode && !zenMode) ? getAiSidebarWidth() : 0;
+      if (sidebar) sidebar.style.width = `${getAiSidebarWidth()}px`;
 
       if (aiMode && !zenMode) {
-        topbar.style.left = 'calc(33.333333vw + 16px)';
-        wsLeft.style.left = 'calc(33.333333vw + 16px)';
-        toolbar.style.left = '66.666667vw';
+        topbar.style.left = `${aiW + 16}px`;
+        wsLeft.style.left = `${aiW + 16}px`;
+        canvasEl.style.left = `${aiW}px`;
+        canvasEl.style.width = `calc(100vw - ${aiW}px)`;
         canvasEl.classList.add('split-ai');
       } else {
         topbar.style.left = '16px';
         wsLeft.style.left = '16px';
-        toolbar.style.left = '50vw';
+        canvasEl.style.left = '0';
+        canvasEl.style.width = '100vw';
         canvasEl.classList.remove('split-ai');
+      }
+
+      // 1) Decide whether right panels sit side-by-side or single-column
+      const singleCol = shouldUseSingleRightColumn();
+      if (singleCol && mp && rp && !mp.classList.contains('hidden') && !rp.classList.contains('hidden')) {
+        // Prefer keeping right-panel visible when both are open in tight viewports
+        mp.classList.add('hidden');
+      }
+      syncModeInfoPosition();
+
+      // 2) Stack #selection-side-panel neatly below #left-menu when horizontal space is tight
+      if (selPanel) {
+        const leftW = wsLeft ? (wsLeft.offsetWidth || 325) : 325;
+        const rightOpenAny = (rp && !rp.classList.contains('hidden')) || (mp && !mp.classList.contains('hidden'));
+        const rightOccupied = rightOpenAny
+          ? (!rp.classList.contains('hidden') ? (rp.offsetWidth || 380) : 0) + (!mp.classList.contains('hidden') ? (mp.offsetWidth || 340) + 12 : 0) + 28
+          : 16;
+        const freeBetween = vw - aiW - leftW - 32 - rightOccupied;
+        selPanel.classList.toggle('stacked-below', freeBetween < 245);
+      }
+
+      // 3) Center #canvas-toolbar inside the open area & lift #search-input so they never collide
+      if (toolbar) {
+        const rightOpenAny = (rp && !rp.classList.contains('hidden')) || (mp && !mp.classList.contains('hidden'));
+        const rightOccupied = rightOpenAny
+          ? (!rp.classList.contains('hidden') ? (rp.offsetWidth || 380) : 0) + (!mp.classList.contains('hidden') ? (mp.offsetWidth || 340) + 12 : 0) + 28
+          : 16;
+        const areaLeft = aiW + 16;
+        const areaRight = vw - rightOccupied;
+        const wsLeftRight = areaLeft + (wsLeft ? (wsLeft.offsetWidth || 325) : 325) + 12;
+        const gapAfterLeft = areaRight - wsLeftRight;
+
+        if (gapAfterLeft >= 560) {
+          // Plenty of room between left-menu and right panels -> same bottom row!
+          toolbar.style.left = `${Math.round((wsLeftRight + areaRight) / 2)}px`;
+          toolbar.style.maxWidth = `${Math.max(300, Math.round(gapAfterLeft - 8))}px`;
+          if (wsBottomLeft) wsBottomLeft.style.paddingBottom = '0px';
+        } else {
+          // Tight width -> center toolbar across open non-sidebar space and lift #search-input above it
+          const barLeft = aiW + 12;
+          const barRight = vw - (rightOpenAny ? rightOccupied : 12);
+          const span = Math.max(260, barRight - barLeft);
+          toolbar.style.left = `${Math.round(barLeft + span / 2)}px`;
+          toolbar.style.maxWidth = `${Math.round(span - 8)}px`;
+          if (wsBottomLeft) wsBottomLeft.style.paddingBottom = '50px';
+        }
+      }
+
+      // 4) Keep top/bottom bounds clean on #mode-info-panel in single-column mode
+      if (mp) {
+        if (singleCol) {
+          mp.style.top = '16px';
+          mp.style.bottom = '16px';
+        } else {
+          mp.style.top = '';
+          mp.style.bottom = '';
+        }
       }
     }
 
     function toggleZenMode() {
       zenMode = !zenMode;
-      const hideEls = ['btn-zen', 'workspace-left', 'right-panel', 'canvas-toolbar', 'ai-chat-sidebar'];
+      const hideEls = ['btn-zen', 'btn-theme', 'btn-chatbot', 'btn-guide', 'workspace-left', 'right-panel', 'mode-info-panel', 'canvas-toolbar', 'ai-chat-sidebar'];
       hideEls.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -730,6 +1173,8 @@
           el.classList.toggle('hidden', zenMode);
         }
       });
+      const dd = document.getElementById('mode-dropdown');
+      if (dd) dd.classList.add('hidden');
       syncWorkspacePositions();
       if (cy) setTimeout(() => { cy.resize(); cy.fit(null, 50); }, 230);
     }
@@ -739,26 +1184,38 @@
         toggleZenMode();
         return;
       }
-      document.getElementById('left-menu').classList.toggle('hidden');
+      document.getElementById('mode-dropdown').classList.toggle('hidden');
     }
+
+    function selectModeFromMenu(mode) {
+      document.getElementById('mode-dropdown').classList.add('hidden');
+      setGraphMode(mode);
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('mode-dropdown');
+      const btn = document.getElementById('btn-hamburger');
+      if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
 
     function toggleAiMode() {
       aiMode = !aiMode;
-      const swBtn = document.getElementById('ai-switch');
-      const knob = document.getElementById('ai-knob');
+      const chatBtn = document.getElementById('btn-chatbot');
       const sidebar = document.getElementById('ai-chat-sidebar');
 
-      swBtn.setAttribute('aria-checked', String(aiMode));
+      chatBtn.setAttribute('aria-pressed', String(aiMode));
       if (aiMode) {
-        swBtn.classList.replace('bg-slate-200', 'bg-blue-600');
-        knob.classList.replace('translate-x-1', 'translate-x-6');
+        chatBtn.classList.remove('glass-panel', 'text-slate-700', 'hover:text-blue-600', 'hover:bg-white');
+        chatBtn.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'ring-2', 'ring-blue-400/60', 'hover:bg-blue-700');
         sidebar.classList.remove('hidden');
         if (window.innerWidth < 1280) {
           toggleRightPanel(false);
         }
       } else {
-        swBtn.classList.replace('bg-blue-600', 'bg-slate-200');
-        knob.classList.replace('translate-x-6', 'translate-x-1');
+        chatBtn.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'ring-2', 'ring-blue-400/60', 'hover:bg-blue-700');
+        chatBtn.classList.add('glass-panel', 'text-slate-700', 'hover:text-blue-600', 'hover:bg-white');
         sidebar.classList.add('hidden');
         hideReasoningCard();
       }
@@ -768,22 +1225,48 @@
 
     async function setGraphMode(mode) {
       currentMode = mode;
-      ['global', 'focus', 'multihop', 'ai'].forEach(m => {
+      const modeLabels = {
+        global: 'Toàn cảnh',
+        focus: 'Focus',
+        group: 'Liên kết & So sánh',
+        timeline: 'Thời gian & Rút nút',
+        ai: 'Suy luận'
+      };
+      const badge = document.getElementById('active-mode-badge');
+      if (badge) badge.textContent = modeLabels[mode] || mode;
+
+      ['global', 'focus', 'group', 'timeline', 'ai'].forEach(m => {
         const btn = document.getElementById('mode-' + m);
         if (btn) btn.classList.toggle('active', m === mode);
       });
       document.getElementById('global-subbar').classList.toggle('hidden', mode !== 'global');
       document.getElementById('focus-subbar').classList.toggle('hidden', mode !== 'focus');
-      document.getElementById('multihop-subbar').classList.toggle('hidden', mode !== 'multihop');
+      document.getElementById('group-subbar').classList.toggle('hidden', mode !== 'group');
+      document.getElementById('timeline-subbar').classList.toggle('hidden', mode !== 'timeline');
+      const hrWrap = document.getElementById('hide-removed-wrap');
+      if (hrWrap) hrWrap.classList.toggle('hidden', mode !== 'timeline');
+      const gRight = document.getElementById('group-right-cards');
+      const tRight = document.getElementById('timeline-right-cards');
+      const btnModeInfo = document.getElementById('btn-show-mode-info');
+      const hasCurModeData = (mode === 'group' && hasGroupData) || (mode === 'timeline' && hasTimelineData);
+      if (gRight) gRight.classList.toggle('hidden', !(mode === 'group' && hasGroupData));
+      if (tRight) tRight.classList.toggle('hidden', !(mode === 'timeline' && hasTimelineData));
+      if (btnModeInfo) btnModeInfo.classList.toggle('hidden', !hasCurModeData);
+      if (!hasCurModeData) toggleModeInfoPanel(false);
+      const tpBoxEl = document.getElementById('p-timeline-power-box');
+      if (tpBoxEl && mode !== 'timeline') tpBoxEl.classList.add('hidden');
+      updatePortraitRemoveBtn();
+      updateSelectionSidePanel();
 
       if (mode === 'global') {
         await reloadGlobalGraph();
       } else if (mode === 'focus') {
         document.getElementById('canvas-layout').value = 'concentric';
         if (currentPolId) await loadPortrait(currentPolId, true);
-      } else if (mode === 'multihop') {
-        document.getElementById('canvas-layout').value = 'cose';
-        if (mhSrcId && mhDstId) await runMultiHop();
+      } else if (mode === 'group') {
+        updateGroupWarning();
+      } else if (mode === 'timeline') {
+        fetchTimelineTierCounts(document.getElementById('tl-slider').value);
       } else if (mode === 'ai') {
         if (lastReasoningGraph && (lastReasoningGraph.nodes || []).length > 0) {
           document.getElementById('canvas-layout').value = 'cose';
@@ -797,6 +1280,550 @@
       setGraphMode('focus');
     }
 
+    let hasGroupData = false;
+    let hasTimelineData = false;
+    let lastTimelineYear = null;
+    let lastTimelinePowerMap = {};
+    let tlRemovedNodes = []; // [{id, name}]
+    let tlCmpNodes = []; // [{id, name}] for In-Year Power Compare
+    let tlTierCounts = {};
+    let tlTierFetchTimer = null;
+
+    let tlSubMode = 'single'; // 'single' | 'compare'
+
+    function setTlSubMode(m) {
+      tlSubMode = (m === 'compare') ? 'compare' : 'single';
+      const isCmp = tlSubMode === 'compare';
+      document.getElementById('tl-tab-single').classList.toggle('active', !isCmp);
+      document.getElementById('tl-tab-compare').classList.toggle('active', isCmp);
+      document.getElementById('tl-single-year-wrap').classList.toggle('hidden', isCmp);
+      document.getElementById('tl-cmp-years-bar').classList.toggle('hidden', !isCmp);
+      const yrLbl = document.getElementById('tl-year-label');
+      if (yrLbl) yrLbl.classList.toggle('hidden', isCmp);
+      document.getElementById('btn-tl-draw').textContent = isCmp ? 'So sánh & Vẽ' : 'Vẽ đồ thị';
+      updatePortraitRemoveBtn();
+    }
+
+    function onTimelineDrawClick() {
+      if (tlSubMode === 'compare') {
+        drawTimelineCompare();
+      } else {
+        drawTimelineGraph();
+      }
+    }
+
+    function toggleTlCmpNode(id, name) {
+      const idx = tlCmpNodes.findIndex(x => x.id === id);
+      if (idx >= 0) tlCmpNodes.splice(idx, 1);
+      else tlCmpNodes.push({ id, name });
+      renderTlInYearCmp();
+    }
+
+    function clearTlInYearCmp() {
+      tlCmpNodes = [];
+      renderTlInYearCmp();
+    }
+
+    async function renderTlInYearCmp() {
+      const card = document.getElementById('tl-card-inyear-cmp');
+      const body = document.getElementById('tl-inyear-cmp-body');
+      if (!card || !body) return;
+      if (!tlCmpNodes.length) {
+        card.classList.add('hidden');
+        body.innerHTML = '';
+        return;
+      }
+      card.classList.remove('hidden');
+      const maxTot = Math.max(...tlCmpNodes.map(x => (lastTimelinePowerMap[x.id] || {}).total || 1), 1);
+      let html = tlCmpNodes.map(x => {
+        const p = lastTimelinePowerMap[x.id] || { total: 0, base: 0, down: 0, up: 0, tier: '?' };
+        const wBase = Math.round((p.base / maxTot) * 100);
+        const wDown = Math.round((p.down / maxTot) * 100);
+        const wUp = Math.round((p.up / maxTot) * 100);
+        return `<div class="p-1.5 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
+          <div class="flex justify-between items-center gap-1">
+            <span class="font-semibold text-slate-800 truncate">${escapeHtml(x.name)} <span class="text-slate-400">T${p.tier}</span></span>
+            <span class="font-bold text-indigo-600 shrink-0">${p.total} <button onclick="toggleTlCmpNode('${x.id}','${x.name.replace(/'/g,"\\'")}')" class="text-rose-500 ml-1">×</button></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden flex">
+            <div style="width:${wBase}%;background:#3B82F6" title="Base: ${p.base}"></div>
+            <div style="width:${wDown}%;background:#10B981" title="Down: ${p.down}"></div>
+            <div style="width:${wUp}%;background:#F59E0B" title="Up: ${p.up}"></div>
+          </div>
+          <div class="flex justify-between text-[9px] text-slate-500"><span>B=${p.base}</span><span>D=${p.down}</span><span>U=${p.up}</span></div>
+        </div>`;
+      }).join('');
+      if (tlCmpNodes.length >= 2 && lastTimelineYear) {
+        try {
+          const affRes = await (await fetch(`/api/timeline_affinity?year=${lastTimelineYear}&ids=${encodeURIComponent(tlCmpNodes.map(x => x.id).join(','))}`)).json();
+          const pairs = affRes.pairs || [];
+          if (pairs.length) {
+            html += `<div class="pt-1 border-t border-slate-100 space-y-0.5 text-[9px] text-slate-600"><div class="font-bold text-indigo-600">Hệ số gắn kết A(u, v) năm ${lastTimelineYear}:</div>` +
+              pairs.map(pr => `<div class="flex justify-between"><span class="truncate">${escapeHtml(pr.a_name)} ↔ ${escapeHtml(pr.b_name)}</span><b class="${pr.affinity >= 0.45 ? 'text-emerald-600' : 'text-slate-400'}">${pr.affinity}</b></div>`).join('') + `</div>`;
+          }
+        } catch (e) {}
+      }
+      body.innerHTML = html;
+      toggleModeInfoPanel(true);
+    }
+
+    async function drawTimelineCompare() {
+      const ya = document.getElementById('tl-year-a').value || 2016;
+      const yb = document.getElementById('tl-year-b').value || 2026;
+      const pill = document.getElementById('tl-meta-pill');
+      const selTiers = getSelectedTimelineTiers();
+      pill.classList.remove('hidden');
+      pill.textContent = `Đang so sánh ${ya} vs ${yb}...`;
+      const t0 = performance.now();
+      const tierParam = selTiers.length ? `&tiers=${encodeURIComponent(selTiers.join(','))}` : '';
+      const res = await (await fetch(`/api/timeline_compare?year_a=${ya}&year_b=${yb}${tierParam}`)).json();
+      const dt = ((performance.now() - t0) / 1000).toFixed(2);
+      if (!res.ok) { pill.textContent = res.error || 'Lỗi so sánh'; return; }
+      lastTimelineYear = res.year_b;
+      lastTimelinePowerMap = res.power_map || {};
+      const g = res.graph || { nodes: [], edges: [] };
+      const s = res.summary;
+      pill.textContent = `${ya}→${yb}: ${s.stayed} trụ lại • +${s.risen} mới • -${s.departed} rời (${dt}s)`;
+      document.getElementById('canvas-layout').value = 'preset';
+      renderCanvasGraph(g, 'preset');
+
+      const ydCard = document.getElementById('tl-card-yeardiff');
+      const ydBody = document.getElementById('tl-yeardiff-body');
+      ydCard.classList.remove('hidden');
+      ydBody.innerHTML = `
+        <div class="grid grid-cols-3 gap-1 text-center text-[10px]">
+          <div class="p-1.5 rounded bg-emerald-50 border border-emerald-200"><div class="text-emerald-600">Mới lên</div><div class="font-bold text-sm text-emerald-700">+${s.risen}</div></div>
+          <div class="p-1.5 rounded bg-blue-50 border border-blue-200"><div class="text-blue-600">Trụ lại</div><div class="font-bold text-sm text-blue-700">${s.stayed} (${s.retention_pct}%)</div></div>
+          <div class="p-1.5 rounded bg-rose-50 border border-rose-200"><div class="text-rose-600">Rời đi</div><div class="font-bold text-sm text-rose-700">-${s.departed}</div></div>
+        </div>
+        ${(res.top_gainers || []).length ? `<div class="pt-1 font-semibold text-blue-700 text-[10px]">Tăng quyền lực mạnh nhất (Δ+):</div>` + res.top_gainers.slice(0,5).map(x => `<div class="truncate text-[10px]">• ${escapeHtml(x.name)}: ${x.old}→<b>${x.new}</b> (${x.delta >= 0 ? '+' : ''}${x.delta})</div>`).join('') : ''}
+        ${(res.top_tier_jumps || []).length ? `<div class="pt-1 font-semibold text-emerald-700 text-[10px]">Thăng bậc nổi bật (T↑):</div>` + res.top_tier_jumps.slice(0,5).map(x => `<div class="truncate text-[10px]">• ${escapeHtml(x.name)}: T${x.tier_a}→<b>T${x.tier_b}</b></div>`).join('') : ''}`;
+
+      hasTimelineData = true;
+      document.getElementById('timeline-right-cards').classList.remove('hidden');
+      const bmi = document.getElementById('btn-show-mode-info');
+      if (bmi) bmi.classList.remove('hidden');
+      toggleModeInfoPanel(true);
+    }
+
+    async function fetchTimelineTierCounts(yr) {
+      try {
+        const res = await (await fetch(`/api/timeline_tiers?year=${yr}`)).json();
+        tlTierCounts = res.tier_counts || {};
+        for (let t = 1; t <= 6; t++) {
+          const el = document.getElementById(`tl-cnt-${t}`);
+          if (el) el.textContent = tlTierCounts[String(t)] != null ? `(${tlTierCounts[String(t)]})` : '';
+        }
+        updateTimelineTierEstimate();
+      } catch (e) {}
+    }
+
+    function getSelectedTimelineTiers() {
+      return Array.from(document.querySelectorAll('.tl-tier-chk:checked')).map(cb => cb.value);
+    }
+
+    function updateTimelineTierEstimate() {
+      const sel = getSelectedTimelineTiers();
+      const total = sel.reduce((acc, t) => acc + (tlTierCounts[String(t)] || 0), 0);
+      const estEl = document.getElementById('tl-est-count');
+      const warnEl = document.getElementById('tl-tier-warn');
+      if (estEl) estEl.textContent = `Dự kiến: ${total} nút`;
+      if (warnEl) {
+        if (total > 180) {
+          warnEl.classList.remove('hidden');
+          warnEl.title = `Cảnh báo hiệu suất:\nĐồ thị dự kiến có ${total} nút (> khuyến nghị 180 nút). Bỏ chọn bớt bậc thấp (T1/T2/T3) để vẽ mượt hơn.`;
+        } else {
+          warnEl.classList.add('hidden');
+          warnEl.title = '';
+        }
+      }
+    }
+
+    function onTimelineSliderInput(val) {
+      document.getElementById('tl-year-badge').textContent = val;
+      clearTimeout(tlTierFetchTimer);
+      tlTierFetchTimer = setTimeout(() => fetchTimelineTierCounts(val), 120);
+    }
+
+    function pickTimelineYear(yr) {
+      document.getElementById('tl-slider').value = yr;
+      document.getElementById('tl-year-badge').textContent = yr;
+      tlRemovedNodes = [];
+      renderTlRemovedChips();
+      fetchTimelineTierCounts(yr);
+    }
+
+    function updatePortraitRemoveBtn() {
+      const btn = document.getElementById('btn-portrait-remove');
+      const cmpBtn = document.getElementById('btn-portrait-tl-cmp');
+      const isDiffMode = (tlSubMode === 'compare');
+      if (cmpBtn) {
+        if (currentMode === 'timeline' && currentPolId) {
+          cmpBtn.classList.remove('hidden');
+          const inCmp = tlCmpNodes.some(x => x.id === currentPolId);
+          cmpBtn.textContent = inCmp ? '✓ SS' : '+ SS';
+        } else {
+          cmpBtn.classList.add('hidden');
+        }
+      }
+      if (!btn) return;
+      if (currentMode === 'timeline' && currentPolId && !isDiffMode) {
+        const isRm = tlRemovedNodes.some(x => x.id === currentPolId);
+        btn.classList.remove('hidden');
+        if (isRm) {
+          btn.textContent = 'Thêm nút';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-sm transition';
+        } else {
+          btn.textContent = 'Rút nút';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm transition';
+        }
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function togglePortraitTlCmpNode() {
+      if (!currentPolId) return;
+      const nm = document.getElementById('p-name').textContent || currentPolId;
+      toggleTlCmpNode(currentPolId, nm);
+      updatePortraitRemoveBtn();
+    }
+
+    function addCurrentNodeToGroup() {
+      if (!currentPolId) return;
+      const nm = document.getElementById('p-name').textContent || currentPolId;
+      addGrpMember(currentPolId, nm);
+      setGraphMode('group');
+    }
+
+    function applyGlobalCommunityFilter() {
+      if (!cy) return;
+      const val = document.getElementById('global-comm-filter').value;
+      if (val === 'all') {
+        cy.elements().style('display', 'element');
+        return;
+      }
+      const target = String(val);
+      cy.nodes().forEach(n => {
+        const match = String(n.data('communityId') ?? '0') === target;
+        n.style('display', match ? 'element' : 'none');
+      });
+      cy.edges().forEach(e => {
+        const show = e.source().style('display') !== 'none' && e.target().style('display') !== 'none';
+        e.style('display', show ? 'element' : 'none');
+      });
+    }
+
+    function applyFocusRelFilter() {
+      if (!cy) return;
+      const f = document.getElementById('ego-rel-filter').value;
+      if (f === 'all') {
+        cy.elements().style('display', 'element');
+        return;
+      }
+      const PEOPLE = ['PREDECESSOR_OF', 'SUCCESSOR_OF', 'CO_LEADER', 'DEPUTY_OF'];
+      const POS = ['HELD_POSITION', 'BELONGS_TO_ORG', 'DELEGATE_OF', 'CENTRAL_COMMITTEE_MEMBER'];
+      const MOB = ['ROSE_FROM_GRASSROOTS', 'TRANSFERRED_TO', 'PROMOTED_TO_CENTRAL', 'MERGED_INTO', 'SPLIT_INTO'];
+      const allow = (lbl) => {
+        const u = String(lbl || '').toUpperCase();
+        if (f === 'people') return PEOPLE.some(k => u.includes(k));
+        if (f === 'position') return POS.some(k => u.includes(k));
+        if (f === 'mobility') return MOB.some(k => u.includes(k));
+        return true;
+      };
+      cy.edges().forEach(e => {
+        e.style('display', allow(e.data('label')) ? 'element' : 'none');
+      });
+      cy.nodes().forEach(n => {
+        if (n.data('isFocus')) { n.style('display', 'element'); return; }
+        const hasVis = n.connectedEdges().some(e => e.style('display') !== 'none');
+        n.style('display', hasVis ? 'element' : 'none');
+      });
+    }
+
+    function togglePortraitRemoveNode() {
+      if (!currentPolId) return;
+      const nm = document.getElementById('p-name').textContent || currentPolId;
+      toggleTlRemoveNode(currentPolId, nm);
+      updatePortraitRemoveBtn();
+      drawTimelineGraph();
+    }
+
+    function toggleHideRemovedNodes(hide) {
+      if (!cy) return;
+      const rmNodes = cy.nodes('[?isRemoved]');
+      const cutEdges = cy.edges('[?isCut]');
+      rmNodes.style('display', hide ? 'none' : 'element');
+      cutEdges.style('display', hide ? 'none' : 'element');
+    }
+
+    function toggleTlRemoveNode(id, name) {
+      const idx = tlRemovedNodes.findIndex(x => x.id === id);
+      if (idx >= 0) tlRemovedNodes.splice(idx, 1);
+      else tlRemovedNodes.push({ id, name });
+      renderTlRemovedChips();
+      updatePortraitRemoveBtn();
+    }
+
+    function clearTlRemovedNodes() {
+      tlRemovedNodes = [];
+      renderTlRemovedChips();
+    }
+
+    function updateSelectionSidePanel() {
+      const panel = document.getElementById('selection-side-panel');
+      const gWrap = document.getElementById('sel-group-wrap');
+      const tWrap = document.getElementById('sel-tl-wrap');
+      if (!panel || !gWrap || !tWrap) return;
+      const showGrp = (currentMode === 'group' && grpMembers.length > 0);
+      const showTl = (currentMode === 'timeline' && tlRemovedNodes.length > 0);
+      gWrap.classList.toggle('hidden', !showGrp);
+      tWrap.classList.toggle('hidden', !showTl);
+      panel.classList.toggle('hidden', !(showGrp || showTl));
+      if (typeof syncWorkspacePositions === 'function') syncWorkspacePositions();
+    }
+
+    function renderTlRemovedChips() {
+      const box = document.getElementById('tl-removed-chips');
+      const cnt = document.getElementById('tl-rm-count');
+      if (cnt) cnt.textContent = `(${tlRemovedNodes.length})`;
+      if (!box) return;
+      box.innerHTML = tlRemovedNodes.map(x =>
+        `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-rose-50/80 text-rose-700 border border-rose-200">
+          <span class="truncate font-medium">${escapeHtml(x.name)}</span>
+          <button onclick="toggleTlRemoveNode('${x.id}','${x.name.replace(/'/g,"\\'")}'); drawTimelineGraph();" title="Thêm lại nút" class="font-bold hover:text-rose-900 px-0.5 shrink-0">×</button>
+        </div>`
+      ).join('');
+      updateSelectionSidePanel();
+    }
+
+    async function drawTimelineGraph() {
+      const yr = document.getElementById('tl-slider').value;
+      const pill = document.getElementById('tl-meta-pill');
+      const listEl = document.getElementById('tl-power-list');
+      const robEl = document.getElementById('tl-rob-summary');
+      const selTiers = getSelectedTimelineTiers();
+      pill.classList.remove('hidden');
+      pill.textContent = `Đang tải năm ${yr}...`;
+      const t0 = performance.now();
+      const rmParam = tlRemovedNodes.length ? `&remove=${encodeURIComponent(tlRemovedNodes.map(x => x.id).join(','))}` : '';
+      const tierParam = selTiers.length ? `&tiers=${encodeURIComponent(selTiers.join(','))}` : '';
+      const res = await (await fetch(`/api/timeline?year=${yr}&top_k=90${rmParam}${tierParam}`)).json();
+      const dt = ((performance.now() - t0) / 1000).toFixed(2);
+      lastTimelineYear = res.year;
+      lastTimelinePowerMap = res.power_map || {};
+      if (res.tier_counts) {
+        tlTierCounts = res.tier_counts;
+        for (let t = 1; t <= 6; t++) {
+          const el = document.getElementById(`tl-cnt-${t}`);
+          if (el) el.textContent = tlTierCounts[String(t)] != null ? `(${tlTierCounts[String(t)]})` : '';
+        }
+        updateTimelineTierEstimate();
+      }
+      const g = res.graph || { nodes: [], edges: [] };
+      pill.textContent = `Năm ${res.year}: ${res.active_count} người tại vị • Vẽ ${g.nodes.length} nút (${dt}s)`;
+      document.getElementById('canvas-layout').value = 'preset';
+      renderCanvasGraph(g, 'preset');
+
+      if (res.robustness) {
+        const rb = res.robustness;
+        const deltas = (res.power_deltas || []).slice(0, 6);
+        document.getElementById('tl-card-rob-wrap').classList.remove('hidden');
+        robEl.innerHTML = `
+          <div>Liên thông: <b>${rb.components_before} → ${rb.components_after}</b> | LCC: <b>${rb.lcc_before} → ${rb.lcc_after}</b> | L: <b>${rb.L_before} → ${rb.L_after}</b> (${rb.delta_L_pct >= 0 ? '+' : ''}${rb.delta_L_pct}%)</div>
+          ${deltas.length ? `<div class="pt-1 text-amber-600 font-semibold">Sụt quyền lực mạnh nhất:</div>` + deltas.map(d => `<div class="truncate">• ${escapeHtml(d.name)}: ${d.old_power} → <b>${d.new_power}</b> (${d.delta})</div>`).join('') : ''}`;
+      } else {
+        document.getElementById('tl-card-rob-wrap').classList.add('hidden');
+        robEl.innerHTML = '';
+      }
+
+      const topHtml = (res.top_power || []).slice(0, 10).map((p, i) => {
+        const isRm = tlRemovedNodes.some(x => x.id === p.id);
+        const isCmp = tlCmpNodes.some(x => x.id === p.id);
+        const dlBadge = (res.robustness && Math.abs(p.delta) >= 0.5) ? `<span class="text-[9px] text-amber-600">(${p.delta > 0 ? '+' : ''}${p.delta})</span>` : '';
+        return `
+        <div class="flex items-center gap-1 px-1.5 py-1 rounded-lg hover:bg-slate-100 border border-slate-100">
+          <button onclick="loadPortrait('${p.id}', false)" class="flex-1 text-left flex items-center justify-between gap-1 min-w-0">
+            <span class="truncate"><strong class="text-slate-700">#${i+1} ${escapeHtml(p.name)}</strong> <span class="text-[10px] text-slate-400">T${p.tier}</span></span>
+            <span class="font-semibold text-blue-600 shrink-0">${p.total_power} ${dlBadge}</span>
+          </button>
+          <button onclick="toggleTlCmpNode('${p.id}','${p.name.replace(/'/g,"\\'")}')" title="Thêm vào bảng so sánh quyền lực cùng năm"
+                  class="px-1.5 py-0.5 rounded text-[9px] font-bold ${isCmp ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100'} shrink-0">SS</button>
+          <button onclick="toggleTlRemoveNode('${p.id}','${p.name.replace(/'/g,"\\'")}'); drawTimelineGraph();"
+                  class="px-1.5 py-0.5 rounded text-[9px] font-bold ${isRm ? 'bg-emerald-600 text-white' : 'bg-rose-50 text-rose-600 hover:bg-rose-100'} shrink-0">${isRm ? 'Thêm' : 'Rút'}</button>
+        </div>`;
+      }).join('');
+      const inv = res.rank_inversions || [];
+      const invEl = document.getElementById('tl-inversions-list');
+      if (invEl) {
+        invEl.innerHTML = inv.length
+          ? inv.map(p => `<button onclick="loadPortrait('${p.id}', false)" class="w-full text-left px-2 py-1 rounded-lg hover:bg-slate-100 flex justify-between gap-1"><span>• <strong>${escapeHtml(p.name)}</strong> (T${p.tier})</span><span class="text-amber-600 font-semibold">${p.total_power} (Up=${p.up})</span></button>`).join('')
+          : '<div class="text-slate-400 text-[10px]">Không có đảo hạng nổi bật trong năm này.</div>';
+      }
+      listEl.innerHTML = topHtml;
+      hasTimelineData = true;
+      document.getElementById('timeline-right-cards').classList.remove('hidden');
+      const bmi1 = document.getElementById('btn-show-mode-info');
+      if (bmi1) bmi1.classList.remove('hidden');
+      toggleModeInfoPanel(true);
+      updatePortraitRemoveBtn();
+      const hideChk = document.getElementById('hide-removed-nodes');
+      if (hideChk && hideChk.checked) toggleHideRemovedNodes(true);
+    }
+
+    const GRP_COLORS = ['#2563EB', '#10B981', '#F59E0B', '#E11D48', '#8B5CF6', '#06B6D4', '#EC4899', '#84CC16'];
+    let grpMembers = [];
+    let grpTimer = null;
+
+    function onGrpSearch(val) {
+      clearTimeout(grpTimer);
+      grpTimer = setTimeout(async () => {
+        const dd = document.getElementById('grp-search-dd');
+        if (!val.trim()) { dd.classList.add('hidden'); return; }
+        const items = await (await fetch('/api/search?limit=8&q=' + encodeURIComponent(val))).json();
+        dd.innerHTML = items.map(it => {
+          const sub = [it.birth_year, it.top_position].filter(Boolean).join(' • ');
+          return `<div onclick="addGrpMember('${it.id}', '${it.name.replace(/'/g, "\\'")}')"
+                       class="px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 text-[11px]">
+            <div class="font-semibold text-slate-800 truncate">${escapeHtml(it.name)}</div>
+            ${sub ? `<div class="text-[10px] text-slate-400 truncate">${escapeHtml(sub)}</div>` : ''}
+          </div>`;
+        }).join('') || '<div class="px-2.5 py-1.5 text-[11px] text-slate-400">Không tìm thấy.</div>';
+        dd.classList.remove('hidden');
+      }, 180);
+    }
+
+    function addGrpMember(id, name) {
+      if (!grpMembers.some(m => m.id === id)) {
+        grpMembers.push({ id, name, color: GRP_COLORS[grpMembers.length % GRP_COLORS.length] });
+      }
+      document.getElementById('grp-search-input').value = '';
+      document.getElementById('grp-search-dd').classList.add('hidden');
+      renderGrpChips();
+      updateGroupWarning();
+    }
+
+    function removeGrpMember(id) {
+      grpMembers = grpMembers.filter(m => m.id !== id);
+      renderGrpChips();
+      updateGroupWarning();
+    }
+
+    function clearGrpMembers() {
+      grpMembers = [];
+      renderGrpChips();
+      updateGroupWarning();
+    }
+
+    function renderGrpChips() {
+      const box = document.getElementById('grp-chips');
+      const cnt = document.getElementById('grp-sel-count');
+      if (cnt) cnt.textContent = `(${grpMembers.length})`;
+      if (box) {
+        box.innerHTML = grpMembers.map(m =>
+          `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold text-white" style="background:${m.color}">
+            <span class="truncate">${escapeHtml(m.name)}</span>
+            <button onclick="removeGrpMember('${m.id}')" title="Bỏ chọn" class="hover:opacity-75 font-bold px-0.5 shrink-0">×</button>
+          </div>`
+        ).join('');
+      }
+      updateSelectionSidePanel();
+    }
+
+    function updateGroupWarning() {
+      const badge = document.getElementById('grp-warn-badge');
+      const maxPaths = parseInt(document.getElementById('grp-max-paths').value || '5', 10);
+      const maxHops = parseInt(document.getElementById('grp-max-hops').value || '5', 10);
+      const warns = [];
+      if (grpMembers.length > 5) warns.push(`Số nút so sánh (${grpMembers.length}) > khuyến nghị 5`);
+      if (maxPaths > 5) warns.push(`Số đường/cặp (${maxPaths}) > khuyến nghị 5`);
+      if (maxHops > 5) warns.push(`Số bước tối đa (${maxHops}) > khuyến nghị 5`);
+      if (warns.length) {
+        badge.classList.remove('hidden');
+        badge.title = 'Cảnh báo hiệu suất:\n• ' + warns.join('\n• ') + '\nVẫn chạy bình thường nhưng có thể chậm hơn.';
+      } else {
+        badge.classList.add('hidden');
+        badge.title = '';
+      }
+    }
+
+    async function runGroupAnalysis() {
+      if (grpMembers.length < 2) {
+        alert('Hãy chọn ít nhất 2 chính khách.');
+        return;
+      }
+      const mode = document.getElementById('grp-space').value;
+      const maxPaths = parseInt(document.getElementById('grp-max-paths').value || '5', 10);
+      const maxHops = parseInt(document.getElementById('grp-max-hops').value || '5', 10);
+      const resp = await fetch('/api/analyze_group', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: grpMembers.map(m => m.id), mode, max_paths: maxPaths, max_hops: maxHops })
+      });
+      const res = await resp.json();
+      if (!res.ok) { alert(res.error); return; }
+      if (res.graph && (res.graph.nodes || []).length > 0) {
+        document.getElementById('canvas-layout').value = 'cose';
+        renderCanvasGraph(res.graph, 'cose');
+      }
+      const mem = res.members || [];
+      const dm = res.distance_matrix || {};
+      const sh = res.shared || {};
+      const header = `<th class="text-left pr-1">Chỉ số</th>` + mem.map(m => `<th class="text-right px-1 truncate max-w-[78px]" style="color:${m.color}">${escapeHtml(m.name.split(' ').slice(-2).join(' '))}</th>`).join('');
+      const mkRow = (lbl, fn, bestMax = true) => {
+        const vals = mem.map(fn);
+        const target = bestMax ? Math.max(...vals) : Math.min(...vals);
+        return `<tr class="border-t border-slate-100"><td class="text-slate-500 py-0.5 pr-1">${lbl}</td>` +
+          vals.map(v => `<td class="text-right px-1 ${v === target ? 'font-bold text-slate-900' : 'text-slate-500'}">${v}</td>`).join('') + `</tr>`;
+      };
+      window._lastGroupPairPaths = res.pair_paths || {};
+      const distRows = mem.map(a =>
+        `<tr class="border-t border-slate-100"><td class="font-semibold py-0.5 pr-1 truncate max-w-[78px]" style="color:${a.color}">${escapeHtml(a.name.split(' ').slice(-2).join(' '))}</td>` +
+        mem.map(b => {
+          if (a.id === b.id) return `<td class="text-center px-1 text-slate-300">—</td>`;
+          const val = (dm[a.id] && dm[a.id][b.id] != null) ? dm[a.id][b.id] : '∞';
+          return `<td onclick="highlightGroupPair('${a.id}','${b.id}')" title="Bấm để xem &amp; làm nổi bật đường đi" class="text-center px-1 cursor-pointer hover:bg-blue-100 rounded font-semibold text-blue-600">${val}</td>`;
+        }).join('') + `</tr>`
+      ).join('');
+      document.getElementById('grp-card-table').innerHTML = `<table class="w-full text-[11px]"><thead><tr>${header}</tr></thead><tbody>${mkRow('PR #', m => m.pagerank_rank, false)}${mkRow('BC #', m => m.betweenness_rank, false)}${mkRow('Degree', m => m.degree, true)}${mkRow('LK KG', m => m.kg_degree, true)}${mkRow('Luân chuyển', m => m.mobility.transfers, true)}${mkRow('Thăng tiến TW', m => m.mobility.promotions, true)}</tbody></table>`;
+      document.getElementById('grp-card-matrix').innerHTML = `<table class="w-full text-[11px]"><thead><tr><th></th>${mem.map(m => `<th class="text-center px-1 truncate max-w-[60px]" style="color:${m.color}">${escapeHtml(m.name.split(' ').slice(-1)[0])}</th>`).join('')}</tr></thead><tbody>${distRows}</tbody></table><div id="grp-pair-detail" class="mt-1.5 text-[10px] text-slate-500">Bấm 1 ô số bước để xem chi tiết đường đi.</div>`;
+      document.getElementById('grp-card-shared').innerHTML = `
+        <div>Cùng cụm: <b>${sh.same_community ? 'Có' : 'Không'}</b></div>
+        ${sh.party_terms.length ? `<div>Khóa: ${escapeHtml(sh.party_terms.join(', '))}</div>` : ''}
+        ${sh.organizations.length ? `<div>CQ: ${escapeHtml(sh.organizations.slice(0,3).join(', '))}</div>` : ''}
+        ${sh.hometowns.length ? `<div>Quê: ${escapeHtml(sh.hometowns.join(', '))}</div>` : ''}`;
+      document.getElementById('grp-card-bridges').innerHTML = (res.bridge_nodes || []).length
+        ? res.bridge_nodes.map(b => `<button onclick="loadPortrait('${b.id}', false)" class="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px]">${escapeHtml(b.name)} (${b.count})</button>`).join('')
+        : '<span class="text-slate-400 text-[10px]">Không có cầu nối chung.</span>';
+      hasGroupData = true;
+      document.getElementById('group-right-cards').classList.remove('hidden');
+      const bmi2 = document.getElementById('btn-show-mode-info');
+      if (bmi2) bmi2.classList.remove('hidden');
+      toggleModeInfoPanel(true);
+    }
+
+    function highlightGroupPair(aId, bId) {
+      const pp = window._lastGroupPairPaths || {};
+      const entry = pp[`${aId}__${bId}`] || pp[`${bId}__${aId}`];
+      const box = document.getElementById('grp-pair-detail');
+      if (!entry || !entry.paths || !entry.paths.length) {
+        if (box) box.innerHTML = 'Không có đường nối trực tiếp giữa cặp này.';
+        return;
+      }
+      const p0 = entry.paths[0];
+      if (box) box.innerHTML = `<div class="p-1.5 rounded bg-blue-50/70 border border-blue-200 text-blue-800"><b>${escapeHtml(entry.a_name)} ↔ ${escapeHtml(entry.b_name)}</b> (${entry.hops} bước): ${p0.map(escapeHtml).join(' → ')}</div>`;
+      if (cy) {
+        const nameSet = new Set(p0);
+        cy.elements().removeClass('hl dim');
+        const pNodes = cy.nodes().filter(n => nameSet.has(String(n.data('label') || '').split('\n')[0]));
+        const pEdges = pNodes.edgesWith(pNodes);
+        cy.elements().not(pNodes).not(pEdges).addClass('dim');
+        pNodes.addClass('hl');
+        pEdges.addClass('hl');
+        if (pNodes.length) cy.animate({ fit: { eles: pNodes, padding: 80 } }, { duration: 350 });
+      }
+    }
+
     async function reloadGlobalGraph() {
       const full = document.getElementById('global-scope').value;
       const pill = document.getElementById('global-count-pill');
@@ -806,31 +1833,143 @@
       renderCanvasGraph(res, full === '1' ? 'preset' : 'cose');
     }
 
+    function syncModeInfoPosition() {
+      const mp = document.getElementById('mode-info-panel');
+      const rp = document.getElementById('right-panel');
+      if (!mp || !rp) return;
+      const rightOpen = !rp.classList.contains('hidden');
+      const singleCol = shouldUseSingleRightColumn();
+      if (singleCol || !rightOpen) {
+        mp.style.right = '16px';
+      } else {
+        const rpW = rp.offsetWidth || (window.innerWidth >= 1024 ? 420 : 350);
+        mp.style.right = `${rpW + 28}px`;
+      }
+    }
+
+    function toggleModeInfoPanel(show) {
+      const mp = document.getElementById('mode-info-panel');
+      const rp = document.getElementById('right-panel');
+      if (!mp) return;
+      const hasCurModeData = (currentMode === 'group' && hasGroupData) || (currentMode === 'timeline' && hasTimelineData);
+      if (show && !hasCurModeData) return;
+      if (show && shouldUseSingleRightColumn() && rp) {
+        rp.classList.add('hidden');
+      }
+      mp.classList.toggle('hidden', !show);
+      syncWorkspacePositions();
+    }
+
     function toggleRightPanel(show) {
-      document.getElementById('right-panel').classList.toggle('hidden', !show);
+      const rp = document.getElementById('right-panel');
+      const mp = document.getElementById('mode-info-panel');
+      if (!rp) return;
+      if (show && !currentPolId) return;
+      if (show && shouldUseSingleRightColumn() && mp) {
+        mp.classList.add('hidden');
+      }
+      rp.classList.toggle('hidden', !show);
+      syncWorkspacePositions();
+    }
+
+    let searchScope = 'global'; // 'global' | 'canvas'
+
+    function stripAccentsJS(s) {
+      return (s || '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function toggleSearchScope() {
+      searchScope = (searchScope === 'global') ? 'canvas' : 'global';
+      const btn = document.getElementById('btn-search-scope');
+      const inp = document.getElementById('search-input');
+      if (searchScope === 'canvas') {
+        btn.textContent = 'Đồ thị này';
+        btn.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-600 text-white shrink-0 transition whitespace-nowrap';
+        inp.placeholder = 'Tìm nút trong đồ thị hiện tại...';
+      } else {
+        btn.textContent = 'Toàn cục';
+        btn.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 transition whitespace-nowrap';
+        inp.placeholder = 'Tìm kiếm chính trị gia...';
+      }
+      if (inp.value.trim()) onSearchInput(inp.value);
     }
 
     function onSearchInput(val) {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(async () => {
         const dd = document.getElementById('search-dropdown');
-        if (!val.trim()) { dd.classList.add('hidden'); return; }
-        const items = await (await fetch('/api/search?limit=12&q=' + encodeURIComponent(val))).json();
-        dd.innerHTML = items.length ? items.map(it => `
-          <div onclick="selectSearchNode('${it.id}', '${it.name.replace(/'/g, "\\'")}')"
-               class="px-3.5 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center text-xs">
-            <div><span class="font-semibold text-slate-800">${it.name}</span> <span class="text-slate-400">${it.birth_year || ''}</span></div>
-            <span class="text-slate-500">${it.degree} kết nối</span>
-          </div>
-        `).join('') : '<div class="px-3.5 py-2 text-xs text-slate-500">Không tìm thấy chính trị gia.</div>';
+        const q = val.trim();
+        if (!q) { dd.classList.add('hidden'); return; }
+
+        if (searchScope === 'canvas') {
+          if (!cy) { dd.innerHTML = '<div class="px-3.5 py-2 text-xs text-slate-500">Chưa có đồ thị nào đang hiển thị.</div>'; dd.classList.remove('hidden'); return; }
+          const qna = stripAccentsJS(q);
+          const matches = [];
+          cy.nodes().forEach(n => {
+            const rawLbl = String(n.data('label') || '').split('\n')[0];
+            if (stripAccentsJS(rawLbl).includes(qna)) {
+              matches.push({ id: n.id(), name: rawLbl, nodeType: n.data('nodeType') || '', deg: n.degree() });
+            }
+          });
+          matches.sort((a, b) => b.deg - a.deg);
+          dd.innerHTML = matches.length ? matches.slice(0, 12).map(it => `
+            <div onclick="selectSearchNode('${it.id}', '${it.name.replace(/'/g, "\\'")}', '${it.nodeType}')"
+                 class="px-3.5 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-800 truncate">${escapeHtml(it.name)}</div>
+                <div class="text-[10px] text-blue-500 truncate">${escapeHtml(it.nodeType || 'Nút trên đồ thị')}</div>
+              </div>
+              <span class="text-[10px] text-slate-500 shrink-0">${it.deg} cạnh</span>
+            </div>`).join('') : '<div class="px-3.5 py-2 text-xs text-slate-500">Không thấy nút này trong đồ thị hiện tại.</div>';
+          dd.classList.remove('hidden');
+          return;
+        }
+
+        const items = await (await fetch('/api/search?limit=12&q=' + encodeURIComponent(q))).json();
+        dd.innerHTML = items.length ? items.map(it => {
+          const metaParts = [];
+          if (it.birth_year) metaParts.push(it.birth_year);
+          if (it.top_position) metaParts.push(escapeHtml(it.top_position));
+          else if (it.hometown) metaParts.push(escapeHtml(it.hometown.slice(0, 40)));
+          const metaStr = metaParts.join(' • ');
+          return `
+          <div onclick="selectSearchNode('${it.id}', '${it.name.replace(/'/g, "\\'")}', 'Politician')"
+               class="px-3.5 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">${escapeHtml(it.name)}</div>
+              ${metaStr ? `<div class="text-[10px] text-slate-400 truncate">${metaStr}</div>` : ''}
+            </div>
+            <span class="text-[10px] text-slate-500 shrink-0">${it.degree} kết nối</span>
+          </div>`;
+        }).join('') : '<div class="px-3.5 py-2 text-xs text-slate-500">Không tìm thấy chính trị gia.</div>';
         dd.classList.remove('hidden');
-      }, 180);
+      }, 150);
     }
 
-    function selectSearchNode(id, name) {
+    function selectSearchNode(id, name, nodeType = 'Politician') {
       document.getElementById('search-input').value = name;
       document.getElementById('search-dropdown').classList.add('hidden');
-      loadPortrait(id, currentMode === 'focus');
+
+      if (cy) {
+        const target = cy.getElementById(id);
+        if (target && target.length > 0 && target.style('display') !== 'none') {
+          cy.elements().removeClass('hl dim');
+          const hood = target.closedNeighborhood();
+          cy.elements().not(hood).addClass('dim');
+          hood.addClass('hl');
+          cy.animate({ center: { eles: target }, zoom: Math.max(cy.zoom(), 1.25) }, { duration: 350 });
+          setTimeout(() => { if (cy) cy.elements().removeClass('dim'); }, 2200);
+        }
+      }
+      if (!nodeType || nodeType === 'Politician') {
+        loadPortrait(id, searchScope === 'global' && currentMode === 'focus');
+      }
+    }
+
+    function autoResizeAiInput(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.min(112, el.scrollHeight) + 'px';
     }
 
     function onAiInput(val) {
@@ -855,6 +1994,7 @@
       const q = inp.value.trim();
       if (!q) return;
       inp.value = '';
+      autoResizeAiInput(inp);
       await dispatchGraphRAG(q);
     }
 
@@ -913,10 +2053,166 @@
       return `<div class="md-body">${html}</div>`;
     }
 
+    async function handleChatTimelineCmd(sess, argStr, msgBox) {
+      const yrMatch = (argStr || '').match(/\b(19[7-9]\d|20[0-2]\d)\b/);
+      const yr = yrMatch ? Math.max(1975, Math.min(2026, parseInt(yrMatch[1], 10))) : (lastTimelineYear || 2026);
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'flex justify-start';
+      loadingDiv.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      msgBox.appendChild(loadingDiv);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      try {
+        const res = await (await fetch(`/api/timeline?year=${yr}&top_k=90`)).json();
+        loadingDiv.remove();
+        const top = (res.top_power || []).slice(0, 10);
+        const inv = (res.rank_inversions || []).slice(0, 5);
+        const lines = [
+          `**Mốc quyền lực năm ${res.year}** (${res.active_count || 0} người tại vị):`,
+          '',
+          '**Top 10 Quyền lực:**',
+          ...top.map((p, i) => `${i + 1}. **${p.name}** (T${p.tier}) — **${p.total_power}** *(B=${p.base}, D=${p.down}, U=${p.up})*`),
+        ];
+        if (inv.length) {
+          lines.push('', '**Đảo hạng nổi bật (T≤4 vượt T5):**');
+          inv.forEach(p => lines.push(`- **${p.name}** (T${p.tier}): **${p.total_power}** *(Up=${p.up})*`));
+        }
+        lines.push('', `*Đã đồng bộ đồ thị sang chế độ Thời gian & Rút nút (năm ${res.year}).*`);
+        sess.turns.push({ role: 'assistant', content: lines.join('\n'), mode: 'timeline' });
+        saveSessionsToStorage();
+        renderActiveChat();
+
+        const slider = document.getElementById('tl-slider');
+        if (slider) { slider.value = String(res.year); document.getElementById('tl-year-badge').textContent = String(res.year); }
+        setTlSubMode('single');
+        if (currentMode !== 'timeline') await setGraphMode('timeline');
+        await drawTimelineGraph();
+      } catch (err) {
+        loadingDiv.remove();
+        sess.turns.push({ role: 'assistant', content: `Lỗi tải dữ liệu thời gian: ${err.message}`, mode: 'timeline' });
+        renderActiveChat();
+      }
+    }
+
+    async function handleChatDiffCmd(sess, argStr, msgBox) {
+      const yrs = (argStr || '').match(/\b(19[7-9]\d|20[0-2]\d)\b/g) || [];
+      const y1 = yrs[0] ? Math.max(1975, Math.min(2026, parseInt(yrs[0], 10))) : 2016;
+      const y2 = yrs[1] ? Math.max(1975, Math.min(2026, parseInt(yrs[1], 10))) : 2026;
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'flex justify-start';
+      loadingDiv.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      msgBox.appendChild(loadingDiv);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      try {
+        const res = await (await fetch(`/api/timeline_compare?year_a=${y1}&year_b=${y2}`)).json();
+        loadingDiv.remove();
+        const s = res.summary || {};
+        const gainers = (res.top_gainers || []).slice(0, 5);
+        const jumps = (res.top_tier_jumps || []).slice(0, 5);
+        const lines = [
+          `**So sánh chuyển giao quyền lực ${y1} → ${y2}:**`,
+          `- Mới lên: **+${s.risen || 0}** người`,
+          `- Trụ lại: **${s.stayed || 0}** người (${s.retention_pct || 0}%)`,
+          `- Rời đi: **-${s.departed || 0}** người`,
+        ];
+        if (gainers.length) {
+          lines.push('', '**Tăng quyền lực mạnh nhất (Δ+):**');
+          gainers.forEach(r => lines.push(`- **${r.name}**: ${r.old} → **${r.new}** (${r.delta >= 0 ? '+' : ''}${r.delta})`));
+        }
+        if (jumps.length) {
+          lines.push('', '**Thăng bậc nổi bật (T↑):**');
+          jumps.forEach(p => lines.push(`- **${p.name}**: T${p.tier_a} → **T${p.tier_b}**`));
+        }
+        lines.push('', `*Đã chuyển đồ thị sang tab So sánh 2 năm (${y1} → ${y2}).*`);
+        sess.turns.push({ role: 'assistant', content: lines.join('\n'), mode: 'timeline' });
+        saveSessionsToStorage();
+        renderActiveChat();
+
+        const inp1 = document.getElementById('tl-year-a');
+        const inp2 = document.getElementById('tl-year-b');
+        if (inp1) inp1.value = String(y1);
+        if (inp2) inp2.value = String(y2);
+        if (currentMode !== 'timeline') await setGraphMode('timeline');
+        setTlSubMode('compare');
+        await drawTimelineCompare();
+      } catch (err) {
+        loadingDiv.remove();
+        sess.turns.push({ role: 'assistant', content: `Lỗi so sánh 2 mốc năm: ${err.message}`, mode: 'timeline' });
+        renderActiveChat();
+      }
+    }
+
+    async function handleChatCompareCmd(sess, argStr, msgBox) {
+      const names = (argStr || '').split(/,|;|\bvà\b|\bva\b|->/i).map(s => s.trim()).filter(Boolean);
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'flex justify-start';
+      loadingDiv.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-sm"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      msgBox.appendChild(loadingDiv);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      try {
+        let targets = [];
+        if (names.length >= 2) {
+          for (const nm of names) {
+            const found = await (await fetch('/api/search?limit=1&q=' + encodeURIComponent(nm))).json();
+            if (found && found.length) targets.push({ id: found[0].id, name: found[0].name });
+          }
+        } else if (grpMembers.length >= 2) {
+          targets = grpMembers.map(m => ({ id: m.id, name: m.name }));
+        }
+        if (targets.length < 2) {
+          loadingDiv.remove();
+          sess.turns.push({ role: 'assistant', content: 'Hãy nhập ít nhất 2 tên cách nhau bằng dấu phẩy, ví dụ: `/compare Tô Lâm, Phạm Minh Chính, Trần Thanh Mẫn`.', mode: 'group' });
+          renderActiveChat();
+          return;
+        }
+        const mode = document.getElementById('grp-space')?.value || 'politician';
+        const res = await (await fetch('/api/analyze_group', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: targets.map(t => t.id), mode, max_paths: 5, max_hops: 5 })
+        })).json();
+        loadingDiv.remove();
+
+        const members = res.members || [];
+        const sh = res.shared || {};
+        const bridges = (res.bridge_nodes || []).slice(0, 6);
+        const lines = [
+          `**So sánh nhóm (${targets.map(t => t.name).join(', ')}):**`,
+          '',
+          '**Chỉ số SNA:**',
+          ...members.map(m => `- **${m.name}**: PR **#${m.pagerank_rank}**, BC **#${m.betweenness_rank}**, Degree **${m.degree}**, LK KG **${m.kg_degree}**, Luân chuyển **${m.mobility?.transfers ?? 0}**, Thăng tiến TW **${m.mobility?.promotions ?? 0}**`),
+        ];
+        const partyTerms = sh.party_terms || [];
+        const orgs = sh.organizations || [];
+        const hometowns = sh.hometowns || [];
+        lines.push('', `**Điểm chung:** Cùng cụm: **${sh.same_community ? 'Có' : 'Không'}**`);
+        if (partyTerms.length) lines.push(`- Khóa Đảng chung: ${partyTerms.join(', ')}`);
+        if (orgs.length) lines.push(`- Cơ quan chung: ${orgs.slice(0, 5).join(', ')}`);
+        if (hometowns.length) lines.push(`- Quê quán chung: ${hometowns.join(', ')}`);
+        if (bridges.length) {
+          lines.push('', `**Nút cầu nối chung:** ${bridges.map(b => `${b.name} (${b.count})`).join(', ')}`);
+        }
+        lines.push('', '*Đã cập nhật danh sách chọn và vẽ đồ thị trong chế độ Liên kết & So sánh.*');
+        sess.turns.push({ role: 'assistant', content: lines.join('\n'), mode: 'group' });
+        saveSessionsToStorage();
+        renderActiveChat();
+
+        grpMembers = targets.map((t, i) => ({ id: t.id, name: t.name, color: GRP_COLORS[i % GRP_COLORS.length] }));
+        renderGrpChips();
+        updateGroupWarning();
+        if (currentMode !== 'group') await setGraphMode('group');
+        await runGroupAnalysis();
+      } catch (err) {
+        loadingDiv.remove();
+        sess.turns.push({ role: 'assistant', content: `Lỗi so sánh nhóm: ${err.message}`, mode: 'group' });
+        renderActiveChat();
+      }
+    }
+
     async function dispatchGraphRAG(queryText) {
       const sess = getActiveSession();
       const msgBox = document.getElementById('rag-messages');
-      const space = document.getElementById('mh-space').value;
+      const spaceEl = document.getElementById('grp-space');
+      const space = spaceEl ? spaceEl.value : 'politician';
 
       if (sess.turns.length === 0) {
         sess.title = queryText.length > 34 ? queryText.slice(0, 34) + '…' : queryText;
@@ -926,6 +2222,23 @@
       const historySnapshot = sess.turns.slice(-6).map(t => ({ role: t.role, content: t.content }));
       sess.turns.push({ role: 'user', content: queryText });
       renderActiveChat();
+
+      const low = queryText.trim().toLowerCase();
+      if (low.startsWith('/timeline')) {
+        await handleChatTimelineCmd(sess, queryText.trim().slice(9).trim(), msgBox);
+        return;
+      }
+      if (low.startsWith('/diff')) {
+        await handleChatDiffCmd(sess, queryText.trim().slice(5).trim(), msgBox);
+        return;
+      }
+      if (low.startsWith('/compare')) {
+        await handleChatCompareCmd(sess, queryText.trim().slice(8).trim(), msgBox);
+        return;
+      }
+
+      const srcId = (typeof mhSrcId !== 'undefined' && mhSrcId) ? mhSrcId : (grpMembers[0] ? grpMembers[0].id : null);
+      const dstId = (typeof mhDstId !== 'undefined' && mhDstId) ? mhDstId : (grpMembers[1] ? grpMembers[1].id : null);
 
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'flex justify-start';
@@ -939,8 +2252,8 @@
         body: JSON.stringify({
           query: queryText,
           pol_id: currentPolId,
-          source_id: mhSrcId,
-          target_id: mhDstId,
+          source_id: srcId,
+          target_id: dstId,
           multihop_space: space,
           history: historySnapshot
         })
@@ -954,7 +2267,9 @@
         content: ansText,
         mode: res.mode || 'global',
         reasoning_chain: res.reasoning_chain || [],
-        reasoning_graph: res.reasoning_graph || null
+        reasoning_graph: res.reasoning_graph || null,
+        planned_queries: res.planned_queries || [],
+        cypher_queries: res.cypher_queries || []
       });
       saveSessionsToStorage();
       renderActiveChat();
@@ -962,6 +2277,8 @@
 
     async function loadPortrait(polId, updateCanvas = true) {
       currentPolId = polId;
+      const bn = document.getElementById('btn-show-node-info');
+      if (bn) bn.classList.remove('hidden');
       toggleRightPanel(true);
       const hops = document.getElementById('ego-hops').value;
       const maxNodes = document.getElementById('ego-density').value;
@@ -976,9 +2293,40 @@
       const wikiBtn = document.getElementById('btn-wiki-link');
       if (wikiBtn) wikiBtn.href = p.wiki_url || ('https://vi.wikipedia.org/wiki/' + encodeURIComponent(p.name.replace(/ /g, '_')));
       document.getElementById('p-birth').textContent = (p.birth_year && String(p.birth_year) !== '0') ? p.birth_year : 'Không rõ';
+      const deathWrap = document.getElementById('p-death-wrap');
+      const deathEl = document.getElementById('p-death');
+      if (deathWrap && deathEl) {
+        if (p.death_year && String(p.death_year) !== '0') {
+          deathEl.textContent = p.death_year;
+          deathWrap.classList.remove('hidden');
+        } else {
+          deathWrap.classList.add('hidden');
+        }
+      }
+      updatePortraitRemoveBtn();
       document.getElementById('p-party').textContent = p.party || 'Không rõ';
       document.getElementById('p-hometown').textContent = p.hometown || 'Không rõ';
       document.getElementById('p-edu').textContent = p.education || 'Không rõ';
+      const tpBox = document.getElementById('p-timeline-power-box');
+      if (tpBox) {
+        const tp = (currentMode === 'timeline' && lastTimelineYear) ? lastTimelinePowerMap[polId] : null;
+        const dyNum = (p.death_year && String(p.death_year) !== '0') ? parseInt(p.death_year, 10) : 0;
+        if (tp && currentMode === 'timeline') {
+          if (tp.removed || (dyNum && lastTimelineYear > dyNum)) {
+            const oldScore = tp.old != null ? tp.old : tp.total;
+            const reason = (dyNum && lastTimelineYear > dyNum) ? `Đã mất ${dyNum}` : 'Đã rút / Rời vị trí';
+            tpBox.className = 'mt-2 p-2 rounded-xl bg-rose-50/70 border border-rose-200 text-xs flex items-center justify-between gap-2';
+            tpBox.innerHTML = `<div><span class="font-bold text-rose-700">${reason} (${lastTimelineYear}):</span> <strong>0</strong> <span class="text-[10px] text-slate-500">(trước đó T${tp.tier}: ${oldScore})</span></div>`;
+          } else {
+            const dl = (tp.delta && Math.abs(tp.delta) >= 0.5) ? ` <span class="text-amber-600 font-semibold">(${tp.delta > 0 ? '+' : ''}${tp.delta})</span>` : '';
+            tpBox.className = 'mt-2 p-2 rounded-xl bg-blue-50/70 border border-blue-200 text-xs flex items-center justify-between gap-2';
+            tpBox.innerHTML = `<div><span class="font-bold text-blue-700">Quyền lực ${lastTimelineYear} (T${tp.tier}):</span> <strong>${tp.total}</strong>${dl}</div><div class="text-[10px] text-slate-600">B=${tp.base} • D=${tp.down} • U=${tp.up}</div>`;
+          }
+          tpBox.classList.remove('hidden');
+        } else {
+          tpBox.classList.add('hidden');
+        }
+      }
       document.getElementById('p-comm-badge').textContent = s.community_id ? `Cụm C${s.community_id}` : 'Ngoài cụm';
 
       document.getElementById('s-pr').textContent = s.pagerank;
@@ -1067,7 +2415,7 @@
 
     async function runMultiHop() {
       if (!mhSrcId || !mhDstId) return;
-      const space = document.getElementById('mh-space').value;
+      const space = document.getElementById('grp-space')?.value || 'politician';
       const res = await (await fetch(`/api/multihop?source=${encodeURIComponent(mhSrcId)}&target=${encodeURIComponent(mhDstId)}&mode=${space}`)).json();
       const box = document.getElementById('mh-mini-steps');
       if (!res.found) {
@@ -1186,9 +2534,88 @@
       });
     }
 
+    function applyCommunityClusterLayout(cyInstance) {
+      if (!cyInstance) return;
+      const nodes = cyInstance.nodes();
+      if (!nodes.length) return;
+
+      // Group nodes by communityId (C1..C8, 0 = Khác)
+      const groups = new Map();
+      nodes.forEach(n => {
+        const cid = n.data('communityId') != null ? String(n.data('communityId')) : '0';
+        if (!groups.has(cid)) groups.set(cid, []);
+        groups.get(cid).push(n);
+      });
+
+      // Sort clusters: largest first, '0' (unclustered) last
+      const sortedGroups = Array.from(groups.entries()).sort((a, b) => {
+        if (a[0] === '0' && b[0] !== '0') return 1;
+        if (b[0] === '0' && a[0] !== '0') return -1;
+        return b[1].length - a[1].length;
+      });
+
+      // Pre-compute local concentric ring coordinates inside each cluster
+      const clusterLayouts = sortedGroups.map(([cid, members]) => {
+        members.sort((a, b) => {
+          const sa = (a.data('nodeSize') || 0) * 10 + (a.data('deg') || 0);
+          const sb = (b.data('nodeSize') || 0) * 10 + (b.data('deg') || 0);
+          return sb - sa;
+        });
+        const localPos = [];
+        let maxR = 0;
+        if (members.length === 1) {
+          localPos.push({ node: members[0], dx: 0, dy: 0 });
+          maxR = 60;
+        } else {
+          // Highest-importance node sits at cluster center
+          localPos.push({ node: members[0], dx: 0, dy: 0 });
+          let idx = 1;
+          let ring = 1;
+          while (idx < members.length) {
+            const radius = ring * 135;
+            const capacity = Math.max(6, Math.floor((2 * Math.PI * radius) / 120));
+            const count = Math.min(capacity, members.length - idx);
+            for (let k = 0; k < count; k++) {
+              const ang = (2 * Math.PI * k) / count + ring * 0.35;
+              localPos.push({
+                node: members[idx++],
+                dx: Math.cos(ang) * radius,
+                dy: Math.sin(ang) * radius
+              });
+            }
+            maxR = radius;
+            ring++;
+          }
+        }
+        return { cid, localPos, radius: maxR + 110 };
+      });
+
+      // Place clusters on a balanced circle/grid without overlap
+      const nClusters = clusterLayouts.length;
+      const cols = Math.ceil(Math.sqrt(nClusters));
+      const maxClusterSpan = Math.max(...clusterLayouts.map(c => c.radius * 2), 260);
+      const cellGap = maxClusterSpan + 140;
+
+      cyInstance.batch(() => {
+        clusterLayouts.forEach((cl, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const cx = col * cellGap;
+          const cyPos = row * cellGap;
+          cl.localPos.forEach(p => {
+            p.node.position({ x: cx + p.dx, y: cyPos + p.dy });
+          });
+        });
+      });
+    }
+
     function applyCanvasLayout(name) {
       if (!cy) return;
-      cy.layout(getLayoutConfig(name)).run();
+      if (name === 'preset') {
+        applyCommunityClusterLayout(cy);
+      } else {
+        cy.layout(getLayoutConfig(name)).run();
+      }
       resolveNodeLabelOverlaps(cy);
       cy.fit(null, 65);
     }
@@ -1213,15 +2640,18 @@
         ...(graphData.nodes || []).map(n => {
           const item = {
             data: {
-              id: n.id, label: n.name, color: n.color,
-              nodeType: n.label, isFocus: n.is_focus, deg: n.degree || 1
+              id: n.id, label: n.display_label || n.name, color: n.color,
+              nodeType: n.label, isFocus: n.is_focus, deg: n.degree || 1,
+              nodeSize: n.node_size || 0,
+              communityId: (n.community_id != null ? n.community_id : 0),
+              isRemoved: Boolean(n.is_removed)
             }
           };
           if (n.position) item.position = n.position;
           return item;
         }),
         ...(graphData.edges || []).map(e => ({
-          data: { id: e.id, source: e.source, target: e.target, label: e.label, detail: e.detail || '' }
+          data: { id: e.id, source: e.source, target: e.target, label: e.label, detail: e.detail || '', isCut: Boolean(e.is_cut) }
         }))
       ];
 
@@ -1250,8 +2680,8 @@
               'text-background-opacity': isLargeFull ? 0.75 : 0.88,
               'text-background-padding': '2px',
               'text-background-shape': 'roundrectangle',
-              'width': ele => ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16),
-              'height': ele => ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16),
+              'width': ele => ele.data('nodeSize') || (ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16)),
+              'height': ele => ele.data('nodeSize') || (ele.data('isFocus') ? 28 : (isLargeFull ? Math.max(12, Math.min(36, 10 + Math.sqrt(ele.data('deg')) * 1.4)) : 16)),
               'border-width': ele => ele.data('isFocus') ? 3 : (isLargeFull ? 0.5 : 1.5),
               'border-color': isDarkMode() ? '#1e293b' : '#ffffff',
               'text-wrap': 'wrap',
@@ -1289,6 +2719,8 @@
               'font-weight': 'bold', 'z-index': 999
             }
           },
+          { selector: 'node[?isRemoved]', style: { 'opacity': 0.22, 'border-style': 'dashed', 'border-color': '#E11D48', 'border-width': 2 } },
+          { selector: 'edge[?isCut]', style: { 'line-style': 'dashed', 'line-dash-pattern': [6, 5], 'opacity': 0.16, 'line-color': '#E11D48', 'target-arrow-color': '#E11D48' } },
           { selector: '.dim', style: { 'opacity': isLargeFull ? 0.08 : 0.14 } }
         ],
         layout: { name: 'preset' }
@@ -1337,7 +2769,499 @@
       });
     }
 
+    let guideMode = 'all'; // 'all' | 'step'
+    let guideStepIdx = 0;
+
+    function isElementVisibleOnScreen(el) {
+      if (!el) return false;
+      const st = window.getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width <= 12 || r.height <= 12) return false;
+      return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    }
+
+    function getTightContainerRect(el) {
+      if (!el) return null;
+      const base = el.getBoundingClientRect();
+      const children = Array.from(el.children).filter(ch => {
+        if (!ch.offsetParent && getComputedStyle(ch).position !== 'fixed') return false;
+        const st = getComputedStyle(ch);
+        if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+        const r = ch.getBoundingClientRect();
+        return r.width > 12 && r.height > 12;
+      });
+      if (!children.length) return base;
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      children.forEach(ch => {
+        const r = ch.getBoundingClientRect();
+        left = Math.min(left, r.left);
+        top = Math.min(top, r.top);
+        right = Math.max(right, r.right);
+        bottom = Math.max(bottom, r.bottom);
+      });
+      return {
+        left,
+        top,
+        right,
+        bottom,
+        width: Math.max(0, right - left),
+        height: Math.max(0, bottom - top)
+      };
+    }
+
+    function getActiveModeGuideDesc() {
+      if (currentMode === 'global') {
+        return '• Chọn phạm vi: Toàn bộ dữ liệu (tất cả nút & cạnh) hoặc Xương sống (54 hạt nhân).\n• Lọc cụm cộng đồng C1–C8 hoặc Ngoài cụm để tập trung vào một phe/nhóm.\n• Các chấm màu ở dưới là chú giải cụm cộng đồng trên toàn mạng.';
+      }
+      if (currentMode === 'focus') {
+        return '• Xem mạng lưới lân cận của một chính khách theo 1-hop hoặc 2-hop.\n• Chỉnh số nút hiển thị (24 / 40 / 65) và bật Nối chéo để hiện liên kết giữa các nút lân cận.\n• Lọc loại quan hệ: Tất cả, Chỉ Người–Người, Chỉ Chức vụ & Cơ quan, hoặc Luân chuyển / Thăng tiến.';
+      }
+      if (currentMode === 'group') {
+        return '• Tìm và thêm bao nhiêu chính khách cũng được để so sánh chỉ số SNA và tìm đường đi (danh sách đã chọn sẽ nổi ở ô bên cạnh).\n• Chọn không gian (Chính khách hoặc 5 loại nút), Đường/cặp và Bước tối đa.\n• Nếu vượt ngưỡng khuyến nghị (5 người / 5 đường / 5 bước) sẽ hiện cảnh báo màu vàng (!). Bấm Phân tích & Vẽ để xem kết quả.';
+      }
+      if (currentMode === 'timeline') {
+        return '• Chuyển giữa 2 chế độ con: "1 mốc năm" (kéo thanh trượt 1975–2026 hoặc bấm nhanh năm) và "So sánh 2 năm" (xem ai mới lên, trụ lại, rời đi).\n• Tích chọn các bậc chức vụ T6–T1 (có đếm số người tại vị và nút (i) giải thích từng bậc). Nếu dự kiến > 180 nút sẽ hiện cảnh báo (!).\n• Chỉnh xong rồi bấm Vẽ đồ thị (hoặc So sánh & Vẽ) để hiển thị mạng lưới quyền lực năm đó.';
+      }
+      return '• Hiển thị đồ thị con làm bằng chứng trực tiếp từ câu trả lời của Chatbot GraphRAG.\n• Các cạnh và nút trên canvas phản ánh đúng bộ ba tri thức và truy vấn Neo4j Cypher mà mô hình đã dùng.';
+    }
+
+    function getVisibleGuideItems() {
+      const items = [];
+      const add = (el, title, desc, prefer, key, tight = false) => {
+        if (isElementVisibleOnScreen(el)) {
+          const rect = tight ? getTightContainerRect(el) : el.getBoundingClientRect();
+          if (rect && rect.width > 12 && rect.height > 12) {
+            items.push({ rect, title, desc, prefer, key });
+          }
+        }
+      };
+
+      add(
+        document.getElementById('workspace-topbar'),
+        'Thanh điều khiển trên',
+        '• Nút ☰: mở menu chuyển đổi 5 chế độ đồ thị (Toàn cảnh, Focus, Liên kết & So sánh, Thời gian & Rút nút, Suy luận GraphRAG).\n• Ẩn giao diện: thu gọn các bảng để xem đồ thị toàn màn hình.\n• Sáng / Tối: đổi giao diện Light / Dark mode.\n• Chatbot: mở trợ lý hỏi đáp GraphRAG (Local SLM + Neo4j).\n• Nút ?: bật lại hướng dẫn từng bước này bất cứ lúc nào.',
+        'right',
+        'topbar'
+      );
+      add(
+        document.getElementById('left-menu'),
+        'Bảng điều khiển chế độ',
+        getActiveModeGuideDesc(),
+        'right',
+        'left-menu'
+      );
+      add(
+        document.getElementById('selection-side-panel'),
+        currentMode === 'timeline' ? 'Danh sách nút đã rút' : 'Danh sách nút đã chọn',
+        currentMode === 'timeline'
+          ? '• Liệt kê toàn bộ chính khách đang bị rút khỏi mô phỏng quyền lực năm hiện tại.\n• Bấm dấu × bên cạnh từng tên để thêm lại vào mạng lưới, hoặc bấm "Xóa hết" để khôi phục tất cả.\n• Bấm nút "Mô phỏng" để tính lại ngay mức sụt giảm quyền lực và độ liên thông.'
+          : '• Liệt kê các chính khách bạn đã thêm để so sánh và tìm đường đi.\n• Bấm dấu × để bỏ bớt từng người hoặc "Xóa hết" để chọn lại từ đầu.\n• Không giới hạn số người (vượt 5 người chỉ hiện cảnh báo hiệu suất).',
+        'right',
+        'selection-panel'
+      );
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) {
+        add(
+          searchEl.closest('.glass-panel') || searchEl,
+          'Thanh tìm kiếm thông minh',
+          '• Hỗ trợ gõ tiếng Việt không dấu (ví dụ: "to lam", "pham minh chinh").\n• Chế độ Toàn cục: tìm trong toàn bộ đồ thị và mở hồ sơ nhân vật.\n• Chế độ Đồ thị này: chỉ tìm trong các nút đang vẽ trên canvas, tự động căn giữa và làm nổi bật nút tương ứng.',
+          'top',
+          'search'
+        );
+      }
+      add(
+        document.getElementById('canvas-toolbar'),
+        'Thanh công cụ dưới',
+        '• Nút + / − và "Căn vừa": phóng to, thu nhỏ và căn toàn bộ đồ thị vào giữa khung nhìn.\n• Menu bố cục: chọn Gom cụm (theo cộng đồng C1–C8), Đồng tâm, Giãn thưa hoặc Vòng tròn.\n• Nhãn cạnh: bật/tắt tên quan hệ trên các đường nối.\n• Ẩn nút đã rút (mode Thời gian): ẩn hẳn hoặc giữ mờ viền đứt các nút đã rút.\n• Bảng thông tin / Thông tin node: mở lại nhanh 2 bảng bên phải nếu bạn đã đóng.',
+        'top',
+        'toolbar'
+      );
+      add(
+        document.getElementById('mode-info-panel'),
+        'Bảng thông tin chế độ',
+        currentMode === 'timeline'
+          ? '• Tác động rút nút: hiển thị mức thay đổi Liên thông, LCC, độ dài đường đi trung bình (L) và những người sụt quyền lực mạnh nhất.\n• So sánh 2 năm: thống kê số người Mới lên / Trụ lại / Rời đi và các trường hợp tăng/thăng bậc nổi bật.\n• Top 10 Quyền lực & Đảo hạng nổi bật: bấm vào tên để xem hồ sơ, "SS" để so sánh quyền lực cùng năm (Base/Down/Up), hoặc "Rút" để mô phỏng.'
+          : '• Hiển thị 4 thẻ phân tích nhóm: Bảng so sánh các chỉ số SNA (PageRank, Betweenness, Degree...), Ma trận khoảng cách (bấm vào ô số để highlight đường đi ngắn nhất trên đồ thị), Điểm chung và Nút cầu nối.',
+        'left',
+        'mode-info',
+        true
+      );
+      add(
+        document.getElementById('right-panel'),
+        'Thông tin node chi tiết',
+        '• Hiển thị tên, cụm cộng đồng, năm sinh / năm mất (nếu đã mất), quê quán, vào Đảng, học vấn.\n• Trong mode Thời gian sẽ hiện thêm điểm Quyền lực năm đang xem kèm thành phần B (gốc), D (cấp dưới), U (cấp trên).\n• Các nút hành động: Wiki, + SS (so sánh cùng năm), + So sánh (nhóm), Rút/Thêm nút, Focus Node.\n• Phía dưới gồm 4 thẻ chỉ số SNA, Mạng lưới nhân sự (tiền nhiệm/kế nhiệm/cấp trên/đồng lãnh đạo), Lịch sử sự nghiệp và Hạt nhân cùng cộng đồng.',
+        'left',
+        'right-panel',
+        true
+      );
+      add(
+        document.getElementById('ai-chat-sidebar'),
+        'Chatbot GraphRAG',
+        '• Trợ lý hỏi đáp dùng mô hình ngôn ngữ cục bộ (Qwen 3.5 4B) kết hợp truy vấn trực tiếp Neo4j.\n• Mặc định chạy Global Search trên đồ thị tri thức; bạn có thể gõ / ở ô nhập để gọi nhanh các lệnh như /focus hoặc /path.\n• Khi có bằng chứng đồ thị phù hợp, bạn có thể bấm xem chuỗi suy luận và vẽ đồ thị con tương ứng.',
+        'right',
+        'chatbot'
+      );
+      add(
+        document.getElementById('reasoning-card'),
+        'Chuỗi suy luận & Neo4j Cypher',
+        '• Liệt kê từng bộ ba sự kiện (Chủ thể – Quan hệ – Đối tượng) làm bằng chứng cho câu trả lời AI.\n• Bấm "Vẽ đồ thị" để trực quan hóa các bộ ba này lên canvas chính.\n• Mở mục "Xem Query Planner & Neo4j Cypher" để kiểm tra kế hoạch truy vấn và câu lệnh Cypher đã thực thi.',
+        'right',
+        'reasoning'
+      );
+
+      // Canvas legend positioned in open middle-left/center canvas space
+      const leftMenuEl = document.getElementById('left-menu');
+      const modeInfoEl = document.getElementById('mode-info-panel');
+      const rightPanelEl = document.getElementById('right-panel');
+      const minX = isElementVisibleOnScreen(leftMenuEl) ? leftMenuEl.getBoundingClientRect().right + 24 : 180;
+      const rightBoundaryEl = isElementVisibleOnScreen(modeInfoEl) ? modeInfoEl : (isElementVisibleOnScreen(rightPanelEl) ? rightPanelEl : null);
+      const maxX = rightBoundaryEl ? rightBoundaryEl.getBoundingClientRect().left - 24 : window.innerWidth - 180;
+      const safeCenterX = Math.max(220, Math.min(window.innerWidth - 220, (minX + maxX) / 2));
+      const canvasRect = {
+        left: safeCenterX - 64,
+        top: window.innerHeight * 0.44,
+        right: safeCenterX + 64,
+        bottom: window.innerHeight * 0.44 + 76,
+        width: 128,
+        height: 76
+      };
+      items.push({
+        rect: canvasRect,
+        title: 'Quy ước đọc đồ thị trên canvas',
+        desc: '• Màu sắc nút = Cụm cộng đồng (C1–C8; màu xám là nút ngoài cụm). Ở chế độ Thời gian, cụm được tính lại theo đúng năm đang xem.\n• Kích cỡ nút = Mức độ quan trọng (hoặc điểm Quyền lực trong mode Thời gian). Nút lớn nằm gần tâm cụm.\n• Nút mờ viền đứt & cạnh nét đứt = Đã bị rút khỏi mô phỏng hoặc đã rời vị trí.\n• Kéo nền trống để di chuyển, cuộn chuột để phóng to/thu nhỏ, bấm vào nút để xem hồ sơ.',
+        prefer: 'bottom',
+        key: 'canvas-hint',
+        isCanvasHint: true
+      });
+      return items;
+    }
+
+    function onGuideOverlayClick(e) {
+      if (e.button !== 0) return;
+      if (e.target.closest('#guide-controls-pill') || e.target.closest('.guide-sketch-card')) return;
+      const items = getVisibleGuideItems();
+      if (!items.length) {
+        toggleUiGuide(false);
+        return;
+      }
+      if (e.clientX >= window.innerWidth / 2) {
+        if (guideStepIdx >= items.length - 1) toggleUiGuide(false);
+        else stepUiGuide(1);
+      } else {
+        if (guideStepIdx > 0) stepUiGuide(-1);
+      }
+    }
+
+    function stepUiGuide(delta) {
+      const items = getVisibleGuideItems();
+      if (!items.length) return;
+      const next = guideStepIdx + delta;
+      if (next >= items.length) {
+        toggleUiGuide(false);
+        return;
+      }
+      guideStepIdx = Math.max(0, next);
+      renderUiGuideOverlay();
+    }
+
+    function renderUiGuideOverlay() {
+      const ov = document.getElementById('ui-guide-overlay');
+      const svg = document.getElementById('guide-svg');
+      const cardsBox = document.getElementById('guide-cards');
+      if (!ov || !svg || !cardsBox || ov.classList.contains('hidden')) return;
+
+      const allItems = getVisibleGuideItems();
+      if (!allItems.length) return;
+      if (guideStepIdx >= allItems.length) guideStepIdx = allItems.length - 1;
+      if (guideStepIdx < 0) guideStepIdx = 0;
+      const items = [allItems[guideStepIdx]];
+
+      const stepLabel = document.getElementById('guide-step-label');
+      const prevBtn = document.getElementById('guide-btn-prev');
+      const nextBtn = document.getElementById('guide-btn-next');
+      if (stepLabel) stepLabel.textContent = `${guideStepIdx + 1}/${allItems.length}`;
+      if (prevBtn) prevBtn.disabled = (guideStepIdx === 0);
+      if (nextBtn) nextBtn.textContent = (guideStepIdx === allItems.length - 1) ? 'Xong' : '→';
+
+      const dark = isDarkMode();
+      const strokeColor = dark ? '#fb7185' : '#f43f5e';
+      const dimColor = dark ? 'rgba(6, 10, 20, 0.78)' : 'rgba(248, 250, 252, 0.80)';
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cardW = Math.min(330, Math.max(240, vw * 0.27));
+      const pad = 6;
+
+      // Cutout hole inside the active red frame so the target UI stays 100% clear & un-dimmed
+      const active = items[0];
+      const ar = active.rect;
+      const ahx = Math.max(2, ar.left - pad);
+      const ahy = Math.max(2, ar.top - pad);
+      const ahw = Math.min(vw - ahx - 2, ar.width + pad * 2);
+      const ahh = Math.min(vh - ahy - 2, ar.height + pad * 2);
+      const maskHole = !active.isCanvasHint
+        ? `<rect x="${ahx}" y="${ahy}" width="${ahw}" height="${ahh}" rx="14" ry="14" fill="black"/>`
+        : `<ellipse cx="${ar.left + ar.width / 2}" cy="${ar.top + ar.height / 2}" rx="64" ry="38" fill="black"/>`;
+
+      cardsBox.innerHTML = '';
+      let svgHtml = `<defs>
+        <mask id="guide-spotlight-mask">
+          <rect x="0" y="0" width="${vw}" height="${vh}" fill="white"/>
+          ${maskHole}
+        </mask>
+        <marker id="guide-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,1 L7,4 L0,7" fill="none" stroke="${strokeColor}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="${vw}" height="${vh}" fill="${dimColor}" mask="url(#guide-spotlight-mask)"/>`;
+
+      // Build DOM card first so we use exact measured height
+      const modeItem = allItems.find(it => it.key === 'mode-info');
+      const rightItem = allItems.find(it => it.key === 'right-panel');
+      const toolbarItem = allItems.find(it => it.key === 'toolbar');
+      const ctrlBar = document.getElementById('guide-controls-pill');
+      const ctrlRect = ctrlBar ? ctrlBar.getBoundingClientRect() : null;
+
+      const placed = items.map(it => {
+        const card = document.createElement('div');
+        card.className = 'guide-sketch-card';
+        card.style.width = `${Math.round(cardW)}px`;
+        card.style.left = '-9999px';
+        card.style.top = '-9999px';
+        card.innerHTML = `<div class="guide-title">${escapeHtml(it.title)}</div><div class="guide-desc">${escapeHtml(it.desc)}</div>`;
+        cardsBox.appendChild(card);
+
+        const h = Math.max(72, card.offsetHeight);
+        const r = it.rect;
+        let cx = r.left;
+        let cy = r.top;
+
+        if (it.key === 'topbar') {
+          cx = r.right + 14;
+          cy = r.bottom + 14;
+          if (ctrlRect && cx + cardW > ctrlRect.left - 12 && cy < ctrlRect.bottom + 12) {
+            cy = ctrlRect.bottom + 14;
+          }
+          if (cx + cardW > vw - 14) {
+            cx = vw - cardW - 14;
+          }
+        } else if (it.key === 'right-panel' && modeItem) {
+          // Avoid overlapping mode-info-panel: prefer open space below mode-info's content,
+          // otherwise stack cleanly to the left of mode-info-panel.
+          const bottomLimit = toolbarItem ? toolbarItem.rect.top - 16 : vh - 16;
+          const freeBelow = bottomLimit - (modeItem.rect.bottom + 20);
+          if (freeBelow >= h) {
+            cx = r.left - cardW - 26;
+            cy = modeItem.rect.bottom + 18 + Math.max(0, (freeBelow - h) / 2);
+          } else {
+            cx = modeItem.rect.left - cardW - 28;
+            cy = modeItem.rect.top + Math.min(modeItem.rect.height - h, h + 38);
+          }
+        } else if (it.prefer === 'right') {
+          cx = r.right + 28;
+          cy = r.top + (r.height - h) / 2;
+        } else if (it.prefer === 'left') {
+          cx = r.left - cardW - 28;
+          cy = r.top + (r.height - h) / 2;
+        } else if (it.prefer === 'top') {
+          cx = r.left + (r.width - cardW) / 2;
+          cy = r.top - h - 26;
+        } else {
+          cx = r.left + (r.width - cardW) / 2;
+          cy = r.bottom + 24;
+        }
+
+        const minTop = (it.key === 'topbar') ? 10 : 62;
+        cx = Math.max(12, Math.min(vw - cardW - 12, cx));
+        cy = Math.max(minTop, Math.min(vh - h - 12, cy));
+        return { it, card, x: cx, y: cy, w: cardW, h, pad, minTop };
+      });
+
+      // Collect hard keep-out rects (all visible panels + top guide control pill)
+      const obstacles = allItems
+        .filter(it => !it.isCanvasHint)
+        .map(it => ({
+          left: it.rect.left - 8,
+          top: it.rect.top - 8,
+          right: it.rect.right + 8,
+          bottom: it.rect.bottom + 8,
+          key: it.key
+        }));
+      if (ctrlRect && ctrlRect.width > 0) {
+        obstacles.push({
+          left: ctrlRect.left - 10,
+          top: ctrlRect.top - 6,
+          right: ctrlRect.right + 10,
+          bottom: ctrlRect.bottom + 10,
+          key: 'guide-controls'
+        });
+      }
+
+      // Iterative separation: keep callout cards away from each other and from UI panels
+      const gap = 12;
+      for (let iter = 0; iter < 60; iter++) {
+        let moved = false;
+
+        // 1) Push cards away from UI panel obstacles
+        for (let i = 0; i < placed.length; i++) {
+          const a = placed[i];
+          for (let k = 0; k < obstacles.length; k++) {
+            const o = obstacles[k];
+            const ox = Math.min(a.x + a.w, o.right) - Math.max(a.x, o.left);
+            const oy = Math.min(a.y + a.h, o.bottom) - Math.max(a.y, o.top);
+            if (ox > 0 && oy > 0) {
+              moved = true;
+              const pushLeft = (a.x + a.w) - o.left;
+              const pushRight = o.right - a.x;
+              const pushUp = (a.y + a.h) - o.top;
+              const pushDown = o.bottom - a.y;
+              const minPush = Math.min(pushLeft, pushRight, pushUp, pushDown);
+              if (minPush === pushLeft && a.x - pushLeft >= 12) a.x -= pushLeft + 4;
+              else if (minPush === pushRight && a.x + pushRight + a.w <= vw - 12) a.x += pushRight + 4;
+              else if (minPush === pushUp && a.y - pushUp >= a.minTop) a.y -= pushUp + 4;
+              else if (a.y + pushDown + a.h <= vh - 12) a.y += pushDown + 4;
+              else a.x -= Math.min(pushLeft, ox) * 0.5;
+              a.x = Math.max(12, Math.min(vw - a.w - 12, a.x));
+              a.y = Math.max(a.minTop, Math.min(vh - a.h - 12, a.y));
+            }
+          }
+        }
+
+        // 2) Push overlapping callout cards apart
+        for (let i = 0; i < placed.length; i++) {
+          for (let j = i + 1; j < placed.length; j++) {
+            const a = placed[i], b = placed[j];
+            const ox = Math.min(a.x + a.w + gap, b.x + b.w + gap) - Math.max(a.x, b.x);
+            const oy = Math.min(a.y + a.h + gap, b.y + b.h + gap) - Math.max(a.y, b.y);
+            if (ox > 0 && oy > 0) {
+              moved = true;
+              if (oy <= ox) {
+                const shift = oy / 2 + 2;
+                if (a.y <= b.y) { a.y -= shift; b.y += shift; } else { a.y += shift; b.y -= shift; }
+              } else {
+                const shift = ox / 2 + 2;
+                if (a.x <= b.x) { a.x -= shift; b.x += shift; } else { a.x += shift; b.x -= shift; }
+              }
+              a.x = Math.max(12, Math.min(vw - a.w - 12, a.x));
+              a.y = Math.max(a.minTop, Math.min(vh - a.h - 12, a.y));
+              b.x = Math.max(12, Math.min(vw - b.w - 12, b.x));
+              b.y = Math.max(b.minTop, Math.min(vh - b.h - 12, b.y));
+            }
+          }
+        }
+        if (!moved) break;
+      }
+
+      placed.forEach((p, idx) => {
+        const r = p.it.rect;
+        // Sketch dashed highlight outline around the target element
+        const hx = Math.max(2, r.left - p.pad);
+        const hy = Math.max(2, r.top - p.pad);
+        const hw = Math.min(vw - hx - 2, r.width + p.pad * 2);
+        const hh = Math.min(vh - hy - 2, r.height + p.pad * 2);
+        if (!p.it.isCanvasHint) {
+          svgHtml += `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="14" ry="14"
+            fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-dasharray="7 4" opacity="0.95"/>`;
+        } else {
+          svgHtml += `<ellipse cx="${r.left + r.width / 2}" cy="${r.top + r.height / 2}" rx="56" ry="34"
+            fill="none" stroke="${strokeColor}" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"/>`;
+        }
+
+        // Compute nearest anchor points between highlighted rect and card
+        const tx = hx + hw / 2;
+        const ty = hy + hh / 2;
+        const ccx = p.x + p.w / 2;
+        const ccy = p.y + p.h / 2;
+        let x1 = tx, y1 = ty, x2 = ccx, y2 = ccy;
+        if (Math.abs(ccx - tx) > Math.abs(ccy - ty)) {
+          x1 = ccx > tx ? hx + hw : hx;
+          x2 = ccx > tx ? p.x : p.x + p.w;
+        } else {
+          y1 = ccy > ty ? hy + hh : hy;
+          y2 = ccy > ty ? p.y : p.y + p.h;
+        }
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const dist = Math.hypot(dx, dy) || 1;
+        const curveOffset = (idx % 2 === 0 ? 1 : -1) * Math.min(28, dist * 0.14);
+        const qx = mx - (dy / dist) * curveOffset;
+        const qy = my + (dx / dist) * curveOffset;
+        svgHtml += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"
+          fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" marker-end="url(#guide-arrow)"/>`;
+
+        p.card.style.left = `${Math.round(p.x)}px`;
+        p.card.style.top = `${Math.round(p.y)}px`;
+      });
+
+      svg.innerHTML = svgHtml;
+    }
+
+    function toggleUiGuide(show) {
+      const ov = document.getElementById('ui-guide-overlay');
+      if (!ov) return;
+      ov.classList.toggle('hidden', !show);
+      if (show) {
+        guideStepIdx = 0;
+        renderUiGuideOverlay();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      syncWorkspacePositions();
+      const ov = document.getElementById('ui-guide-overlay');
+      if (ov && !ov.classList.contains('hidden')) renderUiGuideOverlay();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const ov = document.getElementById('ui-guide-overlay');
+      if (!ov || ov.classList.contains('hidden')) return;
+      if (e.key === 'Escape') toggleUiGuide(false);
+      else if (e.key === 'ArrowRight') stepUiGuide(1);
+      else if (e.key === 'ArrowLeft') stepUiGuide(-1);
+    });
+
     initApp();
   </script>
+
+  <!-- DYNAMIC SPOTLIGHT COACH-MARK OVERLAY (STEP-BY-STEP ONLY) -->
+  <div id="ui-guide-overlay" onclick="onGuideOverlayClick(event)"
+       class="hidden fixed inset-0 z-50">
+    <svg id="guide-svg" class="fixed inset-0 w-full h-full pointer-events-none"></svg>
+    <div id="guide-cards" class="fixed inset-0 pointer-events-none"></div>
+
+    <!-- Top-center control pill -->
+    <div id="guide-controls-pill" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-auto cursor-default glass-panel rounded-full px-3 py-1.5 flex items-center gap-2 shadow-xl border border-rose-300/60 text-xs">
+      <button id="guide-btn-prev" onclick="stepUiGuide(-1)" title="Bước trước (nửa màn hình trái)"
+              class="w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-[11px]">←</button>
+      <span id="guide-step-label" class="text-[11px] font-bold px-1 text-slate-700">1/1</span>
+      <button id="guide-btn-next" onclick="stepUiGuide(1)" title="Bước tiếp (nửa màn hình phải)"
+              class="px-2 h-6 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-[11px]">→</button>
+      <span class="hidden sm:inline text-[10px] text-slate-400 pl-1 border-l border-slate-200">Click trái: Trước • Click phải: Tiếp (bước cuối thoát)</span>
+      <button onclick="toggleUiGuide(false)" class="ml-1 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px]">Đóng (Esc)</button>
+    </div>
+  </div>
+  <!-- BLOCKING OVERLAY FOR SMALL SCREENS (<1024px) -->
+  <div id="screen-too-small-overlay"
+       class="fixed inset-0 z-[9999] items-center justify-center p-6 backdrop-blur-md select-none"
+       onclick="event.stopPropagation()"
+       onwheel="event.preventDefault()">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 text-center space-y-3 border border-amber-300/70 shadow-2xl">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center border border-amber-200">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="13" rx="2"/>
+          <path stroke-linecap="round" d="M8 21h8m-4-4v4"/>
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-slate-900">Màn hình hiện tại quá nhỏ</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Ứng dụng trực quan hóa <strong>Đồ thị Tri thức Chính trị gia Việt Nam</strong> cần không gian hiển thị rộng hơn để tránh chồng lấn các bảng điều khiển và đồ thị.
+      </p>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">
+        Vui lòng chuyển sang thiết bị có chiều rộng ≥ 1024px
+      </div>
+    </div>
+  </div>
 </body>
 </html>

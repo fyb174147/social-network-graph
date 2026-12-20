@@ -76134,3 +76134,64 @@ org_quốc_hội,pol_lương_tam_quang,CONFIRMED,1.2,2024,0,,Bộ trưởng Bộ
 org_chính_phủ,pol_bùi_văn_khánh,CONFIRMED,1.2,2019,0,,Chủ tịch Ủy ban nhân dân tỉnh Hòa Bình,,teammate_procedural
 org_bộ_công_an,org_chính_phủ,SUBORDINATE_TO,1.2,0,0,,,,teammate_org_rel
 org_bộ_quốc_phòng,org_chính_phủ,SUBORDINATE_TO,1.2,0,0,,,,teammate_org_rel
+loc_bình_trị_thiên,loc_quảng_bình,SPLIT_INTO,1.0,1989,1989,,,,Lịch sử tách tỉnh 1989
+loc_bình_trị_thiên,loc_quảng_trị,SPLIT_INTO,1.0,1989,1989,,,,Lịch sử tách tỉnh 1989
+loc_bình_trị_thiên,loc_thừa_thiên_huế,SPLIT_INTO,1.0,1989,1989,,,,Lịch sử tách tỉnh 1989
+loc_nghệ_tĩnh,loc_nghệ_an,SPLIT_INTO,1.0,1991,1991,,,,Lịch sử tách tỉnh 1991
+loc_nghệ_tĩnh,loc_hà_tĩnh,SPLIT_INTO,1.0,1991,1991,,,,Lịch sử tách tỉnh 1991
+loc_vĩnh_phú,loc_vĩnh_phúc,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_vĩnh_phú,loc_phú_thọ,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_hải_hưng,loc_hải_dương,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_hải_hưng,loc_hưng_yên,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_bắc_thái,loc_bắc_kạn,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_bắc_thái,loc_thái_nguyên,SPLIT_INTO,1.0,1996,1996,,,,Lịch sử tách tỉnh 1996
+loc_bình_dương,loc_thành_phố_hồ_chí_minh,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bà_rịa_-_vũng_tàu,loc_thành_phố_hồ_chí_minh,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_hải_dương,loc_hải_phòng,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_quảng_nam,loc_đà_nẵng,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_hậu_giang,loc_cần_thơ,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_sóc_trăng,loc_cần_thơ,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_hà_giang,loc_tuyên_quang,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_yên_bái,loc_lào_cai,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bắc_kạn,loc_thái_nguyên,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_vĩnh_phúc,loc_phú_thọ,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_hòa_bình,loc_phú_thọ,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bắc_giang,loc_bắc_ninh,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_thái_bình,loc_hưng_yên,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_hà_nam,loc_ninh_bình,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_nam_định,loc_ninh_bình,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_quảng_bình,loc_quảng_trị,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_kon_tum,loc_quảng_ngãi,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bình_định,loc_gia_lai,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_phú_yên,loc_đắk_lắk,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_ninh_thuận,loc_khánh_hòa,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bình_thuận,loc_lâm_đồng,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_đắk_nông,loc_lâm_đồng,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bình_phước,loc_đồng_nai,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_long_an,loc_tây_ninh,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_tiền_giang,loc_đồng_tháp,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bến_tre,loc_vĩnh_long,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_trà_vinh,loc_vĩnh_long,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_kiên_giang,loc_an_giang,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+loc_bạc_liêu,loc_cà_mau,MERGED_INTO,1.0,2025,2025,,,,Nghị quyết 202/2025/QH15
+org_ban_tuyên_giáo_trung_ương,org_tm_ban_tuyên_giáo_và_dân_vận_trung_ương,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Trung ương 2025
+org_ban_dân_vận_trung_ương,org_tm_ban_tuyên_giáo_và_dân_vận_trung_ương,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Trung ương 2025
+org_bộ_tài_nguyên_và_môi_trường,org_tm_bộ_nông_nghiệp_và_môi_trường,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_bộ_nông_nghiệp_và_phát_triển_nông_thôn,org_tm_bộ_nông_nghiệp_và_môi_trường,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_ủy_ban_dân_tộc,org_tm_bộ_dân_tộc_và_tôn_giáo,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_bộ_kế_hoạch_và_đầu_tư,org_bộ_tài_chính,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_bộ_giao_thông_vận_tải,org_bộ_xây_dựng,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_bộ_thông_tin_và_truyền_thông,org_bộ_khoa_học_và_công_nghệ,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+org_bộ_lao_động_-_thương_binh_và_xã_hội,org_tm_bộ_nội_vụ,MERGED_INTO,1.0,2025,2025,,,,Tinh gọn bộ máy Chính phủ 2025
+pol_trần_văn_phác,loc_hưng_yên,NATIVE_OF,1.0,,,,,,Wikipedia Infobox
+pol_trần_văn_phác,pos_bộ_trưởng_bộ_văn_hóa,HELD_POSITION,1.0,1987,1991,,,,Wikipedia Infobox
+pol_trần_văn_phác,pos_ủy_viên_trung_ương_đảng_khóa_v,HELD_POSITION,1.0,1982,1986,,,,Wikipedia Infobox
+pol_trần_văn_phác,pos_ủy_viên_trung_ương_đảng_khóa_vi,HELD_POSITION,1.0,1986,1991,,,,Wikipedia Infobox
+pol_lê_liêm,loc_hà_nội,NATIVE_OF,1.0,,,,,,Wikipedia Infobox
+pol_lê_liêm,pos_thứ_trưởng_bộ_giáo_dục_và_đào_tạo,HELD_POSITION,1.0,1976,1985,,,,Wikipedia Infobox
+pol_lê_liêm,pos_phó_trưởng_ban_khoa_giáo_trung_ương,HELD_POSITION,1.0,1976,1985,,,,Wikipedia Infobox
+pol_doãn_văn_sở,loc_ninh_bình,NATIVE_OF,1.0,,,,,,Wikipedia Infobox
+pol_doãn_văn_sở,pos_tư_lệnh_vùng_5_hải_quân,HELD_POSITION,1.0,2011,2016,,,,Wikipedia Infobox
+pol_nguyễn_văn_thắng_(thẩm_phán),pos_phó_thủ_tướng_chính_phủ_c53eba,HELD_POSITION,1.0,2026,,,,,chinhphu.vn/chinh-phu-duong-nhiem-68345
+pol_nguyễn_đình_khang,pos_bộ_trưởng_bộ_dân_tộc_và_tôn_giáo_52180f,HELD_POSITION,1.0,2026,,,,,chinhphu.vn/chinh-phu-duong-nhiem-68345
+pol_đặng_xuân_phong_(chính_khách),"pos_bộ_trưởng,_chủ_nhiệm_văn_phòng_c_0dd077",HELD_POSITION,1.0,2026,,,,,chinhphu.vn/chinh-phu-duong-nhiem-68345
