@@ -348,6 +348,7 @@
         <button id="mode-focus" onclick="selectModeFromMenu('focus')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn active">Focus (1–2 hop)</button>
         <button id="mode-group" onclick="selectModeFromMenu('group')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Liên kết &amp; So sánh</button>
         <button id="mode-timeline" onclick="selectModeFromMenu('timeline')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Thời gian &amp; Rút nút</button>
+        <button id="mode-stress" onclick="selectModeFromMenu('stress')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Network Stress Lab</button>
         <button id="mode-ai" onclick="selectModeFromMenu('ai')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Suy luận GraphRAG</button>
       </div>
     </div>
@@ -550,6 +551,37 @@
           <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#E11D48"></span>Đã rút (nét đứt)</span>
         </div>
       </div>
+
+      <!-- Network Stress Lab controls -->
+      <div id="stress-subbar" class="hidden space-y-2 pt-0.5">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-2 text-[10px] leading-4 text-amber-900">
+          Mô phỏng thay đổi cấu trúc đồ thị. Kết quả không dự báo quyền lực hoặc tác động chính trị ngoài đời thực.
+        </div>
+        <label class="block text-[10px] font-semibold text-slate-500">Chiến lược</label>
+        <select id="stress-strategy" onchange="onStressStrategyChange()" class="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none">
+          <option value="selected">Một node đang chọn</option>
+          <option value="group">Một nhóm node</option>
+          <option value="random">Random theo tỷ lệ</option>
+          <option value="betweenness">Top Betweenness</option>
+        </select>
+        <div id="stress-selected-note" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] text-slate-600">Chọn một node trên đồ thị trước khi chạy.</div>
+        <div id="stress-group-input" class="hidden space-y-1.5">
+          <input id="stress-group-ids" type="text" placeholder="ID node, cách nhau bằng dấu phẩy" class="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-[11px] focus:outline-none" />
+        </div>
+        <div id="stress-random-input" class="hidden grid grid-cols-2 gap-1.5">
+          <label class="text-[10px] text-slate-500">Tỷ lệ %<input id="stress-percentage" type="number" min="1" max="25" value="10" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1.5 text-xs" /></label>
+          <label class="text-[10px] text-slate-500">Seed<input id="stress-seed" type="number" placeholder="Tự tạo" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1.5 text-xs" /></label>
+        </div>
+        <div id="stress-betweenness-input" class="hidden">
+          <label class="text-[10px] text-slate-500">Số node top<input id="stress-top-k" type="number" min="1" max="20" value="3" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1.5 text-xs" /></label>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="btn-stress-run" onclick="runStressLab()" class="flex-1 rounded-lg bg-amber-600 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-amber-700">Chạy mô phỏng</button>
+          <button onclick="runStressComparison()" class="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100">So sánh</button>
+          <button onclick="resetStressLab()" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Đặt lại</button>
+        </div>
+        <div id="stress-status" class="text-[10px] text-slate-500" role="status"></div>
+      </div>
     </div>
 
     <!-- Floating selection list (green zone next to left-menu): group selected nodes / timeline removed nodes -->
@@ -694,6 +726,22 @@
           <div id="tl-inversions-list" class="space-y-1 text-[11px] text-slate-600"></div>
         </div>
       </div>
+
+      <!-- 0C. Network Stress Lab results -->
+      <div id="stress-right-cards" class="hidden flex flex-col gap-2.5">
+        <div class="glass-panel rounded-2xl border border-amber-200 p-3 pointer-events-auto select-text">
+          <div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-amber-700">Before vs After</div><span id="stress-result-label" class="text-[10px] text-slate-400"></span></div>
+          <div id="stress-kpis" class="mt-2 grid grid-cols-2 gap-1.5 text-[10px]"></div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-slate-800">So sánh chiến lược</div><span class="text-[10px] text-slate-400">Chọn một hàng để xem</span></div>
+          <div id="stress-scenarios" class="mt-2 overflow-x-auto text-[10px]"></div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
+          <div class="text-xs font-bold text-rose-700">Cầu nối mới</div>
+          <div id="stress-bridges" class="mt-2 space-y-1 text-[10px] text-slate-600"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -736,6 +784,10 @@
             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
             </svg>
+          </a>
+          <a id="btn-passport" href="#" title="Mở Political Career Passport"
+             class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition">
+            Passport
           </a>
           <button id="btn-portrait-tl-cmp" onclick="togglePortraitTlCmpNode()" title="Thêm/bỏ khỏi So sánh quyền lực cùng năm"
                   class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition">
@@ -1051,10 +1103,12 @@
       }
       const featured = ov.featured_politicians || [];
       if (featured.length > 0) {
-        currentPolId = featured[0].id;
-        await loadPortrait(featured[0].id, true);
-        // Keep right panel cleanly hidden on initial load until user clicks a node
-        toggleRightPanel(false);
+        const requestedFocus = new URLSearchParams(window.location.search).get('focus');
+        const initialId = requestedFocus || featured[0].id;
+        currentPolId = initialId;
+        await loadPortrait(initialId, true);
+        // Keep the default explorer clean, but honor Passport links that request a focus node.
+        if (!requestedFocus) toggleRightPanel(false);
       }
     }
 
@@ -1230,12 +1284,13 @@
         focus: 'Focus',
         group: 'Liên kết & So sánh',
         timeline: 'Thời gian & Rút nút',
+        stress: 'Network Stress Lab',
         ai: 'Suy luận'
       };
       const badge = document.getElementById('active-mode-badge');
       if (badge) badge.textContent = modeLabels[mode] || mode;
 
-      ['global', 'focus', 'group', 'timeline', 'ai'].forEach(m => {
+      ['global', 'focus', 'group', 'timeline', 'stress', 'ai'].forEach(m => {
         const btn = document.getElementById('mode-' + m);
         if (btn) btn.classList.toggle('active', m === mode);
       });
@@ -1243,14 +1298,17 @@
       document.getElementById('focus-subbar').classList.toggle('hidden', mode !== 'focus');
       document.getElementById('group-subbar').classList.toggle('hidden', mode !== 'group');
       document.getElementById('timeline-subbar').classList.toggle('hidden', mode !== 'timeline');
+      document.getElementById('stress-subbar').classList.toggle('hidden', mode !== 'stress');
       const hrWrap = document.getElementById('hide-removed-wrap');
       if (hrWrap) hrWrap.classList.toggle('hidden', mode !== 'timeline');
       const gRight = document.getElementById('group-right-cards');
       const tRight = document.getElementById('timeline-right-cards');
       const btnModeInfo = document.getElementById('btn-show-mode-info');
-      const hasCurModeData = (mode === 'group' && hasGroupData) || (mode === 'timeline' && hasTimelineData);
+      const hasCurModeData = (mode === 'group' && hasGroupData) || (mode === 'timeline' && hasTimelineData) || (mode === 'stress' && stressResult);
       if (gRight) gRight.classList.toggle('hidden', !(mode === 'group' && hasGroupData));
       if (tRight) tRight.classList.toggle('hidden', !(mode === 'timeline' && hasTimelineData));
+      const stressRight = document.getElementById('stress-right-cards');
+      if (stressRight) stressRight.classList.toggle('hidden', !(mode === 'stress' && stressResult));
       if (btnModeInfo) btnModeInfo.classList.toggle('hidden', !hasCurModeData);
       if (!hasCurModeData) toggleModeInfoPanel(false);
       const tpBoxEl = document.getElementById('p-timeline-power-box');
@@ -1267,6 +1325,9 @@
         updateGroupWarning();
       } else if (mode === 'timeline') {
         fetchTimelineTierCounts(document.getElementById('tl-slider').value);
+      } else if (mode === 'stress') {
+        onStressStrategyChange();
+        updateStressSelectedNote();
       } else if (mode === 'ai') {
         if (lastReasoningGraph && (lastReasoningGraph.nodes || []).length > 0) {
           document.getElementById('canvas-layout').value = 'cose';
@@ -1288,6 +1349,8 @@
     let tlCmpNodes = []; // [{id, name}] for In-Year Power Compare
     let tlTierCounts = {};
     let tlTierFetchTimer = null;
+    let stressResult = null;
+    let stressSelectedScenario = 0;
 
     let tlSubMode = 'single'; // 'single' | 'compare'
 
@@ -1671,6 +1734,146 @@
       if (hideChk && hideChk.checked) toggleHideRemovedNodes(true);
     }
 
+    function onStressStrategyChange() {
+      const kind = document.getElementById('stress-strategy')?.value || 'selected';
+      ['stress-group-input', 'stress-random-input', 'stress-betweenness-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      const input = document.getElementById(kind === 'group' ? 'stress-group-input' : kind === 'random' ? 'stress-random-input' : kind === 'betweenness' ? 'stress-betweenness-input' : 'stress-selected-note');
+      if (input && kind !== 'selected') input.classList.remove('hidden');
+      updateStressSelectedNote();
+    }
+
+    function updateStressSelectedNote() {
+      const note = document.getElementById('stress-selected-note');
+      if (!note) return;
+      const kind = document.getElementById('stress-strategy')?.value || 'selected';
+      note.classList.toggle('hidden', kind !== 'selected');
+      if (kind === 'selected') note.textContent = currentPolId ? `Node đang chọn: ${currentPolId}` : 'Chọn một node trên đồ thị trước khi chạy.';
+    }
+
+    function getStressStrategy() {
+      const kind = document.getElementById('stress-strategy')?.value || 'selected';
+      if (kind === 'selected') {
+        if (!currentPolId) throw new Error('Hãy chọn một node trên đồ thị trước.');
+        return { type: 'selected', ids: [currentPolId] };
+      }
+      if (kind === 'group') {
+        const ids = (document.getElementById('stress-group-ids')?.value || '').split(',').map(x => x.trim()).filter(Boolean);
+        if (!ids.length) throw new Error('Hãy nhập ít nhất một node cho nhóm mô phỏng.');
+        return { type: 'group', ids };
+      }
+      if (kind === 'random') {
+        const percentage = Number(document.getElementById('stress-percentage')?.value || 10);
+        const seedRaw = document.getElementById('stress-seed')?.value;
+        const strategy = { type: 'random', percentage };
+        if (seedRaw) strategy.seed = Number(seedRaw);
+        return strategy;
+      }
+      return { type: 'betweenness', top_k: Number(document.getElementById('stress-top-k')?.value || 3) };
+    }
+
+    function stressStrategyLabel(strategy) {
+      if (strategy.type === 'random') return `Random ${strategy.percentage}% (seed ${strategy.seed})`;
+      if (strategy.type === 'betweenness') return `Top Betweenness (${strategy.top_k})`;
+      if (strategy.type === 'group') return `Nhóm ${strategy.ids.length} node`;
+      return 'Node được chọn';
+    }
+
+    async function runStressRequest(strategies) {
+      const runBtn = document.getElementById('btn-stress-run');
+      const status = document.getElementById('stress-status');
+      if (runBtn) runBtn.disabled = true;
+      if (status) status.textContent = 'Đang tính toán các kịch bản độc lập...';
+      try {
+        const response = await fetch('/api/simulate_removal', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ strategies })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Không chạy được mô phỏng.');
+        stressResult = result;
+        stressSelectedScenario = 0;
+        renderStressResults();
+        if (status) status.textContent = `${result.scenarios.length} kịch bản đã chạy. Chỉ số mô tả cấu trúc đồ thị.`;
+      } catch (error) {
+        if (status) status.textContent = error.message || 'Mô phỏng thất bại.';
+      } finally {
+        if (runBtn) runBtn.disabled = false;
+      }
+    }
+
+    async function runStressLab() {
+      try { await runStressRequest([getStressStrategy()]); }
+      catch (error) { document.getElementById('stress-status').textContent = error.message; }
+    }
+
+    async function runStressComparison() {
+      try {
+        const current = getStressStrategy();
+        const strategies = [current];
+        if (current.type !== 'random') strategies.push({ type: 'random', percentage: 10, seed: 42 });
+        if (current.type !== 'betweenness') strategies.push({ type: 'betweenness', top_k: 3 });
+        if (current.type !== 'selected' && currentPolId) strategies.push({ type: 'selected', ids: [currentPolId] });
+        await runStressRequest(strategies.slice(0, 5));
+      } catch (error) { document.getElementById('stress-status').textContent = error.message; }
+    }
+
+    function stressMetricCard(label, before, after, delta) {
+      const sign = delta > 0 ? '+' : '';
+      return `<div class="rounded-lg border border-slate-200 bg-slate-50 p-2"><div class="text-slate-500">${label}</div><div class="mt-1 font-bold text-slate-800">${before} → ${after}</div><div class="text-[9px] text-slate-500">Δ ${sign}${delta}</div></div>`;
+    }
+
+    function showStressScenario(index) {
+      if (!stressResult?.scenarios?.length) return;
+      stressSelectedScenario = Math.max(0, Math.min(stressResult.scenarios.length - 1, index));
+      const scenario = stressResult.scenarios[stressSelectedScenario];
+      const baseline = stressResult.baseline;
+      const after = scenario.after;
+      document.getElementById('stress-result-label').textContent = stressStrategyLabel(scenario.strategy);
+      document.getElementById('stress-kpis').innerHTML = [
+        stressMetricCard('Thành phần', baseline.components, after.components, after.components - baseline.components),
+        stressMetricCard('LCC', baseline.lcc_size, after.lcc_size, after.lcc_size - baseline.lcc_size),
+        stressMetricCard('Cạnh mất', 0, after.edges_lost, after.edges_lost),
+        stressMetricCard('Đường đi TB', baseline.avg_shortest_path, after.avg_shortest_path, after.avg_shortest_path - baseline.avg_shortest_path),
+        stressMetricCard('Node bị tách', 0, after.fragmented_nodes, after.fragmented_nodes),
+        stressMetricCard('Cầu nối mới', 0, scenario.new_bridges.length, scenario.new_bridges.length)
+      ].join('');
+      const bridgeBox = document.getElementById('stress-bridges');
+      bridgeBox.innerHTML = scenario.new_bridges.length
+        ? scenario.new_bridges.slice(0, 8).map(item => `<div class="flex items-center justify-between gap-2 rounded-lg bg-rose-50 px-2 py-1"><span class="truncate">${escapeHtml(item.name)}</span><b class="shrink-0 text-rose-700">+${item.delta}</b></div>`).join('')
+        : '<div class="text-slate-400">Không có node nào tăng Betweenness trong kịch bản này.</div>';
+      document.querySelectorAll('[data-stress-scenario]').forEach((row, rowIndex) => row.classList.toggle('bg-amber-50', rowIndex === stressSelectedScenario));
+      document.getElementById('canvas-layout').value = 'cose';
+      renderCanvasGraph(scenario.graph || { nodes: [], edges: [] }, 'cose');
+      if (cy && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cy.nodes().forEach(node => node.animate({ style: { opacity: 1 } }, { duration: 220 }));
+      }
+    }
+
+    function renderStressResults() {
+      const panel = document.getElementById('stress-right-cards');
+      if (panel) panel.classList.remove('hidden');
+      const rows = stressResult.scenarios.map((scenario, index) => {
+        const after = scenario.after;
+        return `<button type="button" data-stress-scenario="${index}" onclick="showStressScenario(${index})" class="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-left hover:border-amber-300"><div class="flex items-center justify-between gap-2"><span class="font-semibold text-slate-700">${escapeHtml(stressStrategyLabel(scenario.strategy))}</span><span class="text-slate-500">${after.components} cụm</span></div><div class="mt-1 text-slate-500">LCC ${after.lcc_size} • mất ${after.edges_lost} cạnh • +${scenario.new_bridges.length} cầu nối</div></button>`;
+      }).join('');
+      document.getElementById('stress-scenarios').innerHTML = rows;
+      showStressScenario(stressSelectedScenario);
+      toggleModeInfoPanel(true);
+    }
+
+    function resetStressLab() {
+      stressResult = null;
+      stressSelectedScenario = 0;
+      const panel = document.getElementById('stress-right-cards');
+      if (panel) panel.classList.add('hidden');
+      const status = document.getElementById('stress-status');
+      if (status) status.textContent = '';
+      toggleModeInfoPanel(false);
+      if (currentPolId) loadPortrait(currentPolId, true);
+    }
+
     const GRP_COLORS = ['#2563EB', '#10B981', '#F59E0B', '#E11D48', '#8B5CF6', '#06B6D4', '#EC4899', '#84CC16'];
     let grpMembers = [];
     let grpTimer = null;
@@ -1851,7 +2054,7 @@
       const mp = document.getElementById('mode-info-panel');
       const rp = document.getElementById('right-panel');
       if (!mp) return;
-      const hasCurModeData = (currentMode === 'group' && hasGroupData) || (currentMode === 'timeline' && hasTimelineData);
+      const hasCurModeData = (currentMode === 'group' && hasGroupData) || (currentMode === 'timeline' && hasTimelineData) || (currentMode === 'stress' && stressResult);
       if (show && !hasCurModeData) return;
       if (show && shouldUseSingleRightColumn() && rp) {
         rp.classList.add('hidden');
@@ -2277,6 +2480,7 @@
 
     async function loadPortrait(polId, updateCanvas = true) {
       currentPolId = polId;
+      if (typeof updateStressSelectedNote === 'function') updateStressSelectedNote();
       const bn = document.getElementById('btn-show-node-info');
       if (bn) bn.classList.remove('hidden');
       toggleRightPanel(true);
@@ -2292,6 +2496,8 @@
       document.getElementById('p-name').textContent = p.name;
       const wikiBtn = document.getElementById('btn-wiki-link');
       if (wikiBtn) wikiBtn.href = p.wiki_url || ('https://vi.wikipedia.org/wiki/' + encodeURIComponent(p.name.replace(/ /g, '_')));
+      const passportBtn = document.getElementById('btn-passport');
+      if (passportBtn) passportBtn.href = `/passport/${encodeURIComponent(polId)}`;
       document.getElementById('p-birth').textContent = (p.birth_year && String(p.birth_year) !== '0') ? p.birth_year : 'Không rõ';
       const deathWrap = document.getElementById('p-death-wrap');
       const deathEl = document.getElementById('p-death');

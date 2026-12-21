@@ -32,6 +32,11 @@ def index():
     return render_template("index.html", default_model=DEFAULT_MODEL)
 
 
+@app.route("/passport/<path:pol_id>")
+def passport(pol_id):
+    return render_template("passport.html", pol_id=pol_id)
+
+
 @app.route("/api/overview")
 def api_overview():
     return jsonify(get_engine().get_overview())
@@ -58,6 +63,21 @@ def api_portrait(pol_id):
     include_cross = request.args.get("cross", "0") == "1"
     data = get_engine().get_node_portrait(
         pol_id, hops=hops, max_ego_nodes=max_nodes, include_cross=include_cross
+    )
+    if not data:
+        return jsonify({"error": "Không tìm thấy chính khách."}), 404
+    return jsonify(data)
+
+
+@app.route("/api/passport/<path:pol_id>")
+def api_passport(pol_id):
+    try:
+        hops = int(request.args.get("hops", 1))
+        max_related = int(request.args.get("max_related", 50))
+    except (TypeError, ValueError):
+        return jsonify({"error": "hops và max_related phải là số nguyên."}), 400
+    data = get_engine().get_career_passport(
+        pol_id, hops=hops, max_related=max_related
     )
     if not data:
         return jsonify({"error": "Không tìm thấy chính khách."}), 404
@@ -127,12 +147,20 @@ def api_compare():
 @app.route("/api/simulate_removal", methods=["GET", "POST"])
 def api_simulate_removal():
     body = request.get_json(silent=True) or {}
+    if isinstance(body.get("strategies"), list):
+        result = get_engine().simulate_removal_scenarios(body["strategies"])
+        return jsonify(result), (200 if result.get("ok") else 400)
+
     raw_ids = body.get("ids") if isinstance(body.get("ids"), list) else None
     if raw_ids is None and request.args.get("ids"):
         raw_ids = [x.strip() for x in request.args.get("ids").split(",") if x.strip()]
-    top_k = int(body.get("top_k") or request.args.get("top_k", 3))
+    try:
+        top_k = int(body.get("top_k") or request.args.get("top_k", 3))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "top_k phải là số nguyên."}), 400
     metric = body.get("metric") or request.args.get("metric", "betweenness")
-    return jsonify(get_engine().simulate_node_removal(ids=raw_ids, top_k=top_k, metric=metric))
+    result = get_engine().simulate_node_removal(ids=raw_ids, top_k=top_k, metric=metric)
+    return jsonify(result), (200 if result.get("ok") else 400)
 
 
 @app.route("/api/graphrag/portrait", methods=["POST"])
