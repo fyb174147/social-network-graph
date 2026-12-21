@@ -102,3 +102,50 @@ python app.py
 ## 5. Nguồn dữ liệu & Tham chiếu
 - Dữ liệu chính: **Wikipedia tiếng Việt** (CC BY-SA 4.0)
 - Nguồn làm giàu bổ sung: [mad-uet/mxhCrawl](https://github.com/mad-uet/mxhCrawl) và **Cổng Thông tin điện tử Chính phủ** (`chinhphu.vn`)
+
+---
+
+## 6. Career Passport và Network Stress Lab
+
+### Political Career Passport
+
+Mở `http://127.0.0.1:5000/passport/<pol_id>` để xem hồ sơ nghề nghiệp của một chính khách. Passport lấy dữ liệu từ đồ thị hiện tại và hiển thị Career Journey, Position Evolution, Organization History, Geographic Journey, Career Milestones, Network Fingerprint, Related People và nguồn chứng cứ.
+
+API: `GET /api/passport/<pol_id>?hops=2&max_related=50`
+
+Passport giữ các mốc thiếu thời gian hoặc chứng cứ ở trạng thái chưa xác định. App không dùng LLM để tạo milestone mới và không biến suy luận thành sự kiện đã xác nhận.
+
+### Network Stress Lab
+
+Chọn `Network Stress Lab` trong menu đồ thị để mô phỏng loại bỏ node trên politician graph projection. Kết quả chỉ mô tả cấu trúc toán học của đồ thị.
+
+Các chiến lược gồm:
+
+- `selected`: loại bỏ một node hoặc một nhóm node.
+- `random`: loại bỏ một tỷ lệ node có seed.
+- `betweenness`: loại bỏ top `N` node theo Betweenness Centrality.
+
+Request mới:
+
+```json
+{
+  "strategies": [
+    {"type": "selected", "ids": ["pol-1"]},
+    {"type": "random", "percentage": 10, "seed": 42},
+    {"type": "betweenness", "top_k": 3}
+  ]
+}
+```
+
+API: `POST /api/simulate_removal`
+
+Response trả về một baseline và các scenario độc lập. Mỗi scenario có node bị loại bỏ, Before và After metrics, số cạnh mất, thay đổi Betweenness, cầu nối mới và đồ thị dùng cho animation. Các tham số cũ `ids`, `top_k` và `metric` vẫn được hỗ trợ.
+
+### Tests
+
+Cài dependency rồi chạy:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```

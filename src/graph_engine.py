@@ -14,6 +14,7 @@ from networkx.algorithms.community import greedy_modularity_communities
 
 from src.config import EXPORT_DIR, PROCESSED_DATA_DIR
 from src.llm_normalizer import OLLAMA_CHAT_URL, DEFAULT_MODEL
+from src.career_passport import CareerPassportBuilder
 
 
 COMMUNITY_COLORS = {
@@ -832,6 +833,12 @@ class PoliticianGraphEngine:
             "timeline": timeline,
             "ego_graph": ego_graph,
         }
+
+    def get_career_passport(self, pol_id, hops=1, max_related=50):
+        """Return a normalized, evidence-backed career Passport."""
+        return CareerPassportBuilder(self).build(
+            pol_id, hops=hops, max_related=max_related
+        )
 
     def _build_ego_graph(self, center_id, hops=1, max_nodes=30, include_cross=False):
         selected_nodes = {center_id}
@@ -3179,6 +3186,213 @@ CÂU HỎI CỦA NGƯỜI DÙNG:
                     total_d += d
                     count_d += 1
         return round(total_d / max(1, count_d), 3)
+
+    def simulate_removal_scenarios(self, strategies):
+        """Run independent removal scenarios against the politician projection."""
+        import math
+        import random
+
+        if not isinstance(strategies, list) or not strategies:
+            return {"ok": False, "error": "Cần truyền ít nhất một chiến lược mô phỏng."}
+        if len(strategies) > 5:
+            return {"ok": False, "error": "Mỗi lần chỉ được chạy tối đa 5 chiến lược."}
+
+        H_base = self.subG.copy()
+        if H_base.number_of_nodes() < 2:
+            return {"ok": False, "error": "Đồ thị chưa đủ node để mô phỏng."}
+
+        def graph_metrics(graph, include_betweenness=False):
+            components = list(nx.connected_components(graph))
+            lcc_size = max((len(component) for component in components), default=0)
+            metrics = {
+                "nodes": graph.number_of_nodes(),
+                "edges": graph.number_of_edges(),
+                "components": len(components),
+                "lcc_size": lcc_size,
+                "avg_shortest_path": self._estimate_avg_shortest_path(graph, sample_size=55),
+            }
+            if include_betweenness:
+                n = graph.number_of_nodes()
+                if n < 2:
+                    metrics["betweenness"] = {}
+                else:
+                    k = None if n <= 300 else min(55, n)
+                    metrics["betweenness"] = nx.betweenness_centrality(
+                        graph, k=k, normalized=True, seed=42
+                    )
+                    metrics["betweenness_method"] = "exact" if k is None else "sampled"
+            return metrics
+
+        base = graph_metrics(H_base, include_betweenness=True)
+        base_bc = base.pop("betweenness", {})
+        base_method = base.pop("betweenness_method", "exact")
+        baseline = dict(base)
+        baseline["betweenness_method"] = base_method
+
+        def choose_nodes(strategy):
+            if not isinstance(strategy, dict):
+                raise ValueError("Mỗi chiến lược phải là object JSON.")
+            kind = str(strategy.get("type", "")).strip().lower()
+            if kind in {"selected", "group"}:
+                raw_ids = strategy.get("ids")
+                if not isinstance(raw_ids, list) or not raw_ids:
+                    raise ValueError("Chiến lược chọn node cần danh sách ids.")
+                ids = sorted({str(node_id) for node_id in raw_ids if str(node_id) in H_base})
+                if not ids:
+                    raise ValueError("Không có node hợp lệ trong danh sách ids.")
+                return ids, {"type": kind, "ids": ids}
+            if kind == "random":
+                try:
+                    percentage = float(strategy.get("percentage"))
+                except (TypeError, ValueError):
+                    raise ValueError("Tỷ lệ random phải là một số.")
+                if not 0 < percentage <= 25:
+                    raise ValueError("Tỷ lệ random phải lớn hơn 0 và không vượt quá 25%.")
+                seed = strategy.get("seed")
+                if seed is None:
+                    seed = random.SystemRandom().randrange(1, 2**31)
+                try:
+                    seed = int(seed)
+                except (TypeError, ValueError):
+                    raise ValueError("Seed random phải là số nguyên.")
+                count = max(1, math.ceil(H_base.number_of_nodes() * percentage / 100.0))
+                count = min(count, H_base.number_of_nodes() - 1)
+                rng = random.Random(seed)
+                ids = sorted(rng.sample(sorted(H_base.nodes()), count))
+                return ids, {"type": kind, "percentage": percentage, "seed": seed}
+            if kind in {"betweenness", "top_betweenness"}:
+                try:
+                    top_k = int(strategy.get("top_k", 3))
+                except (TypeError, ValueError):
+                    raise ValueError("top_k phải là số nguyên.")
+                if not 0 < top_k <= 20:
+                    raise ValueError("top_k phải lớn hơn 0 và không vượt quá 20.")
+                ranked = sorted(
+                    H_base.nodes(),
+                    key=lambda node_id: (-float(self.betweenness_scores.get(node_id, 0.0)), str(node_id)),
+                )
+                ids = sorted(ranked[:min(top_k, H_base.number_of_nodes() - 1)])
+                return ids, {"type": "betweenness", "top_k": len(ids)}
+            raise ValueError("Chiến lược phải là selected, group, random hoặc betweenness.")
+
+        scenarios = []
+        for index, strategy in enumerate(strategies, start=1):
+            try:
+                remove_ids, normalized_strategy = choose_nodes(strategy)
+            except ValueError as exc:
+                return {"ok": False, "error": str(exc), "strategy_index": index}
+            if len(remove_ids) >= H_base.number_of_nodes():
+                return {"ok": False, "error": "Không được loại bỏ toàn bộ đồ thị.", "strategy_index": index}
+
+            H_after = H_base.copy()
+            H_after.remove_nodes_from(remove_ids)
+            after = graph_metrics(H_after, include_betweenness=True)
+            after_bc = after.pop("betweenness", {})
+            after_method = after.pop("betweenness_method", "exact")
+            delta_l = (
+                round((after["avg_shortest_path"] - baseline["avg_shortest_path"]) / baseline["avg_shortest_path"] * 100.0, 2)
+                if baseline["avg_shortest_path"] > 0 else 0.0
+            )
+            changes = []
+            for node_id, after_value in after_bc.items():
+                before_value = float(base_bc.get(node_id, 0.0))
+                changes.append({
+                    "id": node_id,
+                    "name": self.G.nodes[node_id].get("name", node_id),
+                    "before": round(before_value, 6),
+                    "after": round(float(after_value), 6),
+                    "delta": round(float(after_value) - before_value, 6),
+                })
+            changes.sort(key=lambda item: (-item["delta"], item["id"]))
+            new_bridges = [item for item in changes if item["delta"] > 0][:20]
+            after_components = after["components"]
+            after["delta_L_pct"] = delta_l
+            after["edges_lost"] = max(0, baseline["edges"] - after["edges"])
+            after["fragmented_nodes"] = max(
+                0, baseline["lcc_size"] - len(remove_ids) - after["lcc_size"]
+            )
+            after["new_components"] = max(0, after_components - baseline["components"])
+            after["betweenness_method"] = after_method
+            scenarios.append({
+                "id": f"scenario-{index}",
+                "strategy": normalized_strategy,
+                "removed_ids": remove_ids,
+                "removed": [
+                    {
+                        "id": node_id,
+                        "name": self.G.nodes[node_id].get("name", node_id),
+                        "pagerank": round(self.pagerank_scores.get(node_id, 0.0), 6),
+                        "betweenness": round(self.betweenness_scores.get(node_id, 0.0), 5),
+                        "degree": int(H_base.degree[node_id]),
+                    }
+                    for node_id in remove_ids
+                ],
+                "after": after,
+                "betweenness_changes": changes[:50],
+                "new_bridges": new_bridges,
+                "graph": self._build_stress_visual_graph(H_base, H_after, remove_ids),
+            })
+
+        return {"ok": True, "baseline": baseline, "scenarios": scenarios}
+
+    def _build_stress_visual_graph(self, H_base, H_after, remove_ids):
+        """Build a focused graph for Stress Lab animation and status colors."""
+        remove_set = set(remove_ids)
+        visible = set(remove_ids)
+        edges = []
+        seen = set()
+        for node_id in remove_ids:
+            neighbors = sorted(
+                H_base.neighbors(node_id),
+                key=lambda value: (-self.pagerank_scores.get(value, 0.0), str(value)),
+            )[:12]
+            for neighbor in neighbors:
+                visible.add(neighbor)
+                key = tuple(sorted((node_id, neighbor)))
+                if key in seen:
+                    continue
+                seen.add(key)
+                edges.append({
+                    "id": f"stress-{len(edges) + 1}",
+                    "source": node_id,
+                    "target": neighbor,
+                    "label": "Bị cắt",
+                    "weight": 1.2,
+                    "detail": "Liên kết bị ngắt khi rút node",
+                })
+        after_lcc = max(nx.connected_components(H_after), key=len) if H_after.number_of_nodes() else set()
+        for node_id in list(visible):
+            if node_id in remove_set:
+                continue
+            for neighbor in H_after.neighbors(node_id):
+                if neighbor not in visible or neighbor in remove_set:
+                    continue
+                key = tuple(sorted((node_id, neighbor)))
+                if key in seen:
+                    continue
+                seen.add(key)
+                edges.append({
+                    "id": f"stress-{len(edges) + 1}",
+                    "source": node_id,
+                    "target": neighbor,
+                    "label": "",
+                    "weight": 1.0,
+                    "detail": "Còn kết nối",
+                })
+        nodes = []
+        for node_id in sorted(visible):
+            node = self._serialize_node(node_id, focus_id=node_id if node_id in remove_set else None)
+            if node_id in remove_set:
+                node["color"] = "#E11D48"
+                node["stress_status"] = "removed"
+            elif node_id not in after_lcc:
+                node["color"] = "#F59E0B"
+                node["stress_status"] = "disconnected"
+            else:
+                node["color"] = "#3B82F6"
+                node["stress_status"] = "remaining"
+            nodes.append(node)
+        return {"nodes": nodes, "edges": edges}
 
     def simulate_node_removal(self, ids=None, top_k=3, metric="betweenness"):
         import networkx as nx
