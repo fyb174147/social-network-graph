@@ -111,32 +111,26 @@ python app.py
 
 ---
 
-## 6. Hồ sơ Sự nghiệp Chính trị & Kiểm thử Độ bền Mạng
+## 6. Tính năng Web App & Danh sách API
 
-### Hồ sơ Sự nghiệp Chính trị (Political Career Passport)
+> **Địa chỉ mặc định:** `http://127.0.0.1:5000` (yêu cầu độ phân giải tối thiểu **`≥ 1280×720px`**).
 
-Mở `http://127.0.0.1:5000/passport/<pol_id>` (hoặc bấm nút **Hồ sơ** trong khung **THÔNG TIN NODE**) để xem hồ sơ nghề nghiệp toàn cảnh của một chính khách. Trang tự động đồng bộ chế độ **Sáng / Tối** với app chính và hiển thị hoàn toàn bằng tiếng Việt:
-- **Dấu vân tay Mạng lưới** (PageRank, Betweenness, Degree, Cụm cộng đồng).
-- **Hành trình Sự nghiệp** dạng dòng thời gian ngang (căn bằng mép trên cho mọi độ dài tiêu đề, tự cuộn ngang mượt khi bấm **Phát dòng thời gian** hoặc **Trước / Sau**).
-- **Quá trình Chức vụ**, **Lịch sử Cơ quan**, **Hành trình Địa lý**, **Cột mốc Sự nghiệp**, **Nhân vật Liên quan** (tối đa 2 bước) và **Dữ liệu nguồn**.
+### 6.1. Bảng tổng hợp tính năng & API tương ứng
 
-API: `GET /api/passport/<pol_id>?hops=2&max_related=50`
+| Tính năng / Chế độ | Mô tả chính | Route / API |
+| :--- | :--- | :--- |
+| **Giao diện chính** | Canvas Cytoscape.js, 4 bố cục (*Gom cụm*, *Đồng tâm*, *Giãn thưa*, *Vòng tròn*), Dark/Light mode, hướng dẫn **Spotlight `[?]`** | `GET /` |
+| **Thống kê tổng quan** | Số nút, số cạnh, mật độ, chỉ số Small-World và phân bố cụm cộng đồng | `GET /api/overview` |
+| **1. Đồ thị Toàn cảnh** | Khám phá toàn mạng hoặc lớp *Xương sống* (54 hạt nhân), lọc theo cụm `C1–C8` / Ngoài cụm | `GET /api/global_graph` |
+| **Tìm kiếm thông minh** | Hỗ trợ tiếng Việt không dấu; 2 chế độ *Toàn cục* và *Đồ thị này* (tự căn giữa nút đang vẽ) | `GET /api/search?q=<tên>` |
+| **2. Focus (1–2 hop)** | Xem mạng lưới lân cận của một chính khách, bật/tắt *Nối chéo*, lọc theo loại quan hệ | `GET /api/portrait/<pol_id>` |
+| **3. Liên kết & So sánh (N người)** | So sánh chỉ số SNA, ma trận khoảng cách, điểm chung và nút cầu nối; tìm đường đi Multi-hop không giới hạn (cảnh báo `!` khi > 5) | `GET/POST /api/analyze_group`<br>`GET /api/compare`<br>`GET /api/multihop` |
+| **4. Thời gian & Rút nút (1975–2026)** | Mô hình quyền lực bão hòa $B+D+U$, lọc bậc `T1–T6`, Top 10 & Đảo hạng, so sánh 2 mốc năm, đo mức gắn kết $A(u,v)$ và mô phỏng rút nút | `GET /api/timeline_tiers`<br>`GET /api/timeline`<br>`GET /api/timeline_compare`<br>`GET /api/timeline_affinity` |
+| **5. Kiểm thử Độ bền Mạng** | Mô phỏng loại bỏ nút trên đồ thị chiếu chính khách với 4 chiến lược (*Một nút đang chọn*, *Một nhóm nút* có autocomplete, *Ngẫu nhiên theo tỷ lệ* + `seed`, *Top Cầu nối Betweenness*); layout `preset` + gom cụm vẽ mượt, hiển thị 3 thẻ (*Trước & Sau khi rút*, *So sánh chiến lược*, *Cầu nối mới*) | `GET/POST /api/simulate_removal` |
+| **6. Suy luận GraphRAG & Chatbot lai 3 tầng** | Giao diện chat bên trái hỗ trợ render **bảng Markdown (GFM)**, 6 lệnh nhanh (`/focus`, `/path`, `/compare`, `/timeline`, `/diff`, `/global`), **UI Glossary**, **SLM 7-Tool Router** và **Neo4j Cypher**, kèm **`system` policy** chặn bịa số liệu / dự đoán ngoài dữ liệu đồ thị | `POST /api/graphrag/query`<br>`POST /api/graphrag/portrait`<br>`POST /api/graphrag/multihop` |
+| **Hồ sơ Sự nghiệp Chính trị** | Trang hồ sơ độc lập (mở từ nút **Hồ sơ** trong khung **THÔNG TIN NODE**), tự đồng bộ **Sáng / Tối**, gồm *Dấu vân tay Mạng lưới*, *Hành trình Sự nghiệp* (dòng thời gian căn bằng mép trên & tự cuộn ngang mượt), *Quá trình Chức vụ*, *Lịch sử Cơ quan*, *Hành trình Địa lý*, *Cột mốc Sự nghiệp*, *Nhân vật Liên quan* (2 bước) và chứng cứ nguồn gốc (không dùng LLM tạo mốc mới) | `GET /passport/<pol_id>`<br>`GET /api/passport/<pol_id>?hops=2&max_related=50` |
 
-Passport giữ các mốc thiếu thời gian hoặc chứng cứ ở trạng thái chưa xác định. Hệ thống không dùng LLM để tạo mốc mới và không biến suy luận thành sự kiện đã xác nhận.
-
-### Kiểm thử Độ bền Mạng (Network Stress Lab)
-
-Chọn **`Kiểm thử Độ bền Mạng`** trong menu `[≡]` để mô phỏng loại bỏ nút trên đồ thị chiếu chính khách. Kết quả chỉ mô tả cấu trúc toán học của đồ thị (không dự báo quyền lực hay tác động chính trị ngoài đời thực).
-
-Các chiến lược gồm:
-
-- `selected`: **Một nút đang chọn** hoặc **Một nhóm nút** (có ô tìm kiếm gợi ý tự động `/api/search` và ô **Nhóm kiểm thử** nổi riêng bên cạnh).
-- `random`: **Ngẫu nhiên theo tỷ lệ** kèm tùy chọn `Seed` để tái lập kết quả.
-- `betweenness`: **Top Cầu nối (Betweenness)** — loại bỏ top `N` nút trung gian.
-
-Đồ thị kết quả sử dụng layout `preset` + gom cụm cộng đồng giúp vẽ mượt phía client, hiển thị 3 thẻ kết quả (**Trước & Sau khi rút**, **So sánh chiến lược**, **Cầu nối mới**) và tích hợp đầy đủ hướng dẫn trong overlay **`[?]`**.
-
-Request mới:
+### 6.2. Ví dụ payload cho `POST /api/simulate_removal`
 
 ```json
 {
@@ -148,13 +142,9 @@ Request mới:
 }
 ```
 
-API: `POST /api/simulate_removal`
+Response trả về một baseline và các scenario độc lập gồm: danh sách node bị rút, chỉ số trước/sau (`LCC`, số thành phần liên thông, độ dài đường đi TB), số cạnh mất, thay đổi Betweenness, danh sách cầu nối mới và đồ thị con để trực quan hóa. Các tham số cũ (`ids`, `top_k`, `metric`) vẫn được hỗ trợ tương thích.
 
-Response trả về một baseline và các scenario độc lập. Mỗi scenario có node bị loại bỏ, Before và After metrics, số cạnh mất, thay đổi Betweenness, cầu nối mới và đồ thị dùng cho animation. Các tham số cũ `ids`, `top_k` và `metric` vẫn được hỗ trợ.
-
-### Tests
-
-Cài dependency rồi chạy:
+### 6.3. Kiểm thử tự động
 
 ```bash
 python -m pip install -r requirements.txt
