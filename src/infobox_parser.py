@@ -254,6 +254,18 @@ def parse_infobox(wikitext, title):
         if y and 1850 <= y <= 2005:
             data['birth_year'] = y
 
+    # Parse death_year directly from Infobox death_date / ngày mất fields
+    ddate_raw = raw_fields.get('death_date') or raw_fields.get('ngày mất') or raw_fields.get('ngày chết') or raw_fields.get('qua đời') or ''
+    if ddate_raw:
+        clean_dd = clean_wikitext(ddate_raw)
+        yrs_d = [int(x) for x in re.findall(r'\b(1[89]\d{2}|20[0-2]\d)\b', ddate_raw) if 1920 <= int(x) <= 2026]
+        if yrs_d:
+            data['death_year'] = yrs_d[0]
+        else:
+            dy = extract_year(clean_dd)
+            if dy and 1920 <= dy <= 2026:
+                data['death_year'] = dy
+
     if not data['birth_year']:
         # Fallback from death_date template: {{death date and age|...|death_y|m|d|birth_y|m|d}}
         ddate_field = raw_fields.get('death_date') or raw_fields.get('ngày mất') or raw_fields.get('ngày chết') or ''

@@ -1,42 +1,56 @@
-# Mạng lưới Chính trị gia Việt Nam — Snowball BFS + NLP + Local LLM
+# Đồ thị Tri thức Chính trị gia Việt Nam (1975–2026)
 
-Hệ thống xây dựng **Đồ thị tri thức (Knowledge Graph)** và **Phân tích mạng xã hội (SNA)** về đội ngũ chính trị gia Việt Nam từ Wikipedia tiếng Việt, kết hợp thu thập đồ thị theo chiến lược **Hybrid Snowball BFS**, khai phá ngữ nghĩa từ **Infobox & Văn bản tiểu sử (NLP)**, và **Chuẩn hóa thực thể bằng LLM cục bộ (`qwen3.5-custom:latest` qua Ollama)** kèm hệ thống **5 lớp Guardrail** chống ảo giác.
+Hệ thống xây dựng **Đồ thị tri thức (Knowledge Graph)**, **Phân tích mạng xã hội (SNA)**, **Mô hình hóa quyền lực theo thời gian & Mô phỏng rút nút (1975–2026)** và **Web App trực quan hóa tích hợp Chatbot lai 3 tầng (UI Glossary + SLM 7-Tool Router + Agentic GraphRAG)** trên dữ liệu chính trị gia Việt Nam.
 
----
-
-## 1. Kiến trúc & Quy trình xử lý (Pipeline 5 Bước)
-
-1. **Bước 1 — Thu thập dữ liệu (`src/crawler_snowball.py`):**
-   - Khởi phát từ 14 trang hạt giống bộ máy chính trị và nguyên thủ Việt Nam (`Chính phủ Việt Nam`, `Bộ Chính trị`, `BCH Trung ương`, `Danh sách Đại biểu Quốc hội`, ...), mở rộng theo chiều rộng (BFS) qua các liên kết nhân sự (`Tiền nhiệm`, `Kế nhiệm`, `Cấp phó`) kết hợp bộ lọc chống trôi chủ đề để sàng lọc 7.000 trang và thu về **`2.050`** bài viết chính khách hợp lệ lưu tại `data/raw/raw_politicians_snowball.json`.
-2. **Bước 2 — Tiền xử lý, Trích xuất Infobox/NLP & Chuẩn hóa LLM:**
-   - **Tiền xử lý & Trích xuất (`src/infobox_parser.py`, `src/nlp_extractor.py`):** Làm sạch cú pháp Wikitext/HTML/ảnh nhúng, chuẩn hóa danh xưng và địa danh, bóc tách chức danh, niên hạn tại nhiệm, tiền nhiệm/kế nhiệm, cấp phó/cấp trưởng, quá trình trưởng thành từ cơ sở (`ROSE_FROM_GRASSROOTS`), luân chuyển có hướng (`TRANSFERRED_TO`) và thăng tiến lên Trung ương (`PROMOTED_TO_CENTRAL`).
-   - **Chuẩn hóa thực thể bằng Local LLM (`src/llm_normalizer.py`):**
-     1. *Tiền xử lý tất định (`preclean_title`, `deterministic_expand`):* Dọn ngoặc wiki sót, chuẩn hóa dấu thanh tiếng Việt cũ (`tòan` -> `toàn`, `uỷ` -> `ủy`, `nước nước` -> `nước`), xóa chú thích trạng thái/số lần trong ngoặc hoặc phần `Phụ trách...`, mở rộng viết tắt (`UBND`, `HĐND`, `ĐBQH`, `TPHCM`, `TP. HN`, `TW`).
-     2. *Gom cụm ngữ cảnh (`strict_skeleton`):* Nhóm các biến thể cùng khung ngữ nghĩa vào chung batch để LLM đối chiếu đồng thời.
-     3. *Suy luận Ollama (`think: false`, `format: "json"`, `temperature: 0.0`):* Hợp nhất các biến thể đồng nghĩa về một tên chuẩn duy nhất (`1.159` ứng viên gom cụm xử lý trong `68` batch).
-     4. *Hậu kiểm an toàn 5 lớp (`validate_canonical_mapping`):* Kiểm tra độ dài & chống rò rỉ cú pháp, bảo toàn tuyệt đối cấp trưởng/cấp phó và 10 từ khóa vai trò (`Phó`, `Thứ trưởng`, `Dự khuyết`, `Thường trực`, `Quyền`, `Bí thư`, `Chủ tịch`, `Bộ trưởng`, `Thủ tướng`), bảo toàn số khóa La Mã, tên Tỉnh/Thành phố, và kiểm chứng nguồn gốc token (`SAFE_EXPANSION_WORDS`, ngưỡng chồng lấp >= `0.45`). Lưu cache bền vững tại `data/processed/llm_canonical_cache_qwen3.5-custom_latest.json`.
-3. **Bước 3 — Dựng Đồ thị & Xuất Neo4j (`src/llm_graph_builder.py`, `src/neo4j_loader.py`):**
-   - Khởi tạo đồ thị đa quan hệ `nx.MultiDiGraph` (5 nhãn nút, 12 loại quan hệ có trọng số), chiếu sang mạng thuần nhất chính khách `subG`, và xuất `vietnamese_politicians.cypher`, `vietnamese_politicians.graphml`, `nodes.csv`, `edges.csv` cùng `graph_data.json` trong `data/export/`.
-4. **Bước 4 — Phân tích mạng xã hội SNA (`src/graph_analyzer.py`):**
-   - Tính phân bố bậc, Degree Centrality, Betweenness Centrality, PageRank có trọng số, phát hiện cộng đồng Clauset–Newman–Moore và thống kê luân chuyển cán bộ vào `data/processed/network_stats.json`.
-5. **Bước 5 — Trực quan hóa (`figures/`):**
-   - Tự động sinh `6` biểu đồ PNG (300 DPI) phục vụ phân tích.
+> **Quy mô đồ thị cuối cùng:** **`8.661` nút** • **`76.196` cạnh** • **`20` loại quan hệ** • **Small-World $\sigma = 43.37$** ($\gamma = 57.59$, $\lambda = 1.3278$) • **SLM cục bộ:** `qwen3.5-custom:latest` (4,2B qua Ollama).
 
 ---
 
-## 2. Kết quả thực nghiệm & Thống kê mạng lưới
+## 1. Kiến trúc tổng thể (6 lớp)
 
-Trên tập **`2.050`** bài viết chính khách thu thập được từ Wikipedia tiếng Việt:
+1. **Thu thập gốc (`src/crawler_snowball.py`):**
+   - Khởi phát từ **`28` trang hạt giống** trên Wikipedia tiếng Việt (lãnh đạo chủ chốt giai đoạn 1975–nay), mở rộng theo chiến lược **Snowball BFS** (độ sâu `0–4`).
+   - Duyệt **`17.919`** trang, tự lọc **`9.087`** trang lệch chủ đề và **`1.608`** trang định hướng → giữ lại **`3.015`** bài viết hợp lệ thuần BFS (`fallback_refill_count = 0`).
+2. **Làm giàu dữ liệu (2 nguồn bổ sung):**
+   - Kho dữ liệu tham chiếu [mad-uet/mxhCrawl](https://github.com/mad-uet/mxhCrawl) (bổ sung `78` chính khách Việt Nam, `321` cạnh `HELD_POSITION`, `1.526` cạnh `BELONGS_TO_ORG`, `740` cạnh kế nhiệm và các cạnh thủ tục/tổ chức).
+   - Cổng Thông tin điện tử Chính phủ (`chinhphu.vn`): cập nhật cơ cấu nhân sự năm 2026 và bổ sung `49` cạnh biến động cơ quan (`MERGED_INTO`: 38, `SPLIT_INTO`: 11).
+3. **Tiền xử lý Infobox/NLP & Chuẩn hóa SLM (`src/infobox_parser.py`, `src/nlp_extractor.py`, `src/llm_normalizer.py`):**
+   - Khôi phục đa nhiệm kỳ lồng nhau (`embed = yes`), tách chức danh ghép/bí danh, trích xuất `birth_year`/`death_year`, chuỗi tiền nhiệm–kế nhiệm, trưởng thành từ cơ sở và luân chuyển cán bộ.
+   - Chuẩn hóa biến thể chức danh bằng **Local SLM `qwen3.5-custom:latest`** (4,2B qua Ollama) kèm Guardrail chống sai lệch: từ **`5.379`** chức danh thô → **`4.669`** chức danh chuẩn (giảm **`710`** biến thể trùng lặp, chặn **`9`** ánh xạ sai, **`0`** lỗi API).
+4. **Lưu trữ kép (`Neo4j DBMS` + `NetworkX RAM`):**
+   - **Neo4j** lưu trữ bền vững và hỗ trợ truy vấn Cypher (`import_to_neo4j.py`).
+   - **NetworkX** trong RAM tăng tốc tính toán SNA, đường đi Multi-hop và chụp nhanh đồ thị theo từng năm (`1975–2026`).
+5. **Động cơ phân tích (`src/graph_analyzer.py`, `src/graph_engine.py`):**
+   - **SNA tĩnh:** Degree, PageRank, Betweenness, Small-World ($\sigma = 43.37$), 8 cộng đồng **Clauset–Newman–Moore** và dòng chảy luân chuyển cán bộ.
+   - **Cỗ máy Thời gian & Mô phỏng Rút nút (1975–2026):** Thang phân cấp **`T1–T6`**, công thức quyền lực bão hòa $P(u,t) = B + D + U$ (hàm $\tanh$, ngưỡng gắn kết $A(u,v) \ge 0.45$), phát hiện đảo hạng (`T4` vượt `T5`), so sánh chuyển giao 2 mốc năm và đo tác động rút nút (`Liên thông`, `LCC`, `L`, `ΔL`).
+   - **Chatbot lai 3 tầng:**
+     - *Tầng 0:* 6 lệnh nhanh (`/focus`, `/path`, `/compare`, `/timeline`, `/diff`, `/global`) & **UI Glossary** (hiểu cả text copy nhiều dòng từ giao diện).
+     - *Tầng 1:* **SLM 7-Tool Router** (chọn JSON có cấu trúc, gọi nối tiếp tối đa 2 bước): `get_power_ranking`, `get_person_power`, `compare_years`, `simulate_removal`, `compare_group`, `find_path`, `portrait_and_relations`.
+     - *Tầng 2:* **Agentic GraphRAG Global + Neo4j Cypher** (giải đại từ nhiều lượt, sinh đồ thị con bằng chứng).
+6. **Web App tương tác (`app.py`, `templates/index.html` — Flask + Cytoscape.js):**
+   - **5 chế độ khám phá** trong menu `[≡]`: *Toàn cảnh*, *Focus (1–2 hop)*, *Liên kết & So sánh (N người)*, *Thời gian & Rút nút (1975–2026)* và *Suy luận GraphRAG*.
+   - Quy ước thị giác thống nhất (**Màu = Cụm cộng đồng C1–C8**, **Kích cỡ = Độ quan trọng / Quyền lực**), 4 bố cục (*Gom cụm*, *Đồng tâm*, *Giãn thưa*, *Vòng tròn*), **Dark/Light mode**, hướng dẫn **Spotlight `[?]`** (SVG `<mask>`) và bố cục **Responsive `≥ 1024px`**.
 
-| Chỉ số mạng lưới | Giá trị đo được | Ghi chú |
-| :--- | :---: | :--- |
-| Tổng số nút (`Total Nodes`) | **`5.922`** | `2.050` Politician, `3.270` Position, `531` Organization, `66` Location, `5` Term |
-| Tổng số cạnh (`Total Edges`) | **`44.959`** | Phân bổ trên `12` loại quan hệ có trọng số |
-| Nén nút chức danh (`Position`) | **`3.270`** | Tinh gọn từ `3.782` chuỗi gốc (`3.608` sau quy tắc tất định; giảm `338` nút / `-9,37%` qua LLM) |
-| Chuỗi tiền nhiệm / kế nhiệm | **`2.910` / `2.910`** | Đã loại bỏ `121` cặp cạnh trùng nhờ chuẩn hóa chức danh & `add_edge_once` |
-| Bậc trung bình / Bậc cực đại | `15,18` / `1.006` | Mật độ đồ thị `0,001282` |
-| Thành phần liên thông lớn nhất (`LCC`) | **`1.609`** | Chiếm `78,49%` tổng số chính khách (bảo toàn 100% tính liên thông) |
-| Kiểm soát an toàn Guardrail | **`0` lỗi đảo vai trò** | Chặn `98` đề xuất vượt ngưỡng/lệch thực thể trên lần chạy đầy đủ |
+---
+
+## 2. Thống kê Đồ thị Tri thức & Phân tích Mạng xã hội
+
+| Loại nút | Số lượng | Quan hệ chính | Số lượng |
+| :--- | :---: | :--- | :---: |
+| `Politician` | **3.097** | `CO_LEADER` | **41.414** |
+| `Position` | **4.765** | `HELD_POSITION` | **11.037** |
+| `Organization` | **726** | `BELONGS_TO_ORG` | **7.128** |
+| `Location` | **68** | `PREDECESSOR_OF` / `SUCCESSOR_OF` | **5.679 / 5.679** |
+| `Term` | **5** | `NATIVE_OF` / `TRANSFERRED_TO` | **2.037 / 1.008** |
+| **Tổng nút** | **8.661** | **Tổng cạnh (20 loại)** | **76.196** |
+
+- **Các quan hệ khác:** `ROSE_FROM_GRASSROOTS` (678), `DELEGATE_OF` (556), `CENTRAL_COMMITTEE_MEMBER` (466), `DEPUTY_OF` (307), `PROMOTED_TO_CENTRAL` (113), `MERGED_INTO` (38), `SUCCEEDS_ORGANIZATION` (13), `SPLIT_INTO` (11), `DISMISSED` (9), `ELECTED` / `APPOINTED` / `CONFIRMED` (7 / 7 / 7), `SUBORDINATE_TO` (2).
+- **Chứng minh Thế giới nhỏ (trên LCC gồm `2.465` chính khách, `21.768` cạnh):**
+  - $L = 3.9709$ (ER $L_{\text{rand}} = 2.9905$) → $\lambda = 1.3278$
+  - $C = 0.4246$ (ER $C_{\text{rand}} = 0.0074$) → $\gamma = 57.59$
+  - $\sigma = \gamma / \lambda = \mathbf{43.37 \gg 1}$
+- **Luân chuyển cán bộ:** `678` lượt trưởng thành từ cơ sở • `113` lượt thăng tiến lên TW • `1.008` lượt luân chuyển (`742` TW→ĐP, `155` ĐP ngang, `65` ĐP→TW, `46` TW ngang).
+- **8 cộng đồng CNM:** C1 (749), C2 (524), C3 (330), C4 (311), C5 (177), C6 (96), C7 (45), C8 (43).
 
 ---
 
@@ -44,38 +58,47 @@ Trên tập **`2.050`** bài viết chính khách thu thập được từ Wikip
 
 ```text
 social-network-graph/
+├── app.py                     # Flask backend & REST API (Graph, Timeline, Removal, Group, GraphRAG)
+├── import_to_neo4j.py         # Nạp dữ liệu từ CSV vào Neo4j qua Bolt driver
+├── run_pipeline.py            # Script điều phối pipeline thu thập, chuẩn hóa & phân tích
+├── requirements.txt           # Thư viện Python cần thiết
 ├── src/
-│   ├── config.py                # Cấu hình đường dẫn & từ điển tỉnh/cơ quan TW/loại quan hệ
-│   ├── crawler_snowball.py      # Bộ thu thập Hybrid Snowball BFS từ Wikipedia tiếng Việt
-│   ├── infobox_parser.py        # Làm sạch Wikitext & bóc tách cấu trúc Infobox đa nhiệm kỳ
-│   ├── nlp_extractor.py         # Khai phá luân chuyển / cơ sở / đoàn ĐBQH từ tiểu sử
-│   ├── llm_normalizer.py        # Chuẩn hóa thực thể bằng Ollama (qwen3.5-custom:latest) + 5 lớp Guardrail
-│   ├── graph_builder.py         # Lớp nền tảng dựng đồ thị & chiếu đồ thị chính khách
-│   ├── llm_graph_builder.py     # Bộ dựng đồ thị tích hợp chuẩn hóa LLM & chống trùng cạnh
-│   ├── neo4j_loader.py          # Xuất Cypher (UNWIND), GraphML, CSV, Web JSON
-│   └── graph_analyzer.py        # Tính chỉ số SNA và sinh biểu đồ
-├── run_pipeline.py              # Script điều phối toàn bộ pipeline 5 bước
-├── import_to_neo4j.py           # Nạp đồ thị từ CSV vào Neo4j qua Bolt driver
-└── requirements.txt             # Thư viện Python cần thiết
+│   ├── config.py              # Cấu hình đường dẫn & từ điển tỉnh/cơ quan TW/loại quan hệ
+│   ├── crawler_snowball.py    # Bộ thu thập Snowball BFS từ Wikipedia tiếng Việt
+│   ├── infobox_parser.py      # Làm sạch Wikitext & bóc tách Infobox đa nhiệm kỳ (kèm death_year)
+│   ├── nlp_extractor.py       # Khai phá luân chuyển / cơ sở / đoàn ĐBQH từ văn bản tiểu sử
+│   ├── llm_normalizer.py      # Chuẩn hóa chức danh bằng Ollama (qwen3.5-custom:latest) + Guardrail
+│   ├── graph_builder.py       # Dựng đồ thị nền & chiếu mạng lưới chính khách
+│   ├── llm_graph_builder.py   # Dựng đồ thị tích hợp chuẩn hóa SLM & chống trùng cạnh
+│   ├── neo4j_loader.py        # Xuất Cypher, GraphML, CSV, Web JSON
+│   ├── graph_analyzer.py      # Tính chỉ số SNA, Small-World, cộng đồng CNM & sinh biểu đồ
+│   └── graph_engine.py        # Engine thời gian thực: SNA, Timeline/Removal (1975–2026), UI Glossary & 7-Tool Router
+├── templates/
+│   └── index.html             # Web App Cytoscape.js (5 chế độ, Dark/Light, Spotlight [?], Responsive ≥ 1024px)
+└── data/                      # Dữ liệu raw, processed & export (nodes.csv, edges.csv, network_stats.json...)
 ```
-
-*(Các thư mục `data/` và `figures/` sẽ được tự động khởi tạo khi chạy pipeline.)*
 
 ---
 
-## 4. Hướng dẫn sử dụng
+## 4. Hướng dẫn cài đặt & chạy nhanh
 
 ```powershell
 # 1. Cài đặt thư viện
 pip install -r requirements.txt
 
-# 2. Chạy toàn bộ pipeline (cần Ollama đang bật với model qwen3.5-custom:latest)
+# 2. (Tùy chọn) Chạy lại toàn bộ pipeline thu thập & chuẩn hóa
 python run_pipeline.py
 
-# Hoặc đổi model Ollama / thu thập mới dữ liệu từ Wikipedia:
-python run_pipeline.py --model qwen3.5-custom:latest --batch-size 15
-python run_pipeline.py --refresh-crawl --target-count 2050
-
-# 3. Nạp đồ thị vào Neo4j (Bolt mặc định bolt://localhost:7687)
+# 3. Nạp dữ liệu vào Neo4j (Bolt mặc định: bolt://localhost:7687)
 python import_to_neo4j.py <mat_khau_neo4j>
+
+# 4. Khởi động Web App (cần Ollama đang bật với model qwen3.5-custom:latest cho Chatbot)
+python app.py
+# Mở trình duyệt tại: http://127.0.0.1:5000
 ```
+
+---
+
+## 5. Nguồn dữ liệu & Tham chiếu
+- Dữ liệu chính: **Wikipedia tiếng Việt** (CC BY-SA 4.0)
+- Nguồn làm giàu bổ sung: [mad-uet/mxhCrawl](https://github.com/mad-uet/mxhCrawl) và **Cổng Thông tin điện tử Chính phủ** (`chinhphu.vn`)
