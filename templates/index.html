@@ -1750,7 +1750,12 @@
       if (!note) return;
       const kind = document.getElementById('stress-strategy')?.value || 'selected';
       note.classList.toggle('hidden', kind !== 'selected');
-      if (kind === 'selected') note.textContent = currentPolId ? `Node đang chọn: ${currentPolId}` : 'Chọn một node trên đồ thị trước khi chạy.';
+      if (kind === 'selected') {
+        const pName = document.getElementById('p-name')?.textContent?.trim();
+        const cyLabel = cy && currentPolId ? cy.getElementById(currentPolId)?.data('label') : '';
+        const disp = (pName && pName !== '—') ? pName : (cyLabel || currentPolId);
+        note.textContent = currentPolId ? `Node đang chọn: ${disp}` : 'Chọn một node trên đồ thị trước khi chạy.';
+      }
     }
 
     function getStressStrategy() {
@@ -1835,7 +1840,7 @@
         stressMetricCard('Thành phần', baseline.components, after.components, after.components - baseline.components),
         stressMetricCard('LCC', baseline.lcc_size, after.lcc_size, after.lcc_size - baseline.lcc_size),
         stressMetricCard('Cạnh mất', 0, after.edges_lost, after.edges_lost),
-        stressMetricCard('Đường đi TB', baseline.avg_shortest_path, after.avg_shortest_path, after.avg_shortest_path - baseline.avg_shortest_path),
+        stressMetricCard('Đường đi TB', baseline.avg_shortest_path, after.avg_shortest_path, Number((after.avg_shortest_path - baseline.avg_shortest_path).toFixed(3))),
         stressMetricCard('Node bị tách', 0, after.fragmented_nodes, after.fragmented_nodes),
         stressMetricCard('Cầu nối mới', 0, scenario.new_bridges.length, scenario.new_bridges.length)
       ].join('');

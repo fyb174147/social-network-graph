@@ -67,7 +67,7 @@
         <article class="panel p-4" aria-labelledby="warnings-title"><h2 id="warnings-title" class="text-base font-bold text-slate-900">Trạng thái dữ liệu</h2><div id="passport-warnings" class="mt-3 space-y-2 text-sm text-slate-600"></div></article>
       </section>
 
-      <section class="grid gap-4 lg:grid-cols-3">
+      <section class="grid gap-4 lg:grid-cols-3 items-start">
         <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Position Evolution</h2><div id="passport-positions" class="mt-3 space-y-2 text-sm"></div></article>
         <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Organization History</h2><div id="passport-organizations" class="mt-3 space-y-2 text-sm"></div></article>
         <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Geographic Journey</h2><div id="passport-locations" class="mt-3 space-y-2 text-sm"></div></article>
@@ -121,7 +121,7 @@
       const fp = data.fingerprint || {};
       document.title = `${p.name || 'Hồ sơ'} · Political Career Passport`;
       document.getElementById('passport-name').textContent = p.name || 'Không rõ tên';
-      document.getElementById('passport-meta').textContent = [p.birth_year && `Sinh ${p.birth_year}`, p.hometown, p.party && `Vào Đảng ${p.party}`].filter(Boolean).join(' • ') || 'Chưa có thông tin tóm tắt';
+      document.getElementById('passport-meta').textContent = [p.birth_year && `Sinh ${p.birth_year}`, p.hometown, p.party && (String(p.party).trim().toLowerCase().startsWith('đảng') ? p.party : `Vào Đảng ${p.party}`)].filter(Boolean).join(' • ') || 'Chưa có thông tin tóm tắt';
       document.getElementById('open-graph').href = `/?focus=${encodeURIComponent(passportId)}`;
       document.getElementById('fp-pagerank').textContent = fp.pagerank ?? 'Chưa rõ';
       document.getElementById('fp-pagerank-rank').textContent = fp.pagerank_rank ? `Hạng #${fp.pagerank_rank}` : 'Chưa xếp hạng';

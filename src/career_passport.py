@@ -275,7 +275,7 @@ class CareerPassportBuilder:
         if ordered_positions:
             latest = max(
                 ordered_positions,
-                key=lambda item: (item.get("end_year") or item.get("start_year") or 0),
+                key=lambda item: (item.get("end_year") or item.get("start_year") or 0, item.get("start_year") or 0),
             )
             add("latest_position", f"Chức vụ gần nhất: {latest.get('name', 'Chưa rõ')}", self._position_as_event(latest))
 
