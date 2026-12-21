@@ -3,21 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Political Career Passport</title>
+  <title>Hồ sơ Sự nghiệp Chính trị</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Apply saved Light/Dark theme from main Web App BEFORE first paint (no flash!)
+    (function () {
+      const saved = localStorage.getItem('kg_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <style>
     :root { color-scheme: light; }
-    html, body { margin: 0; min-height: 100%; background: #f8fafc; color: #0f172a; font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    html.dark { color-scheme: dark; }
+    html, body { margin: 0; min-height: 100%; background: #f8fafc; color: #0f172a; font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background-color .2s ease, color .2s ease; }
+    html.dark, html.dark body { background: #0b1120; color: #e2e8f0; }
     body { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 22px 22px; }
+    html.dark body { background-image: radial-gradient(#1e293b 1px, transparent 1px); }
     .panel { background: rgba(255,255,255,.96); border: 1px solid #e2e8f0; border-radius: 1.25rem; box-shadow: 0 16px 34px -24px rgba(15,23,42,.35); }
+    html.dark .panel { background: rgba(15,23,42,.94); border-color: #1e293b; box-shadow: 0 18px 40px -24px rgba(0,0,0,.75); }
+    html.dark .text-slate-950, html.dark .text-slate-900 { color: #f8fafc !important; }
+    html.dark .text-slate-800, html.dark .text-slate-700 { color: #e2e8f0 !important; }
+    html.dark .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .border-slate-100, html.dark .border-slate-200 { border-color: #334155 !important; }
+    html.dark .hover\:bg-slate-50:hover { background-color: #1e293b !important; }
+    html.dark .hover\:bg-blue-50:hover { background-color: rgba(30,58,138,.35) !important; border-color: #3b82f6 !important; }
+    html.dark .bg-blue-50 { background-color: rgba(30,58,138,.35) !important; border-color: rgba(59,130,246,.4) !important; color: #93c5fd !important; }
+    html.dark .bg-amber-50 { background-color: rgba(120,53,15,.3) !important; border-color: rgba(245,158,11,.4) !important; color: #fde68a !important; }
+    html.dark .bg-rose-50 { background-color: rgba(136,19,55,.3) !important; border-color: rgba(244,63,94,.4) !important; color: #fda4af !important; }
+    html.dark .text-blue-700 { color: #60a5fa !important; }
+    html.dark .text-emerald-700 { color: #34d399 !important; }
+    html.dark .text-amber-700 { color: #fbbf24 !important; }
+    html.dark .text-violet-700 { color: #a78bfa !important; }
+    html.dark .bg-slate-900 { background-color: #2563eb !important; }
+    html.dark .bg-slate-900:hover { background-color: #1d4ed8 !important; }
     .timeline-scroll { scrollbar-color: #94a3b8 transparent; scrollbar-width: thin; }
-    .timeline-track { min-width: max-content; padding: 1.25rem 1rem 1rem; }
-    .timeline-track::before { content: ""; position: absolute; left: 1rem; right: 1rem; top: 3.25rem; height: 2px; background: #cbd5e1; }
-    .timeline-event { position: relative; width: 13rem; text-align: left; }
+    .timeline-track { min-width: max-content; padding: 1.25rem 1rem 1rem; align-items: flex-start; }
+    .timeline-track::before { content: ""; position: absolute; left: 1rem; right: 1rem; top: calc(1.25rem + .425rem - 1px); height: 2px; background: #cbd5e1; }
+    html.dark .timeline-track::before { background: #334155; }
+    .timeline-event { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; flex-shrink: 0; width: 13rem; text-align: left; }
     .timeline-dot { position: relative; z-index: 1; width: .85rem; height: .85rem; margin: 0 0 .75rem .25rem; border-radius: 999px; background: #2563eb; box-shadow: 0 0 0 4px #dbeafe; }
+    html.dark .timeline-dot { background: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.28); }
     .timeline-event.active .timeline-dot { background: #e11d48; box-shadow: 0 0 0 5px #ffe4e6; }
+    html.dark .timeline-event.active .timeline-dot { background: #fb7185; box-shadow: 0 0 0 5px rgba(244,63,94,.28); }
     .timeline-event.active .timeline-card { border-color: #fda4af; background: #fff1f2; }
-    .timeline-card { min-height: 5rem; border: 1px solid #e2e8f0; border-radius: .9rem; padding: .7rem; background: white; transition: border-color .18s ease, transform .18s ease, background-color .18s ease; }
+    html.dark .timeline-event.active .timeline-card { border-color: #fb7185; background: rgba(136,19,55,.32); }
+    .timeline-card { width: 100%; min-height: 5rem; border: 1px solid #e2e8f0; border-radius: .9rem; padding: .7rem; background: white; transition: border-color .18s ease, transform .18s ease, background-color .18s ease; }
+    html.dark .timeline-card { background: #0f172a; border-color: #334155; }
     .timeline-event:hover .timeline-card, .timeline-event:focus-within .timeline-card { border-color: #93c5fd; transform: translateY(-2px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
   </style>
@@ -27,18 +62,21 @@
     <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <a href="/" class="text-xs font-semibold text-blue-700 hover:text-blue-900">← Mở đồ thị chính</a>
-        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[.16em] text-slate-500">Political Career Passport</p>
+        <p class="mt-3 text-[11px] font-semibold uppercase tracking-[.16em] text-slate-500">Hồ sơ Sự nghiệp Chính trị</p>
         <h1 id="passport-name" class="mt-1 text-3xl font-bold tracking-tight text-slate-950">Đang tải hồ sơ...</h1>
         <p id="passport-meta" class="mt-1 text-sm text-slate-500">Dữ liệu đang được tải từ đồ thị và nguồn đã trích xuất.</p>
       </div>
-      <a id="open-graph" href="/" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Mở trong đồ thị</a>
+      <div class="flex items-center gap-2">
+        <button id="passport-theme-btn" type="button" onclick="togglePassportTheme()" class="panel px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Sáng / Tối</button>
+        <a id="open-graph" href="/" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Mở trong đồ thị</a>
+      </div>
     </header>
 
     <div id="passport-error" class="hidden panel border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert"></div>
-    <div id="passport-loading" class="panel p-5 text-sm text-slate-500">Đang tải Political Career Passport...</div>
+    <div id="passport-loading" class="panel p-5 text-sm text-slate-500">Đang tải Hồ sơ Sự nghiệp Chính trị...</div>
 
     <div id="passport-content" class="hidden space-y-4">
-      <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Network Fingerprint">
+      <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Dấu vân tay Mạng lưới">
         <div class="panel p-3"><div class="p-1"><div class="text-[11px] font-semibold text-slate-500">PageRank</div><div id="fp-pagerank" class="mt-1 text-xl font-bold text-emerald-700">Chưa rõ</div><div id="fp-pagerank-rank" class="text-[11px] text-slate-500">Chưa rõ</div></div></div>
         <div class="panel p-3"><div class="p-1"><div class="text-[11px] font-semibold text-slate-500">Betweenness</div><div id="fp-betweenness" class="mt-1 text-xl font-bold text-amber-700">Chưa rõ</div><div id="fp-betweenness-rank" class="text-[11px] text-slate-500">Chưa rõ</div></div></div>
         <div class="panel p-3"><div class="p-1"><div class="text-[11px] font-semibold text-slate-500">Degree</div><div id="fp-degree" class="mt-1 text-xl font-bold text-blue-700">Chưa rõ</div><div id="fp-degree-rank" class="text-[11px] text-slate-500">Chưa rõ</div></div></div>
@@ -47,10 +85,10 @@
 
       <section class="panel overflow-hidden p-1.5" aria-labelledby="journey-title">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
-          <div><h2 id="journey-title" class="text-base font-bold text-slate-900">Career Journey</h2><p class="text-xs text-slate-500">Chọn một mốc để đọc chứng cứ và xem quan hệ liên quan.</p></div>
+          <div><h2 id="journey-title" class="text-base font-bold text-slate-900">Hành trình Sự nghiệp</h2><p class="text-xs text-slate-500">Chọn một mốc để đọc chứng cứ và xem quan hệ liên quan.</p></div>
           <div class="flex items-center gap-1.5">
             <button id="passport-prev" type="button" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Trước</button>
-            <button id="passport-play" type="button" class="rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">Phát timeline</button>
+            <button id="passport-play" type="button" class="rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">Phát dòng thời gian</button>
             <button id="passport-next" type="button" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Sau</button>
           </div>
         </div>
@@ -60,7 +98,7 @@
       <section class="grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
         <article class="panel p-4" aria-labelledby="event-title">
           <div class="flex items-center justify-between gap-3"><h2 id="event-title" class="text-base font-bold text-slate-900">Mốc đang chọn</h2><span id="event-year" class="rounded-full bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700">Chưa rõ</span></div>
-          <p id="event-detail" class="mt-2 text-sm text-slate-600">Chọn một mốc trên Career Journey.</p>
+          <p id="event-detail" class="mt-2 text-sm text-slate-600">Chọn một mốc trên Hành trình Sự nghiệp.</p>
           <div class="mt-4 border-t border-slate-200 pt-3"><div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Dữ liệu nguồn</div><p id="event-evidence" class="mt-1 text-sm leading-6 text-slate-700">Chưa có chứng cứ được chọn.</p><a id="event-source" class="mt-2 inline-block text-xs font-semibold text-blue-700 hover:text-blue-900" href="#" target="_blank" rel="noopener noreferrer">Mở nguồn</a></div>
           <div class="mt-4 flex flex-wrap gap-2"><a id="event-focus" href="/" class="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700">Mở nhân vật trong đồ thị</a></div>
         </article>
@@ -68,14 +106,14 @@
       </section>
 
       <section class="grid gap-4 lg:grid-cols-3 items-start">
-        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Position Evolution</h2><div id="passport-positions" class="mt-3 space-y-2 text-sm"></div></article>
-        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Organization History</h2><div id="passport-organizations" class="mt-3 space-y-2 text-sm"></div></article>
-        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Geographic Journey</h2><div id="passport-locations" class="mt-3 space-y-2 text-sm"></div></article>
+        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Quá trình Chức vụ</h2><div id="passport-positions" class="mt-3 space-y-2 text-sm"></div></article>
+        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Lịch sử Cơ quan</h2><div id="passport-organizations" class="mt-3 space-y-2 text-sm"></div></article>
+        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Hành trình Địa lý</h2><div id="passport-locations" class="mt-3 space-y-2 text-sm"></div></article>
       </section>
 
-      <section class="grid gap-4 lg:grid-cols-[.9fr_1.1fr]">
-        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Career Milestones</h2><div id="passport-milestones" class="mt-3 space-y-2 text-sm"></div></article>
-        <article class="panel p-4"><div class="flex items-center justify-between gap-3"><h2 class="text-base font-bold text-slate-900">Related People</h2><span class="text-[11px] text-slate-500">Tối đa hai bước kết nối</span></div><div id="passport-related" class="mt-3 grid gap-2 sm:grid-cols-2"></div></article>
+      <section class="grid gap-4 lg:grid-cols-[.9fr_1.1fr] items-start">
+        <article class="panel p-4"><h2 class="text-base font-bold text-slate-900">Cột mốc Sự nghiệp</h2><div id="passport-milestones" class="mt-3 space-y-2 text-sm"></div></article>
+        <article class="panel p-4"><div class="flex items-center justify-between gap-3"><h2 class="text-base font-bold text-slate-900">Nhân vật Liên quan</h2><span class="text-[11px] text-slate-500">Tối đa hai bước kết nối</span></div><div id="passport-related" class="mt-3 grid gap-2 sm:grid-cols-2"></div></article>
       </section>
     </div>
   </main>
@@ -85,6 +123,23 @@
     let passportData = null;
     let selectedEventIndex = 0;
     let passportTimer = null;
+
+    function syncPassportThemeBtn() {
+      const btn = document.getElementById('passport-theme-btn');
+      if (btn) btn.textContent = document.documentElement.classList.contains('dark') ? '☀ Sáng' : '☾ Tối';
+    }
+    function togglePassportTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('kg_theme', isDark ? 'dark' : 'light');
+      syncPassportThemeBtn();
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kg_theme') {
+        document.documentElement.classList.toggle('dark', e.newValue === 'dark');
+        syncPassportThemeBtn();
+      }
+    });
+    syncPassportThemeBtn();
 
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
@@ -96,11 +151,19 @@
       box.classList.remove('hidden');
     }
     function emptyState(message) { return `<div class="rounded-lg border border-dashed border-slate-200 px-3 py-2 text-slate-400">${escapeHtml(message)}</div>`; }
-    function selectEvent(index) {
+    function selectEvent(index, shouldScroll = true) {
       const events = passportData?.career_journey || [];
       if (!events.length) return;
       selectedEventIndex = Math.max(0, Math.min(events.length - 1, index));
-      document.querySelectorAll('.timeline-event').forEach((el, i) => el.classList.toggle('active', i === selectedEventIndex));
+      const nodes = document.querySelectorAll('.timeline-event');
+      nodes.forEach((el, i) => el.classList.toggle('active', i === selectedEventIndex));
+      const activeEl = nodes[selectedEventIndex];
+      const container = document.getElementById('passport-timeline');
+      if (shouldScroll && activeEl && container) {
+        const targetLeft = activeEl.offsetLeft - (container.clientWidth - activeEl.offsetWidth) / 2;
+        const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+        container.scrollTo({ left: Math.max(0, Math.min(maxScroll, targetLeft)), behavior: 'smooth' });
+      }
       const event = events[selectedEventIndex];
       document.getElementById('event-title').textContent = event.label || 'Mốc đang chọn';
       document.getElementById('event-year').textContent = event.start_year || 'Chưa rõ thời gian';
@@ -119,7 +182,7 @@
       passportData = data;
       const p = data.profile || {};
       const fp = data.fingerprint || {};
-      document.title = `${p.name || 'Hồ sơ'} · Political Career Passport`;
+      document.title = `${p.name || 'Hồ sơ'} · Hồ sơ Sự nghiệp Chính trị`;
       document.getElementById('passport-name').textContent = p.name || 'Không rõ tên';
       document.getElementById('passport-meta').textContent = [p.birth_year && `Sinh ${p.birth_year}`, p.hometown, p.party && (String(p.party).trim().toLowerCase().startsWith('đảng') ? p.party : `Vào Đảng ${p.party}`)].filter(Boolean).join(' • ') || 'Chưa có thông tin tóm tắt';
       document.getElementById('open-graph').href = `/?focus=${encodeURIComponent(passportId)}`;
@@ -133,7 +196,7 @@
       document.getElementById('fp-community-size').textContent = `${fp.community_size || 0} thành viên`;
 
       const events = data.career_journey || [];
-      document.getElementById('passport-timeline').innerHTML = events.length ? `<div class="timeline-track relative flex gap-4">${events.map((event, index) => `<button type="button" class="timeline-event group" onclick="selectEvent(${index})"><div class="timeline-dot"></div><div class="timeline-card"><div class="text-[11px] font-bold text-blue-700">${escapeHtml(event.start_year || 'Chưa rõ')}</div><div class="mt-1 text-sm font-semibold leading-5 text-slate-900">${escapeHtml(event.label)}</div><div class="mt-1 line-clamp-2 text-[11px] leading-4 text-slate-500">${escapeHtml(event.detail || '')}</div></div></button>`).join('')}</div>` : emptyState('Chưa có sự kiện nghề nghiệp được trích xuất.');
+      document.getElementById('passport-timeline').innerHTML = events.length ? `<div class="timeline-track relative flex items-start gap-4">${events.map((event, index) => `<button type="button" class="timeline-event group" onclick="selectEvent(${index})"><div class="timeline-dot"></div><div class="timeline-card"><div class="text-[11px] font-bold text-blue-700">${escapeHtml(event.start_year || 'Chưa rõ')}</div><div class="mt-1 text-sm font-semibold leading-5 text-slate-900">${escapeHtml(event.label)}</div><div class="mt-1 line-clamp-2 text-[11px] leading-4 text-slate-500">${escapeHtml(event.detail || '')}</div></div></button>`).join('')}</div>` : emptyState('Chưa có sự kiện nghề nghiệp được trích xuất.');
 
       renderList('passport-positions', data.positions, item => `<div class="rounded-lg border border-slate-200 p-2"><div class="font-semibold text-slate-800">${escapeHtml(item.name)}</div><div class="mt-1 text-[11px] text-slate-500">${item.start_year || '?'} – ${item.end_year || 'nay'}</div></div>`, 'Chưa có chức vụ được trích xuất.');
       renderList('passport-organizations', data.organizations, item => `<div class="rounded-lg border border-slate-200 p-2"><div class="font-semibold text-slate-800">${escapeHtml(item.name)}</div><div class="mt-1 text-[11px] text-slate-500">${escapeHtml(item.role || 'Không rõ vai trò')} • ${item.is_central ? 'Trung ương' : 'Địa phương'}</div></div>`, 'Chưa có tổ chức được trích xuất.');
@@ -143,16 +206,16 @@
       renderList('passport-warnings', data.warnings, item => `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800">${escapeHtml(item.message)}</div>`, 'Dữ liệu không có cảnh báo trong các phần đã trích xuất.');
       document.getElementById('passport-loading').classList.add('hidden');
       document.getElementById('passport-content').classList.remove('hidden');
-      if (events.length) selectEvent(0);
+      if (events.length) selectEvent(0, false);
     }
     function playTimeline() {
       const events = passportData?.career_journey || [];
       if (!events.length) return;
-      if (passportTimer) { clearInterval(passportTimer); passportTimer = null; document.getElementById('passport-play').textContent = 'Phát timeline'; return; }
-      document.getElementById('passport-play').textContent = 'Dừng timeline';
+      if (passportTimer) { clearInterval(passportTimer); passportTimer = null; document.getElementById('passport-play').textContent = 'Phát dòng thời gian'; return; }
+      document.getElementById('passport-play').textContent = 'Dừng dòng thời gian';
       passportTimer = setInterval(() => {
         const next = selectedEventIndex + 1;
-        if (next >= events.length) { clearInterval(passportTimer); passportTimer = null; document.getElementById('passport-play').textContent = 'Phát timeline'; return; }
+        if (next >= events.length) { clearInterval(passportTimer); passportTimer = null; document.getElementById('passport-play').textContent = 'Phát dòng thời gian'; return; }
         selectEvent(next);
       }, 1200);
     }

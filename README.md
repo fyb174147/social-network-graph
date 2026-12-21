@@ -23,13 +23,15 @@ Hệ thống xây dựng **Đồ thị tri thức (Knowledge Graph)**, **Phân t
 5. **Động cơ phân tích (`src/graph_analyzer.py`, `src/graph_engine.py`):**
    - **SNA tĩnh:** Degree, PageRank, Betweenness, Small-World ($\sigma = 43.37$), 8 cộng đồng **Clauset–Newman–Moore** và dòng chảy luân chuyển cán bộ.
    - **Cỗ máy Thời gian & Mô phỏng Rút nút (1975–2026):** Thang phân cấp **`T1–T6`**, công thức quyền lực bão hòa $P(u,t) = B + D + U$ (hàm $\tanh$, ngưỡng gắn kết $A(u,v) \ge 0.45$), phát hiện đảo hạng (`T4` vượt `T5`), so sánh chuyển giao 2 mốc năm và đo tác động rút nút (`Liên thông`, `LCC`, `L`, `ΔL`).
-   - **Chatbot lai 3 tầng:**
-     - *Tầng 0:* 6 lệnh nhanh (`/focus`, `/path`, `/compare`, `/timeline`, `/diff`, `/global`) & **UI Glossary** (hiểu cả text copy nhiều dòng từ giao diện).
-     - *Tầng 1:* **SLM 7-Tool Router** (chọn JSON có cấu trúc, gọi nối tiếp tối đa 2 bước): `get_power_ranking`, `get_person_power`, `compare_years`, `simulate_removal`, `compare_group`, `find_path`, `portrait_and_relations`.
-     - *Tầng 2:* **Agentic GraphRAG Global + Neo4j Cypher** (giải đại từ nhiều lượt, sinh đồ thị con bằng chứng).
-6. **Web App tương tác (`app.py`, `templates/index.html` — Flask + Cytoscape.js):**
-   - **5 chế độ khám phá** trong menu `[≡]`: *Toàn cảnh*, *Focus (1–2 hop)*, *Liên kết & So sánh (N người)*, *Thời gian & Rút nút (1975–2026)* và *Suy luận GraphRAG*.
-   - Quy ước thị giác thống nhất (**Màu = Cụm cộng đồng C1–C8**, **Kích cỡ = Độ quan trọng / Quyền lực**), 4 bố cục (*Gom cụm*, *Đồng tâm*, *Giãn thưa*, *Vòng tròn*), **Dark/Light mode**, hướng dẫn **Spotlight `[?]`** (SVG `<mask>`) và bố cục **Responsive `≥ 1024px`**.
+    - **Chatbot lai 3 tầng (kèm `system` policy kiểm soát năng lực/giới hạn):**
+      - *Tầng 0:* 6 lệnh nhanh (`/focus`, `/path`, `/compare`, `/timeline`, `/diff`, `/global`) & **UI Glossary** (hiểu cả text copy nhiều dòng từ giao diện).
+      - *Tầng 1:* **SLM 7-Tool Router** (chọn JSON có cấu trúc, gọi nối tiếp tối đa 2 bước): `get_power_ranking`, `get_person_power`, `compare_years`, `simulate_removal`, `compare_group`, `find_path`, `portrait_and_relations`.
+      - *Tầng 2:* **Agentic GraphRAG Global + Neo4j Cypher** (giải đại từ nhiều lượt, sinh đồ thị con bằng chứng).
+      - Hỗ trợ render **bảng Markdown (GFM)** trực tiếp trong giao diện chat và chặn bịa đặt/dự đoán ngoài dữ liệu đồ thị.
+6. **Web App tương tác (`app.py`, `templates/index.html`, `templates/passport.html` — Flask + Cytoscape.js):**
+   - **6 chế độ khám phá** trong menu `[≡]`: *Toàn cảnh*, *Focus (1–2 hop)*, *Liên kết & So sánh (N người)*, *Thời gian & Rút nút (1975–2026)*, *Kiểm thử Độ bền Mạng*, và *Suy luận GraphRAG*.
+   - **Hồ sơ Sự nghiệp Chính trị (`/passport/<pol_id>`):** Dòng thời gian căn hàng tự động & cuộn ngang mượt khi phát, đồng bộ Sáng/Tối với app chính.
+   - Quy ước thị giác thống nhất (**Màu = Cụm cộng đồng C1–C8**, **Kích cỡ = Độ quan trọng / Quyền lực**), 4 bố cục (*Gom cụm*, *Đồng tâm*, *Giãn thưa*, *Vòng tròn*), **Dark/Light mode**, thanh công cụ tự căn giữa màn hình (tránh chồng lấn bảng thông tin), hướng dẫn **Spotlight `[?]`** (SVG `<mask>`) và giới hạn màn hình tối thiểu **`≥ 1280×720px`**.
 
 ---
 
@@ -72,9 +74,13 @@ social-network-graph/
 │   ├── llm_graph_builder.py   # Dựng đồ thị tích hợp chuẩn hóa SLM & chống trùng cạnh
 │   ├── neo4j_loader.py        # Xuất Cypher, GraphML, CSV, Web JSON
 │   ├── graph_analyzer.py      # Tính chỉ số SNA, Small-World, cộng đồng CNM & sinh biểu đồ
-│   └── graph_engine.py        # Engine thời gian thực: SNA, Timeline/Removal (1975–2026), UI Glossary & 7-Tool Router
+│   ├── career_passport.py     # Trích xuất Hồ sơ Sự nghiệp Chính trị & chứng cứ nguồn
+│   └── graph_engine.py        # Engine thời gian thực: SNA, Timeline/Removal, Stress Lab, Policy Guardrail & 7-Tool Router
 ├── templates/
-│   └── index.html             # Web App Cytoscape.js (5 chế độ, Dark/Light, Spotlight [?], Responsive ≥ 1024px)
+│   ├── index.html             # Web App Cytoscape.js (6 chế độ, bảng Markdown, Dark/Light, Spotlight [?], ≥ 1280×720px)
+│   └── passport.html          # Trang Hồ sơ Sự nghiệp Chính trị (đồng bộ Light/Dark, dòng thời gian tự cuộn)
+├── tests/
+│   └── test_passport_and_stress.py  # Kiểm thử Career Passport & Network Stress Lab
 └── data/                      # Dữ liệu raw, processed & export (nodes.csv, edges.csv, network_stats.json...)
 ```
 
@@ -105,25 +111,30 @@ python app.py
 
 ---
 
-## 6. Career Passport và Network Stress Lab
+## 6. Hồ sơ Sự nghiệp Chính trị & Kiểm thử Độ bền Mạng
 
-### Political Career Passport
+### Hồ sơ Sự nghiệp Chính trị (Political Career Passport)
 
-Mở `http://127.0.0.1:5000/passport/<pol_id>` để xem hồ sơ nghề nghiệp của một chính khách. Passport lấy dữ liệu từ đồ thị hiện tại và hiển thị Career Journey, Position Evolution, Organization History, Geographic Journey, Career Milestones, Network Fingerprint, Related People và nguồn chứng cứ.
+Mở `http://127.0.0.1:5000/passport/<pol_id>` (hoặc bấm nút **Hồ sơ** trong khung **THÔNG TIN NODE**) để xem hồ sơ nghề nghiệp toàn cảnh của một chính khách. Trang tự động đồng bộ chế độ **Sáng / Tối** với app chính và hiển thị hoàn toàn bằng tiếng Việt:
+- **Dấu vân tay Mạng lưới** (PageRank, Betweenness, Degree, Cụm cộng đồng).
+- **Hành trình Sự nghiệp** dạng dòng thời gian ngang (căn bằng mép trên cho mọi độ dài tiêu đề, tự cuộn ngang mượt khi bấm **Phát dòng thời gian** hoặc **Trước / Sau**).
+- **Quá trình Chức vụ**, **Lịch sử Cơ quan**, **Hành trình Địa lý**, **Cột mốc Sự nghiệp**, **Nhân vật Liên quan** (tối đa 2 bước) và **Dữ liệu nguồn**.
 
 API: `GET /api/passport/<pol_id>?hops=2&max_related=50`
 
-Passport giữ các mốc thiếu thời gian hoặc chứng cứ ở trạng thái chưa xác định. App không dùng LLM để tạo milestone mới và không biến suy luận thành sự kiện đã xác nhận.
+Passport giữ các mốc thiếu thời gian hoặc chứng cứ ở trạng thái chưa xác định. Hệ thống không dùng LLM để tạo mốc mới và không biến suy luận thành sự kiện đã xác nhận.
 
-### Network Stress Lab
+### Kiểm thử Độ bền Mạng (Network Stress Lab)
 
-Chọn `Network Stress Lab` trong menu đồ thị để mô phỏng loại bỏ node trên politician graph projection. Kết quả chỉ mô tả cấu trúc toán học của đồ thị.
+Chọn **`Kiểm thử Độ bền Mạng`** trong menu `[≡]` để mô phỏng loại bỏ nút trên đồ thị chiếu chính khách. Kết quả chỉ mô tả cấu trúc toán học của đồ thị (không dự báo quyền lực hay tác động chính trị ngoài đời thực).
 
 Các chiến lược gồm:
 
-- `selected`: loại bỏ một node hoặc một nhóm node.
-- `random`: loại bỏ một tỷ lệ node có seed.
-- `betweenness`: loại bỏ top `N` node theo Betweenness Centrality.
+- `selected`: **Một nút đang chọn** hoặc **Một nhóm nút** (có ô tìm kiếm gợi ý tự động `/api/search` và ô **Nhóm kiểm thử** nổi riêng bên cạnh).
+- `random`: **Ngẫu nhiên theo tỷ lệ** kèm tùy chọn `Seed` để tái lập kết quả.
+- `betweenness`: **Top Cầu nối (Betweenness)** — loại bỏ top `N` nút trung gian.
+
+Đồ thị kết quả sử dụng layout `preset` + gom cụm cộng đồng giúp vẽ mượt phía client, hiển thị 3 thẻ kết quả (**Trước & Sau khi rút**, **So sánh chiến lược**, **Cầu nối mới**) và tích hợp đầy đủ hướng dẫn trong overlay **`[?]`**.
 
 Request mới:
 

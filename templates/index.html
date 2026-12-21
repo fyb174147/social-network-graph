@@ -57,6 +57,17 @@
     .md-body ul { list-style-type: disc; padding-left: 16px; margin: 4px 0 6px; }
     .md-body ol { list-style-type: decimal; padding-left: 16px; margin: 4px 0 6px; }
     .md-body li { margin-bottom: 3px; }
+    .md-table-wrap { width: 100%; overflow-x: auto; margin: 6px 0 8px; border: 1px solid #cbd5e1; border-radius: 0.65rem; }
+    html.dark .md-table-wrap { border-color: #334155; }
+    .md-body table { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.35; }
+    .md-body th, .md-body td { padding: 5px 7px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .md-body th:last-child, .md-body td:last-child { border-right: none; }
+    .md-body tr:last-child td { border-bottom: none; }
+    .md-body thead th { background: #f1f5f9; color: #0f172a; font-weight: 700; white-space: nowrap; }
+    .md-body tbody tr:nth-child(even) { background: rgba(241, 245, 249, 0.65); }
+    html.dark .md-body th, html.dark .md-body td { border-color: #334155; }
+    html.dark .md-body thead th { background: #1e293b; color: #f8fafc; }
+    html.dark .md-body tbody tr:nth-child(even) { background: rgba(30, 41, 59, 0.55); }
     @keyframes dotPulse { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
     .typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #64748b; animation: dotPulse 1.2s infinite ease-in-out; }
     .typing-dot:nth-child(2) { animation-delay: 0.2s; }
@@ -208,7 +219,7 @@
     .guide-sketch-card .guide-desc {
       white-space: pre-line;
     }
-    /* ================= SMALL-SCREEN BLOCKING OVERLAY (<1024px) ================= */
+    /* ================= SMALL-SCREEN BLOCKING OVERLAY (<1280x720) ================= */
     #screen-too-small-overlay {
       display: none;
       background: rgba(248, 250, 252, 0.96);
@@ -216,23 +227,13 @@
     html.dark #screen-too-small-overlay {
       background: rgba(6, 10, 20, 0.97);
     }
-    @media (max-width: 1023px) {
+    @media (max-width: 1279px), (max-height: 719px) {
       #screen-too-small-overlay {
         display: flex;
       }
       body {
         overflow: hidden !important;
       }
-    }
-    /* Responsive intermediate sizing (1024px - 1279px) */
-    @media (min-width: 1024px) and (max-width: 1279px) {
-      #workspace-left { width: 268px !important; }
-      #workspace-topbar { gap: 4px !important; }
-      #workspace-topbar > button { padding-left: 8px !important; padding-right: 8px !important; font-size: 11px !important; height: 34px !important; }
-      #workspace-topbar #btn-menu, #workspace-topbar #btn-guide { width: 34px !important; padding: 0 !important; }
-      #right-panel { width: 340px !important; }
-      #mode-info-panel { width: 330px !important; }
-      #canvas-toolbar { font-size: 11px !important; padding: 5px 10px !important; gap: 4px !important; }
     }
     /* When horizontal space is tight, stack #selection-side-panel neatly below #left-menu */
     #selection-side-panel.stacked-below {
@@ -348,7 +349,7 @@
         <button id="mode-focus" onclick="selectModeFromMenu('focus')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn active">Focus (1–2 hop)</button>
         <button id="mode-group" onclick="selectModeFromMenu('group')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Liên kết &amp; So sánh</button>
         <button id="mode-timeline" onclick="selectModeFromMenu('timeline')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Thời gian &amp; Rút nút</button>
-        <button id="mode-stress" onclick="selectModeFromMenu('stress')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Network Stress Lab</button>
+        <button id="mode-stress" onclick="selectModeFromMenu('stress')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Kiểm thử Độ bền Mạng</button>
         <button id="mode-ai" onclick="selectModeFromMenu('ai')" class="w-full text-left px-3 py-1.5 rounded-xl seg-btn">Suy luận GraphRAG</button>
       </div>
     </div>
@@ -559,14 +560,20 @@
         </div>
         <label class="block text-[10px] font-semibold text-slate-500">Chiến lược</label>
         <select id="stress-strategy" onchange="onStressStrategyChange()" class="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none">
-          <option value="selected">Một node đang chọn</option>
-          <option value="group">Một nhóm node</option>
-          <option value="random">Random theo tỷ lệ</option>
-          <option value="betweenness">Top Betweenness</option>
+          <option value="selected">Một nút đang chọn</option>
+          <option value="group">Một nhóm nút</option>
+          <option value="random">Ngẫu nhiên theo tỷ lệ</option>
+          <option value="betweenness">Top Cầu nối (Betweenness)</option>
         </select>
-        <div id="stress-selected-note" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] text-slate-600">Chọn một node trên đồ thị trước khi chạy.</div>
+        <div id="stress-selected-note" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] text-slate-600">Chọn một nút trên đồ thị trước khi chạy.</div>
         <div id="stress-group-input" class="hidden space-y-1.5">
-          <input id="stress-group-ids" type="text" placeholder="ID node, cách nhau bằng dấu phẩy" class="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-[11px] focus:outline-none" />
+          <div class="relative">
+            <input id="stress-group-search" type="text" placeholder="Tìm tên chính khách để thêm..."
+                   oninput="onStressGroupSearch(this.value)"
+                   class="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-[11px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <div id="stress-group-dd" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-44 overflow-y-auto thin-scroll"></div>
+          </div>
+          <input id="stress-group-ids" type="hidden" value="" />
         </div>
         <div id="stress-random-input" class="hidden grid grid-cols-2 gap-1.5">
           <label class="text-[10px] text-slate-500">Tỷ lệ %<input id="stress-percentage" type="number" min="1" max="25" value="10" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1.5 text-xs" /></label>
@@ -600,6 +607,13 @@
         </div>
         <div id="tl-removed-chips" class="flex flex-col gap-1 text-[10px]"></div>
         <button onclick="drawTimelineGraph()" class="w-full py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold transition">Mô phỏng</button>
+      </div>
+      <div id="sel-stress-wrap" class="hidden space-y-1.5">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <span class="text-[11px] font-bold text-amber-600">Nhóm kiểm thử <span id="stress-sel-count" class="text-[10px] font-semibold text-slate-400">(0)</span></span>
+          <button onclick="clearStressGroupMembers()" class="text-[10px] text-slate-400 hover:text-rose-500 underline">Xóa hết</button>
+        </div>
+        <div id="stress-group-chips" class="flex flex-col gap-1 text-[10px]"></div>
       </div>
     </div>
 
@@ -730,7 +744,7 @@
       <!-- 0C. Network Stress Lab results -->
       <div id="stress-right-cards" class="hidden flex flex-col gap-2.5">
         <div class="glass-panel rounded-2xl border border-amber-200 p-3 pointer-events-auto select-text">
-          <div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-amber-700">Before vs After</div><span id="stress-result-label" class="text-[10px] text-slate-400"></span></div>
+          <div class="flex items-center justify-between gap-2"><div class="text-xs font-bold text-amber-700">Trước &amp; Sau khi rút</div><span id="stress-result-label" class="text-[10px] text-slate-400"></span></div>
           <div id="stress-kpis" class="mt-2 grid grid-cols-2 gap-1.5 text-[10px]"></div>
         </div>
         <div class="glass-panel rounded-2xl p-3 pointer-events-auto select-text">
@@ -776,38 +790,42 @@
         </div>
         <div id="p-timeline-power-box" class="hidden mt-2 p-2 rounded-xl bg-blue-50/70 border border-blue-200 text-xs flex items-center justify-between gap-2"></div>
         <div id="p-terms" class="mt-2 flex flex-wrap gap-1"></div>
-        <!-- Clean Action Bar below node info (right above PageRank/Betweenness cards) -->
-        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-          <a id="btn-wiki-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang Wikipedia gốc của chính trị gia"
-             class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold flex items-center gap-1 transition">
-            <span>Wiki</span>
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
-            </svg>
-          </a>
-          <a id="btn-passport" href="#" title="Mở Political Career Passport"
-             class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition">
-            Passport
-          </a>
-          <button id="btn-portrait-tl-cmp" onclick="togglePortraitTlCmpNode()" title="Thêm/bỏ khỏi So sánh quyền lực cùng năm"
-                  class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition">
-            + SS
-          </button>
-          <button id="btn-portrait-add-grp" onclick="addCurrentNodeToGroup()" title="Thêm nhân vật này vào Liên kết &amp; So sánh"
-                  class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition">
-            + So sánh
-          </button>
-          <button id="btn-portrait-remove" onclick="togglePortraitRemoveNode()" title="Rút / Thêm lại nút này trong chế độ Thời gian"
-                  class="hidden px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm transition">
-            Rút nút
-          </button>
-          <button onclick="focusCurrentNode()" title="Chuyển đồ thị sang Focus vào nhân vật này"
-                  class="ml-auto px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-sm flex items-center gap-1 transition">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
-            </svg>
-            <span>Focus Node</span>
-          </button>
+        <!-- Clean 2-row Action Bar below node info (balanced in every mode) -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center gap-1.5">
+            <a id="btn-wiki-link" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang Wikipedia gốc của chính trị gia"
+               class="flex-1 h-7 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-semibold flex items-center justify-center gap-1 whitespace-nowrap transition">
+              <span>Wiki</span>
+              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-5"/>
+              </svg>
+            </a>
+            <a id="btn-passport" href="#" title="Mở Hồ sơ Sự nghiệp Chính trị"
+               class="flex-1 h-7 px-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold flex items-center justify-center whitespace-nowrap transition">
+              Hồ sơ
+            </a>
+            <button onclick="focusCurrentNode()" title="Chuyển đồ thị sang Focus vào nhân vật này"
+                    class="flex-[1.25] h-7 px-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-sm flex items-center justify-center gap-1 whitespace-nowrap transition">
+              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+              </svg>
+              <span>Focus Node</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-portrait-tl-cmp" onclick="togglePortraitTlCmpNode()" title="Thêm/bỏ khỏi So sánh quyền lực cùng năm đang xem"
+                    class="hidden flex-1 h-7 px-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold whitespace-nowrap transition">
+              + So sánh năm
+            </button>
+            <button id="btn-portrait-add-grp" onclick="addCurrentNodeToGroup()" title="Thêm nhân vật này vào chế độ Liên kết &amp; So sánh nhóm"
+                    class="flex-1 h-7 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold whitespace-nowrap transition">
+              + So sánh nhóm
+            </button>
+            <button id="btn-portrait-remove" onclick="togglePortraitRemoveNode()" title="Rút / Thêm lại nút này trong chế độ Thời gian"
+                    class="hidden h-7 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm whitespace-nowrap transition">
+              Rút nút
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1176,7 +1194,7 @@
         selPanel.classList.toggle('stacked-below', freeBetween < 245);
       }
 
-      // 3) Center #canvas-toolbar inside the open area & lift #search-input so they never collide
+      // 3) Keep #canvas-toolbar centered on the screen unless it would overlap left/right panels
       if (toolbar) {
         const rightOpenAny = (rp && !rp.classList.contains('hidden')) || (mp && !mp.classList.contains('hidden'));
         const rightOccupied = rightOpenAny
@@ -1187,18 +1205,34 @@
         const wsLeftRight = areaLeft + (wsLeft ? (wsLeft.offsetWidth || 325) : 325) + 12;
         const gapAfterLeft = areaRight - wsLeftRight;
 
-        if (gapAfterLeft >= 560) {
-          // Plenty of room between left-menu and right panels -> same bottom row!
+        // Measure toolbar's natural width so we only shift it when screen-center actually collides
+        const tbWidth = Math.min(Math.max(toolbar.scrollWidth || 0, toolbar.offsetWidth || 0, 320), vw - 24);
+        const screenCenter = vw / 2;
+        const centeredLeft = screenCenter - tbWidth / 2;
+        const centeredRight = screenCenter + tbWidth / 2;
+        const leftBound = (wsBottomLeft && !wsBottomLeft.classList.contains('hidden')) ? wsLeftRight : (aiW + 12);
+        const rightBound = rightOpenAny ? areaRight : (vw - 12);
+        const fitsScreenCenter = (centeredLeft >= leftBound && centeredRight <= rightBound);
+
+        if (fitsScreenCenter) {
+          toolbar.style.left = `${Math.round(screenCenter)}px`;
+          toolbar.style.transform = 'translateX(-50%)';
+          toolbar.style.maxWidth = `${Math.round(Math.min(vw - 24, rightBound - leftBound))}px`;
+          if (wsBottomLeft) wsBottomLeft.style.paddingBottom = '0px';
+        } else if (gapAfterLeft >= 560) {
+          // Collision at exact center, but plenty of room between left-menu and right panels -> center in gap
           toolbar.style.left = `${Math.round((wsLeftRight + areaRight) / 2)}px`;
+          toolbar.style.transform = 'translateX(-50%)';
           toolbar.style.maxWidth = `${Math.max(300, Math.round(gapAfterLeft - 8))}px`;
           if (wsBottomLeft) wsBottomLeft.style.paddingBottom = '0px';
         } else {
-          // Tight width -> center toolbar across open non-sidebar space and lift #search-input above it
-          const barLeft = aiW + 12;
+          // Tight width -> align toolbar left edge strictly with #workspace-left (#reasoning-card & #search-input)
+          const barLeft = aiW + 16;
           const barRight = vw - (rightOpenAny ? rightOccupied : 12);
           const span = Math.max(260, barRight - barLeft);
-          toolbar.style.left = `${Math.round(barLeft + span / 2)}px`;
-          toolbar.style.maxWidth = `${Math.round(span - 8)}px`;
+          toolbar.style.left = `${barLeft}px`;
+          toolbar.style.transform = 'none';
+          toolbar.style.maxWidth = `${Math.round(span)}px`;
           if (wsBottomLeft) wsBottomLeft.style.paddingBottom = '50px';
         }
       }
@@ -1284,7 +1318,7 @@
         focus: 'Focus',
         group: 'Liên kết & So sánh',
         timeline: 'Thời gian & Rút nút',
-        stress: 'Network Stress Lab',
+        stress: 'Kiểm thử Độ bền',
         ai: 'Suy luận'
       };
       const badge = document.getElementById('active-mode-badge');
@@ -1524,7 +1558,7 @@
         if (currentMode === 'timeline' && currentPolId) {
           cmpBtn.classList.remove('hidden');
           const inCmp = tlCmpNodes.some(x => x.id === currentPolId);
-          cmpBtn.textContent = inCmp ? '✓ SS' : '+ SS';
+          cmpBtn.textContent = inCmp ? '✓ So sánh năm' : '+ So sánh năm';
         } else {
           cmpBtn.classList.add('hidden');
         }
@@ -1637,12 +1671,15 @@
       const panel = document.getElementById('selection-side-panel');
       const gWrap = document.getElementById('sel-group-wrap');
       const tWrap = document.getElementById('sel-tl-wrap');
+      const sWrap = document.getElementById('sel-stress-wrap');
       if (!panel || !gWrap || !tWrap) return;
       const showGrp = (currentMode === 'group' && grpMembers.length > 0);
       const showTl = (currentMode === 'timeline' && tlRemovedNodes.length > 0);
+      const showStress = (currentMode === 'stress' && stressGroupMembers.length > 0);
       gWrap.classList.toggle('hidden', !showGrp);
       tWrap.classList.toggle('hidden', !showTl);
-      panel.classList.toggle('hidden', !(showGrp || showTl));
+      if (sWrap) sWrap.classList.toggle('hidden', !showStress);
+      panel.classList.toggle('hidden', !(showGrp || showTl || showStress));
       if (typeof syncWorkspacePositions === 'function') syncWorkspacePositions();
     }
 
@@ -1765,8 +1802,10 @@
         return { type: 'selected', ids: [currentPolId] };
       }
       if (kind === 'group') {
-        const ids = (document.getElementById('stress-group-ids')?.value || '').split(',').map(x => x.trim()).filter(Boolean);
-        if (!ids.length) throw new Error('Hãy nhập ít nhất một node cho nhóm mô phỏng.');
+        const ids = stressGroupMembers.length
+          ? stressGroupMembers.map(m => m.id)
+          : (document.getElementById('stress-group-ids')?.value || '').split(',').map(x => x.trim()).filter(Boolean);
+        if (!ids.length) throw new Error('Hãy tìm và chọn ít nhất một chính khách cho nhóm mô phỏng.');
         return { type: 'group', ids };
       }
       if (kind === 'random') {
@@ -1779,11 +1818,79 @@
       return { type: 'betweenness', top_k: Number(document.getElementById('stress-top-k')?.value || 3) };
     }
 
+    let stressGroupMembers = []; // [{id, name}]
+    let stressGroupTimer = null;
+
+    function onStressGroupSearch(val) {
+      clearTimeout(stressGroupTimer);
+      stressGroupTimer = setTimeout(async () => {
+        const dd = document.getElementById('stress-group-dd');
+        if (!dd) return;
+        if (!val.trim()) { dd.classList.add('hidden'); return; }
+        try {
+          const items = await (await fetch('/api/search?limit=8&q=' + encodeURIComponent(val))).json();
+          if (!items.length) {
+            dd.innerHTML = `<div class="px-2.5 py-2 text-[11px] text-slate-400">Không tìm thấy chính khách.</div>`;
+          } else {
+            dd.innerHTML = items.map(it => {
+              const sub = [it.birth_year && it.birth_year !== 0 ? it.birth_year : '', it.top_position].filter(Boolean).join(' • ');
+              return `<div onclick="addStressGroupMember('${it.id}', '${String(it.name || '').replace(/'/g, "\\'")}')"
+                           class="px-2.5 py-1.5 hover:bg-amber-50 cursor-pointer border-b border-slate-100 last:border-0 text-[11px]">
+                <div class="font-semibold text-slate-800">${escapeHtml(it.name)}</div>
+                ${sub ? `<div class="text-[10px] text-slate-500 truncate">${escapeHtml(sub)}</div>` : ''}
+              </div>`;
+            }).join('');
+          }
+          dd.classList.remove('hidden');
+        } catch (e) {
+          dd.classList.add('hidden');
+        }
+      }, 180);
+    }
+
+    function addStressGroupMember(id, name) {
+      if (!stressGroupMembers.some(m => m.id === id)) {
+        stressGroupMembers.push({ id, name });
+      }
+      const inp = document.getElementById('stress-group-search');
+      const dd = document.getElementById('stress-group-dd');
+      if (inp) inp.value = '';
+      if (dd) dd.classList.add('hidden');
+      renderStressGroupChips();
+    }
+
+    function removeStressGroupMember(id) {
+      stressGroupMembers = stressGroupMembers.filter(m => m.id !== id);
+      renderStressGroupChips();
+    }
+
+    function clearStressGroupMembers() {
+      stressGroupMembers = [];
+      renderStressGroupChips();
+    }
+
+    function renderStressGroupChips() {
+      const box = document.getElementById('stress-group-chips');
+      const hidden = document.getElementById('stress-group-ids');
+      const cnt = document.getElementById('stress-sel-count');
+      if (hidden) hidden.value = stressGroupMembers.map(m => m.id).join(',');
+      if (cnt) cnt.textContent = `(${stressGroupMembers.length})`;
+      if (box) {
+        box.innerHTML = stressGroupMembers.map(m =>
+          `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+            <span class="truncate font-medium">${escapeHtml(m.name)}</span>
+            <button type="button" onclick="removeStressGroupMember('${m.id}')" title="Bỏ chọn" class="hover:text-amber-950 font-bold px-0.5 shrink-0">×</button>
+          </div>`
+        ).join('');
+      }
+      updateSelectionSidePanel();
+    }
+
     function stressStrategyLabel(strategy) {
-      if (strategy.type === 'random') return `Random ${strategy.percentage}% (seed ${strategy.seed})`;
-      if (strategy.type === 'betweenness') return `Top Betweenness (${strategy.top_k})`;
-      if (strategy.type === 'group') return `Nhóm ${strategy.ids.length} node`;
-      return 'Node được chọn';
+      if (strategy.type === 'random') return `Ngẫu nhiên ${strategy.percentage}% (seed ${strategy.seed})`;
+      if (strategy.type === 'betweenness') return `Top Cầu nối (${strategy.top_k})`;
+      if (strategy.type === 'group') return `Nhóm ${strategy.ids.length} nút`;
+      return 'Nút được chọn';
     }
 
     async function runStressRequest(strategies) {
@@ -1849,10 +1956,25 @@
         ? scenario.new_bridges.slice(0, 8).map(item => `<div class="flex items-center justify-between gap-2 rounded-lg bg-rose-50 px-2 py-1"><span class="truncate">${escapeHtml(item.name)}</span><b class="shrink-0 text-rose-700">+${item.delta}</b></div>`).join('')
         : '<div class="text-slate-400">Không có node nào tăng Betweenness trong kịch bản này.</div>';
       document.querySelectorAll('[data-stress-scenario]').forEach((row, rowIndex) => row.classList.toggle('bg-amber-50', rowIndex === stressSelectedScenario));
-      document.getElementById('canvas-layout').value = 'cose';
-      renderCanvasGraph(scenario.graph || { nodes: [], edges: [] }, 'cose');
-      if (cy && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        cy.nodes().forEach(node => node.animate({ style: { opacity: 1 } }, { duration: 220 }));
+      const sg = scenario.graph || { nodes: [], edges: [] };
+      const nodeCount = (sg.nodes || []).length;
+      const layoutSel = document.getElementById('canvas-layout');
+      if (layoutSel) layoutSel.value = 'preset';
+      // Always render with fast preset/community-cluster layout instead of blocking COSE + per-node animate storm
+      renderCanvasGraph(sg, 'preset');
+      if (cy && nodeCount > 0) {
+        const hasCoords = (sg.nodes || []).some(n => {
+          const px = n.position ? n.position.x : n.x;
+          const py = n.position ? n.position.y : n.y;
+          return px != null && py != null && (px !== 0 || py !== 0);
+        });
+        if (!hasCoords) {
+          applyCommunityClusterLayout(cy);
+        }
+        if (nodeCount <= 120) {
+          resolveNodeLabelOverlaps(cy);
+        }
+        cy.fit(null, 55);
       }
     }
 
@@ -1871,6 +1993,12 @@
     function resetStressLab() {
       stressResult = null;
       stressSelectedScenario = 0;
+      stressGroupMembers = [];
+      renderStressGroupChips();
+      const sInp = document.getElementById('stress-group-search');
+      if (sInp) sInp.value = '';
+      const sDd = document.getElementById('stress-group-dd');
+      if (sDd) sDd.classList.add('hidden');
       const panel = document.getElementById('stress-right-cards');
       if (panel) panel.classList.add('hidden');
       const status = document.getElementById('stress-status');
@@ -2221,6 +2349,14 @@
         .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-900">$1</strong>')
         .replace(/\*([^*\n]+)\*/g, '<em class="italic">$1</em>');
 
+      const splitTableRow = row => {
+        let s = row.trim();
+        if (s.startsWith('|')) s = s.slice(1);
+        if (s.endsWith('|')) s = s.slice(0, -1);
+        return s.split('|').map(cell => cell.trim());
+      };
+      const isTableSep = row => /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(row.trim());
+
       const lines = escaped.split(/\r?\n/);
       let html = '';
       let inUl = false;
@@ -2231,9 +2367,38 @@
         if (inOl) { html += '</ol>'; inOl = false; }
       };
 
-      for (const line of lines) {
-        const trimmed = line.trim();
+      for (let i = 0; i < lines.length; i++) {
+        const trimmed = lines[i].trim();
         if (!trimmed) { closeLists(); continue; }
+
+        // GFM Markdown table: header row + separator row + body rows
+        if (trimmed.includes('|') && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+          closeLists();
+          const headers = splitTableRow(trimmed);
+          const aligns = splitTableRow(lines[i + 1]).map(sep => {
+            if (sep.startsWith(':') && sep.endsWith(':')) return 'center';
+            if (sep.endsWith(':')) return 'right';
+            return 'left';
+          });
+          i += 2;
+          let bodyRows = '';
+          while (i < lines.length && lines[i].trim() && lines[i].trim().includes('|')) {
+            const cells = splitTableRow(lines[i]);
+            bodyRows += '<tr>' + headers.map((_, idx) => {
+              const al = aligns[idx] || 'left';
+              return `<td style="text-align:${al}">${formatInline(cells[idx] ?? '')}</td>`;
+            }).join('') + '</tr>';
+            i++;
+          }
+          i--; // offset loop increment
+          const headHtml = '<tr>' + headers.map((h, idx) => {
+            const al = aligns[idx] || 'left';
+            return `<th style="text-align:${al}">${formatInline(h)}</th>`;
+          }).join('') + '</tr>';
+          html += `<div class="md-table-wrap"><table><thead>${headHtml}</thead><tbody>${bodyRows}</tbody></table></div>`;
+          continue;
+        }
+
         const hMatch = trimmed.match(/^#{1,4}\s+(.*)$/);
         if (hMatch) {
           closeLists();
@@ -2680,7 +2845,7 @@
     function resolveNodeLabelOverlaps(cyInstance) {
       if (!cyInstance) return;
       const nodes = cyInstance.nodes();
-      if (nodes.length <= 1) return;
+      if (nodes.length <= 1 || nodes.length > 220) return;
 
       const boxes = [];
       nodes.forEach(n => {
@@ -3034,6 +3199,9 @@
       if (currentMode === 'timeline') {
         return '• Chuyển giữa 2 chế độ con: "1 mốc năm" (kéo thanh trượt 1975–2026 hoặc bấm nhanh năm) và "So sánh 2 năm" (xem ai mới lên, trụ lại, rời đi).\n• Tích chọn các bậc chức vụ T6–T1 (có đếm số người tại vị và nút (i) giải thích từng bậc). Nếu dự kiến > 180 nút sẽ hiện cảnh báo (!).\n• Chỉnh xong rồi bấm Vẽ đồ thị (hoặc So sánh & Vẽ) để hiển thị mạng lưới quyền lực năm đó.';
       }
+      if (currentMode === 'stress') {
+        return '• Mô phỏng độ bền cấu trúc toàn mạng khi rút nút (chỉ phản ánh cấu trúc đồ thị, không dự báo chính trị ngoài đời thực).\n• Chọn 1 trong 4 chiến lược: Một nút đang chọn, Một nhóm nút (gõ tìm và thêm từ danh sách), Ngẫu nhiên theo tỷ lệ (có tùy chọn Seed để tái lập), hoặc Top Cầu nối (Betweenness).\n• Bấm "Chạy mô phỏng" để xem đồ thị ảnh hưởng, "So sánh" để đối chiếu nhiều chiến lược cùng lúc, hoặc "Đặt lại" để xóa kịch bản.';
+      }
       return '• Hiển thị đồ thị con làm bằng chứng trực tiếp từ câu trả lời của Chatbot GraphRAG.\n• Các cạnh và nút trên canvas phản ánh đúng bộ ba tri thức và truy vấn Neo4j Cypher mà mô hình đã dùng.';
     }
 
@@ -3051,7 +3219,7 @@
       add(
         document.getElementById('workspace-topbar'),
         'Thanh điều khiển trên',
-        '• Nút ☰: mở menu chuyển đổi 5 chế độ đồ thị (Toàn cảnh, Focus, Liên kết & So sánh, Thời gian & Rút nút, Suy luận GraphRAG).\n• Ẩn giao diện: thu gọn các bảng để xem đồ thị toàn màn hình.\n• Sáng / Tối: đổi giao diện Light / Dark mode.\n• Chatbot: mở trợ lý hỏi đáp GraphRAG (Local SLM + Neo4j).\n• Nút ?: bật lại hướng dẫn từng bước này bất cứ lúc nào.',
+        '• Nút ☰: mở menu chuyển đổi 6 chế độ đồ thị (Toàn cảnh, Focus, Liên kết & So sánh, Thời gian & Rút nút, Kiểm thử Độ bền Mạng, Suy luận GraphRAG).\n• Ẩn giao diện: thu gọn các bảng để xem đồ thị toàn màn hình.\n• Sáng / Tối: đổi giao diện Light / Dark mode.\n• Chatbot: mở trợ lý hỏi đáp GraphRAG (Local SLM + Neo4j).\n• Nút ?: bật lại hướng dẫn từng bước này bất cứ lúc nào.',
         'right',
         'topbar'
       );
@@ -3064,10 +3232,14 @@
       );
       add(
         document.getElementById('selection-side-panel'),
-        currentMode === 'timeline' ? 'Danh sách nút đã rút' : 'Danh sách nút đã chọn',
+        currentMode === 'timeline'
+          ? 'Danh sách nút đã rút'
+          : (currentMode === 'stress' ? 'Danh sách nhóm kiểm thử' : 'Danh sách nút đã chọn'),
         currentMode === 'timeline'
           ? '• Liệt kê toàn bộ chính khách đang bị rút khỏi mô phỏng quyền lực năm hiện tại.\n• Bấm dấu × bên cạnh từng tên để thêm lại vào mạng lưới, hoặc bấm "Xóa hết" để khôi phục tất cả.\n• Bấm nút "Mô phỏng" để tính lại ngay mức sụt giảm quyền lực và độ liên thông.'
-          : '• Liệt kê các chính khách bạn đã thêm để so sánh và tìm đường đi.\n• Bấm dấu × để bỏ bớt từng người hoặc "Xóa hết" để chọn lại từ đầu.\n• Không giới hạn số người (vượt 5 người chỉ hiện cảnh báo hiệu suất).',
+          : (currentMode === 'stress'
+            ? '• Liệt kê các chính khách bạn đã thêm vào kịch bản "Một nhóm nút" trong Kiểm thử Độ bền Mạng.\n• Bấm dấu × bên cạnh từng tên để bỏ bớt khỏi nhóm, hoặc bấm "Xóa hết" để chọn lại.\n• Bấm "Chạy mô phỏng" bên trái để tính mức độ suy giảm cấu trúc của toàn mạng.'
+            : '• Liệt kê các chính khách bạn đã thêm để so sánh và tìm đường đi.\n• Bấm dấu × để bỏ bớt từng người hoặc "Xóa hết" để chọn lại từ đầu.\n• Không giới hạn số người (vượt 5 người chỉ hiện cảnh báo hiệu suất).'),
         'right',
         'selection-panel'
       );
@@ -3093,7 +3265,9 @@
         'Bảng thông tin chế độ',
         currentMode === 'timeline'
           ? '• Tác động rút nút: hiển thị mức thay đổi Liên thông, LCC, độ dài đường đi trung bình (L) và những người sụt quyền lực mạnh nhất.\n• So sánh 2 năm: thống kê số người Mới lên / Trụ lại / Rời đi và các trường hợp tăng/thăng bậc nổi bật.\n• Top 10 Quyền lực & Đảo hạng nổi bật: bấm vào tên để xem hồ sơ, "SS" để so sánh quyền lực cùng năm (Base/Down/Up), hoặc "Rút" để mô phỏng.'
-          : '• Hiển thị 4 thẻ phân tích nhóm: Bảng so sánh các chỉ số SNA (PageRank, Betweenness, Degree...), Ma trận khoảng cách (bấm vào ô số để highlight đường đi ngắn nhất trên đồ thị), Điểm chung và Nút cầu nối.',
+          : (currentMode === 'stress'
+            ? '• Trước & Sau khi rút: đối chiếu chỉ số toàn mạng trước và sau kịch bản (số nút/cạnh, thành phần liên thông lớn nhất LCC, số mảnh liên thông, độ dài đường đi TB).\n• So sánh chiến lược: bảng tổng hợp các kịch bản đã chạy — bấm vào từng hàng để nạp lại đồ thị tương ứng.\n• Cầu nối mới: liệt kê các nút có vai trò trung gian (Betweenness) nổi bật sau khi nút mục tiêu bị rút.'
+            : '• Hiển thị 4 thẻ phân tích nhóm: Bảng so sánh các chỉ số SNA (PageRank, Betweenness, Degree...), Ma trận khoảng cách (bấm vào ô số để highlight đường đi ngắn nhất trên đồ thị), Điểm chung và Nút cầu nối.'),
         'left',
         'mode-info',
         true
@@ -3101,7 +3275,7 @@
       add(
         document.getElementById('right-panel'),
         'Thông tin node chi tiết',
-        '• Hiển thị tên, cụm cộng đồng, năm sinh / năm mất (nếu đã mất), quê quán, vào Đảng, học vấn.\n• Trong mode Thời gian sẽ hiện thêm điểm Quyền lực năm đang xem kèm thành phần B (gốc), D (cấp dưới), U (cấp trên).\n• Các nút hành động: Wiki, + SS (so sánh cùng năm), + So sánh (nhóm), Rút/Thêm nút, Focus Node.\n• Phía dưới gồm 4 thẻ chỉ số SNA, Mạng lưới nhân sự (tiền nhiệm/kế nhiệm/cấp trên/đồng lãnh đạo), Lịch sử sự nghiệp và Hạt nhân cùng cộng đồng.',
+        '• Hiển thị tên, cụm cộng đồng, năm sinh / năm mất (nếu đã mất), quê quán, vào Đảng, học vấn.\n• Trong mode Thời gian sẽ hiện thêm điểm Quyền lực năm đang xem kèm thành phần B (gốc), D (cấp dưới), U (cấp trên).\n• Các nút hành động: Wiki, Hồ sơ, Focus Node, + So sánh năm (quyền lực cùng năm), + So sánh nhóm (Liên kết & So sánh), Rút/Thêm nút.\n• Phía dưới gồm 4 thẻ chỉ số SNA, Mạng lưới nhân sự (tiền nhiệm/kế nhiệm/cấp trên/đồng lãnh đạo), Lịch sử sự nghiệp và Hạt nhân cùng cộng đồng.',
         'left',
         'right-panel',
         true
@@ -3453,7 +3627,7 @@
       <button onclick="toggleUiGuide(false)" class="ml-1 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px]">Đóng (Esc)</button>
     </div>
   </div>
-  <!-- BLOCKING OVERLAY FOR SMALL SCREENS (<1024px) -->
+  <!-- BLOCKING OVERLAY FOR SMALL SCREENS (<1280x720) -->
   <div id="screen-too-small-overlay"
        class="fixed inset-0 z-[9999] items-center justify-center p-6 backdrop-blur-md select-none"
        onclick="event.stopPropagation()"
@@ -3470,7 +3644,7 @@
         Ứng dụng trực quan hóa <strong>Đồ thị Tri thức Chính trị gia Việt Nam</strong> cần không gian hiển thị rộng hơn để tránh chồng lấn các bảng điều khiển và đồ thị.
       </p>
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">
-        Vui lòng chuyển sang thiết bị có chiều rộng ≥ 1024px
+        Vui lòng chuyển sang thiết bị có độ phân giải ≥ 1280×720px
       </div>
     </div>
   </div>
